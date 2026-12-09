@@ -1,5 +1,5 @@
 # Transit · Government of Andhra Pradesh & APSRTC Presentation
-## Speaker Notes (12 Slides · Target Duration: 15 Minutes)
+## Speaker Notes (13 Slides · Target Duration: 15 Minutes)
 
 Audience: Government of Andhra Pradesh, Transport Department, APSRTC leadership and senior officials.
 
@@ -14,7 +14,7 @@ Audience: Government of Andhra Pradesh, Transport Department, APSRTC leadership 
 
 ### Slide 02: Presentation Agenda: Ten questions. Clear answers.
 
-- **What to explain:** Give a short roadmap of the 12 slides so officials see how passenger service, savings, commercial revenue, and the CSR pilot fit together.
+- **What to explain:** Give a short roadmap of the 13 slides so officials see how passenger service, savings, commercial revenue, and the CSR pilot fit together.
 - **How to explain the numbers:** APSRTC’s financial baseline comes first on Slide 04, then the 25 paise to ₹1 revenue scenarios on Slide 06.
 - **Why it matters to the government:** Respects senior officials’ time by putting money and execution up front.
 - **Transition to next slide:** First, let us see how Transit serves four groups of passengers across Andhra Pradesh.
@@ -87,4 +87,11 @@ Audience: Government of Andhra Pradesh, Transport Department, APSRTC leadership 
 - **What to explain:** Close with the four highlights, the conditional ₹0 capex statement, and the one request: a non-exclusive 60-day pilot in Amaravati, nothing statewide.
 - **How to explain the numbers:** ₹12.23–₹48.90 Cr potential gross commercial revenue (25p–₹1 per ticket); ₹74.91–₹123.38 Cr illustrative accuracy and paper savings; ₹35–₹55 lakh pilot budget; 60 days on about 200 buses, in Amaravati only.
 - **Why it matters to the government:** A low-risk decision: prove the numbers on 200 buses before any statewide commitment.
-- **Transition to next slide:** Thank you. We welcome your questions and guidance on the pilot.
+- **Transition to next slide:** Before questions, one last slide: what everyone gains.
+
+### Slide 13: Benefits for Everyone: One platform. Benefits for everyone.
+
+- **What to explain:** End on who gains: the Government, APSRTC, passengers, women and students, and local businesses. Start with the revenue strip, then move across the five groups.
+- **How to explain the numbers:** ₹12.23–₹48.90 Cr potential gross commercial revenue a year; APSRTC 30%–40% share ₹3.67–₹19.56 Cr; illustrative savings ₹74.91–₹123.38 Cr (Stree Shakti accuracy ₹71.00–113.60 Cr plus paper ₹3.91–9.78 Cr); ₹0 extra cost to passengers because sponsors pay for ad slots.
+- **Why it matters to the government:** Everyone gains and nobody pays more: the State protects its spending, APSRTC earns new income, people travel more easily, and local businesses grow.
+- **Transition to next slide:** Thank you. We welcome your questions and guidance on the Amaravati pilot.

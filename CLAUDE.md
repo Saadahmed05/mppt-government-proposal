@@ -1,6 +1,6 @@
 # Transit: Government of Andhra Pradesh and APSRTC web presentation
 
-A 12 slide, 16:9 deck that runs as a website (Vite + React 19 + TypeScript + Tailwind 4 + Motion).
+A 13 slide, 16:9 deck that runs as a website (Vite + React 19 + TypeScript + Tailwind 4 + Motion).
 It mirrors the Telangana edition slide for slide, with Andhra Pradesh figures, and is kept deliberately simple.
 Live at https://transit-andhra-pradesh.vercel.app; a push to `main` redeploys it.
 
@@ -9,7 +9,7 @@ Live at https://transit-andhra-pradesh.vercel.app; a push to `main` redeploys it
 npm run dev           # http://localhost:5173
 npm run check         # typecheck + audit:ap + build. Run before every commit
 npm run qa            # screenshots to exports/qa-1920/, layout and navigation checks
-npm run export:notes  # docs/andhra-pradesh-speaker-notes.md + exports/notes-12.json
+npm run export:notes  # docs/andhra-pradesh-speaker-notes.md + exports/notes-13.json
 npm run export:pptx   # after qa; image slides with speaker notes
 npm run export:pdf
 ```
@@ -22,7 +22,7 @@ files from `exports/` to `public/downloads/`.
   labelled reported. Anything else is an assumption to be validated in the pilot.
 - Derived numbers are computed in `apModel.ts` and formatted with `fmtNum` / `fmtInrGrouped`. Never hand type one.
 - Content is data, layout is code: copy lives in `presentationAP.ts`.
-- Exactly 12 slides in the order `scripts/audit-ap.ts` checks. Headline = the answer.
+- Exactly 13 slides in the order `scripts/audit-ap.ts` checks. Headline = the answer.
 - Andhra Pradesh only: no Telangana, TGSRTC, Hyderabad or Mahalakshmi on slides. The audit fails on them in `src/`.
 - Stree Shakti: free travel for women never changes. Reimbursement accuracy is illustrative and is never called
   a cut or an APSRTC loss.

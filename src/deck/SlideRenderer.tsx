@@ -7,7 +7,7 @@ import {
   TgRevenueProjections,
 } from '../slides/Financials'
 import { TgCsrInvestment, TgPilot60 } from '../slides/Implementation'
-import { TgAgenda, TgAudiences, TgClosing, TgCover } from '../slides/Opening'
+import { TgAgenda, TgAudiences, TgBenefitsAll, TgClosing, TgCover } from '../slides/Opening'
 import { TgScaleMonitoring } from '../slides/Operations'
 import { SlideMetaContext } from './slideMeta'
 
@@ -37,6 +37,8 @@ function Layout({ s }: { s: DeckSlide }) {
       return <TgScaleMonitoring s={s} />
     case 'tg-closing':
       return <TgClosing s={s} />
+    case 'tg-benefits-all':
+      return <TgBenefitsAll s={s} />
   }
 }
 

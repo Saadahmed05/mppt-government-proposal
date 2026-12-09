@@ -80,7 +80,7 @@ export function TgCover({ s }: { s: Of<'tg-cover'> }) {
               {s.supportingTitle}
             </div>
             <span className="rounded-full border border-line-strong bg-ink-2/85 px-4 py-1.5 font-mono text-[15px] uppercase tracking-[0.14em] text-mute">
-              Illustrative Visual · 01 / 12
+              Illustrative Visual · 01 / 13
             </span>
           </div>
         </Reveal>
@@ -158,7 +158,7 @@ export function TgAgenda({ s }: { s: Of<'tg-agenda'> }) {
         <span className="font-mono text-[16px] uppercase tracking-[0.11em] text-faint">
           Transit · Andhra Pradesh &amp; APSRTC
         </span>
-        <span className="font-mono text-[18px] font-semibold tracking-[0.1em] text-paper tnum">02 / 12</span>
+        <span className="font-mono text-[18px] font-semibold tracking-[0.1em] text-paper tnum">02 / 13</span>
       </footer>
     </div>
   )
@@ -303,12 +303,61 @@ export function TgClosing({ s }: { s: Of<'tg-closing'> }) {
             <div className="text-right">
               <div className="text-[22px] text-paper">{s.brand.preparedFor}</div>
               <div className="mt-1 font-mono text-[16px] text-faint">
-                12 / 12 · Estimates subject to verification &amp; 60-day pilot audit
+                12 / 13 · Estimates subject to verification &amp; 60-day pilot audit
               </div>
             </div>
           </div>
         </Reveal>
       </div>
     </div>
+  )
+}
+
+/* ── Slide 13 — Benefits for Everyone ─────────────────────────────────────────── */
+export function TgBenefitsAll({ s }: { s: Of<'tg-benefits-all'> }) {
+  return (
+    <SlideFrame eyebrow="13 · Benefits for Everyone" headline={s.headline} footnote={s.footnote} backdrop="c">
+      <div className="flex h-full flex-col gap-6 pb-1">
+        <Reveal delay={0.08} className="card-highlight flex items-stretch gap-0 overflow-hidden border-marigold/45 p-0">
+          <div className="flex w-[230px] shrink-0 flex-col justify-center border-r border-line bg-marigold/[0.08] px-7">
+            <div className="font-mono text-[15px] font-semibold uppercase tracking-[0.14em] text-marigold">Revenue</div>
+            <div className="font-display text-[40px] leading-none text-paper">at a glance</div>
+          </div>
+          <div className="grid flex-1 grid-cols-[1.1fr_1fr_1.15fr_0.75fr]">
+            {s.glance.map((g, i) => (
+              <div key={g.label} className={`flex flex-col justify-center px-7 py-5 ${i > 0 ? 'border-l border-line' : ''}`}>
+                <div className={`whitespace-nowrap text-[36px] font-extrabold leading-none tracking-tight tnum ${accentText[g.accent]}`}>{g.value}</div>
+                <div className="mt-2.5 text-[19px] font-medium leading-snug text-paper">{g.label}</div>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+
+        <div className="grid min-h-0 flex-1 grid-cols-5 gap-5">
+          {s.groups.map((g, i) => (
+            <Reveal
+              key={g.title}
+              delay={0.16 + i * 0.05}
+              className={`card relative flex flex-col overflow-hidden p-6 ${accentBorder[g.accent]}`}
+            >
+              <span className="absolute inset-x-0 top-0 h-1.5" style={{ background: accentHex[g.accent] }} />
+              <span className={`flex h-14 w-14 items-center justify-center rounded-2xl ${accentTint[g.accent]}`}>
+                <Icon name={g.icon} size={30} />
+              </span>
+              <div className={`mt-4 font-mono text-[14px] font-semibold uppercase tracking-[0.14em] ${accentText[g.accent]}`}>Benefits for</div>
+              <h3 className="mt-1 whitespace-nowrap font-display text-[40px] leading-[1.02] text-paper">{g.title}</h3>
+              <ul className="mt-6 flex flex-col gap-6 border-t border-line pt-6">
+                {g.points.map((p) => (
+                  <li key={p} className="flex items-start gap-3 text-[24px] leading-[1.3] text-paper">
+                    <Icon name="check" size={22} className={`mt-[5px] shrink-0 ${accentText[g.accent]}`} />
+                    <span>{p}</span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </SlideFrame>
   )
 }

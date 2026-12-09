@@ -22,7 +22,7 @@ const sw = S.statewideYear1BreakdownCr
 const lakh = (n: number, d = 2) => `${fmtNum(n / 1e5, d)} Lakh`
 const network = `${fmtInrGrouped(S.buses)} buses · ${fmtInrGrouped(S.routes)} routes · ${S.depots} depots`
 
-export const apPresentation12: SlideSpec[] = [
+export const apPresentation13: SlideSpec[] = [
   /* ── SLIDE 01 · COVER ─────────────────────────────────────────────────────── */
   {
     kind: 'tg-cover',
@@ -76,7 +76,7 @@ export const apPresentation12: SlideSpec[] = [
     ],
     notes: {
       explain:
-        'Give a short roadmap of the 12 slides so officials see how passenger service, savings, commercial revenue, and the CSR pilot fit together.',
+        'Give a short roadmap of the 13 slides so officials see how passenger service, savings, commercial revenue, and the CSR pilot fit together.',
       numbers: 'APSRTC’s financial baseline comes first on Slide 04, then the 25 paise to ₹1 revenue scenarios on Slide 06.',
       matters: 'Respects senior officials’ time by putting money and execution up front.',
       transition: 'First, let us see how Transit serves four groups of passengers across Andhra Pradesh.',
@@ -556,7 +556,85 @@ export const apPresentation12: SlideSpec[] = [
       explain: 'Close with the four highlights, the conditional ₹0 capex statement, and the one request: a non-exclusive 60-day pilot in Amaravati, nothing statewide.',
       numbers: `₹${fmtNum(cons.annualCrExact)}–₹${fmtNum(agg.annualCrExact)} Cr potential gross commercial revenue (25p–₹1 per ticket); ₹${fmtNum(F.minCombinedCr)}–₹${fmtNum(F.maxCombinedCr)} Cr illustrative accuracy and paper savings; ₹${INVESTMENT_TOTALS.pilotMinLakh}–₹${INVESTMENT_TOTALS.pilotMaxLakh} lakh pilot budget; 60 days on about 200 buses, in Amaravati only.`,
       matters: 'A low-risk decision: prove the numbers on 200 buses before any statewide commitment.',
-      transition: 'Thank you. We welcome your questions and guidance on the pilot.',
+      transition: 'Before questions, one last slide: what everyone gains.',
+    },
+  },
+
+  /* ── SLIDE 13 · BENEFITS FOR EVERYONE ─────────────────────────────────────── */
+  {
+    kind: 'tg-benefits-all',
+    id: 'slide-13-benefits',
+    sectionTitle: 'Benefits for Everyone',
+    headline: 'One platform. *Benefits for everyone.*',
+    glance: [
+      { value: `₹${fmtNum(cons.annualCrExact)}–₹${fmtNum(agg.annualCrExact)} Cr`, label: 'Potential commercial revenue a year', accent: 'emerald' },
+      { value: `₹${fmtNum(cons.apsrtcMinCrExact)}–₹${fmtNum(agg.apsrtcMaxCrExact)} Cr`, label: 'APSRTC’s 30%–40% share a year', accent: 'teal' },
+      { value: `₹${fmtNum(F.minCombinedCr)}–₹${fmtNum(F.maxCombinedCr)} Cr`, label: 'Illustrative accuracy & paper savings', accent: 'sky' },
+      { value: '₹0', label: 'Extra cost to passengers', accent: 'marigold' },
+    ],
+    groups: [
+      {
+        icon: 'landmark',
+        title: 'Government of AP',
+        accent: 'marigold',
+        points: [
+          'Stree Shakti paid on verified journeys',
+          `₹${fmtNum(F.minAccuracyCr)}–${fmtNum(F.maxAccuracyCr)} Cr accuracy on ₹${fmtInrGrouped(S.streeShaktiBudgetCr)} Cr`,
+          'Live audit dashboard, any time',
+          'Target ₹0 upfront capex',
+        ],
+      },
+      {
+        icon: 'bus',
+        title: 'APSRTC',
+        accent: 'teal',
+        points: [
+          'New non-fare income stream',
+          `₹${fmtNum(F.minPaperSavingCr)}–${fmtNum(F.maxPaperSavingCr)} Cr paper savings a year`,
+          `Less cash handling (${S.cashShareOfTicketRevenuePct}% today)`,
+          'Route data for better planning',
+        ],
+      },
+      {
+        icon: 'users',
+        title: 'Passengers',
+        accent: 'sky',
+        points: [
+          'Tickets on phone & WhatsApp',
+          'No change or queue hassles',
+          'Live bus tracking & alerts',
+          'Contactless in health emergencies',
+        ],
+      },
+      {
+        icon: 'shield',
+        title: 'Women & Students',
+        accent: 'rose',
+        points: [
+          'Stree Shakti free travel unchanged',
+          'Fast, dignified verification',
+          'Instant digital concessions',
+          'Safety alerts for families',
+        ],
+      },
+      {
+        icon: 'store',
+        title: 'Local Economy',
+        accent: 'emerald',
+        points: [
+          'Affordable hyperlocal ads',
+          'Visibility for SHG products',
+          'Offers that bring footfall',
+          'Campus & office passes',
+        ],
+      },
+    ],
+    footnote: 'Revenue and savings are separate, illustrative estimates, to be verified in the 60-day Amaravati pilot.',
+    notes: {
+      explain: 'End on who gains: the Government, APSRTC, passengers, women and students, and local businesses. Start with the revenue strip, then move across the five groups.',
+      numbers: `₹${fmtNum(cons.annualCrExact)}–₹${fmtNum(agg.annualCrExact)} Cr potential gross commercial revenue a year; APSRTC 30%–40% share ₹${fmtNum(cons.apsrtcMinCrExact)}–₹${fmtNum(agg.apsrtcMaxCrExact)} Cr; illustrative savings ₹${fmtNum(F.minCombinedCr)}–₹${fmtNum(F.maxCombinedCr)} Cr (Stree Shakti accuracy ₹${fmtNum(F.minAccuracyCr)}–${fmtNum(F.maxAccuracyCr)} Cr plus paper ₹${fmtNum(F.minPaperSavingCr)}–${fmtNum(F.maxPaperSavingCr)} Cr); ₹0 extra cost to passengers because sponsors pay for ad slots.`,
+      matters: 'Everyone gains and nobody pays more: the State protects its spending, APSRTC earns new income, people travel more easily, and local businesses grow.',
+      transition: 'Thank you. We welcome your questions and guidance on the Amaravati pilot.',
     },
   },
 ]

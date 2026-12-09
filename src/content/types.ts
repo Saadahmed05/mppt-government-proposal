@@ -226,6 +226,16 @@ export type SlideSpec =
       notes: SpeakerNotes
     }
   | {
+      kind: 'tg-benefits-all'
+      id: string
+      sectionTitle: string
+      headline: string
+      glance: { value: string; label: string; accent: Accent }[]
+      groups: { icon: IconName; title: string; accent: Accent; points: string[] }[]
+      footnote: string
+      notes: SpeakerNotes
+    }
+  | {
       kind: 'tg-closing'
       id: string
       sectionTitle: string

@@ -1,14 +1,14 @@
 /**
- * Export the 12-slide Andhra Pradesh presentation to a 16:9 PDF (one slide per page).
+ * Export the 13-slide Andhra Pradesh presentation to a 16:9 PDF (one slide per page).
  *
- *   npm run export:pdf  → exports/transit-andhra-pradesh-12-slides.pdf
+ *   npm run export:pdf  → exports/transit-andhra-pradesh-13-slides.pdf
  */
 import { mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { chromium } from 'playwright-core'
 import { build, preview } from 'vite'
 
-const out = resolve('exports', 'transit-andhra-pradesh-12-slides.pdf')
+const out = resolve('exports', 'transit-andhra-pradesh-13-slides.pdf')
 
 async function launch() {
   if (process.env.CHROME_PATH) return chromium.launch({ executablePath: process.env.CHROME_PATH })

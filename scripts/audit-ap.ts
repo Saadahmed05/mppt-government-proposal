@@ -1,5 +1,5 @@
 /**
- * Audit for the 12-slide Andhra Pradesh deck: slide count and order, no Telangana terms or any city other than Amaravati
+ * Audit for the 13-slide Andhra Pradesh deck: slide count and order, no Telangana terms or any city other than Amaravati
  * anywhere in the app, and headline figures that match the model. Run: npm run audit:ap
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs'
@@ -13,9 +13,9 @@ const check = (ok: boolean, msg: string) => { if (!ok) fails.push(msg) }
 const ORDER = [
   'Cover', 'Presentation Agenda', 'Citizen Benefits', 'APSRTC Financial Position', 'Ticket Monetization',
   'Commercial Revenue Projections', 'Commercial Revenue Verticals', 'Government Savings & Share',
-  'CSR Funding & Investment', '60-Day Pilot Plan', 'Statewide Expansion & Monitoring', 'Final Proposal',
+  'CSR Funding & Investment', '60-Day Pilot Plan', 'Statewide Expansion & Monitoring', 'Final Proposal', 'Benefits for Everyone',
 ]
-check(slides.length === 12, `expected 12 slides, found ${slides.length}`)
+check(slides.length === 13, `expected 13 slides, found ${slides.length}`)
 slides.forEach((s, i) => check(s.sectionTitle === ORDER[i], `slide ${i + 1} is "${s.sectionTitle}", expected "${ORDER[i]}"`))
 slides.forEach((s, i) => check(Object.values(s.notes).every((n) => n.length > 40), `slide ${i + 1} notes incomplete`))
 
@@ -38,4 +38,4 @@ if (fails.length) {
   console.error(`✗ ${fails.length} audit failure(s):\n  ` + fails.join('\n  '))
   process.exit(1)
 }
-console.log('✓ AP audit passed: 12 slides in order, no out-of-scope terms, figures match the model')
+console.log('✓ AP audit passed: 13 slides in order, no out-of-scope terms, figures match the model')

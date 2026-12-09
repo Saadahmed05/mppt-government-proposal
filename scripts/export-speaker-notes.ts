@@ -4,7 +4,7 @@ import { slides } from '../src/content'
 
 const lines: string[] = [
   '# Transit · Government of Andhra Pradesh & APSRTC Presentation',
-  '## Speaker Notes (12 Slides · Target Duration: 15 Minutes)',
+  '## Speaker Notes (13 Slides · Target Duration: 15 Minutes)',
   '',
   'Audience: Government of Andhra Pradesh, Transport Department, APSRTC leadership and senior officials.',
   '',
@@ -35,5 +35,5 @@ const notesJson = slides.map((s, i) => ({
   headline: 'headline' in s ? s.headline.replaceAll('*', '').replaceAll('\n', ' ') : s.title,
   notes: s.notes,
 }))
-writeFileSync(resolve('exports', 'notes-12.json'), JSON.stringify(notesJson, null, 2), 'utf8')
+writeFileSync(resolve('exports', 'notes-13.json'), JSON.stringify(notesJson, null, 2), 'utf8')
 console.log(`✓ Speaker notes written: ${out} (${slides.length} slides)`)
