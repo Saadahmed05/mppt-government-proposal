@@ -1,0 +1,43 @@
+{
+  "name": "transit-andhra-pradesh-deck",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Government of Telangana & TGSRTC 12-Slide Executive Presentation — Transit Digital Transformation & Non-Fare Revenue Blueprint",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "export:notes": "tsx scripts/export-speaker-notes.ts",
+    "export:pdf": "node scripts/export-pdf.mjs",
+    "export:pptx": "tsx scripts/export-speaker-notes.ts && python scripts/export-pptx.py",
+    "qa": "node scripts/qa-slides.mjs",
+    "check": "npm run typecheck && npm run audit:ap && npm run build",
+    "audit:ap": "tsx scripts/audit-ap.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
+    "lucide-react": "^1.84.0",
+    "motion": "^14.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "playwright-core": "^1.65.1",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens — Government of Andhra Pradesh & APSRTC Presentation
+   Canvas: fixed 1920x1080 stage, scaled responsively to any viewport.
+   High-contrast dark editorial palette engineered for conference rooms.
+   ------------------------------------------------------------------- */
+@theme {
+  --color-ink: #0B0F12;
+  --color-ink-2: #14181D;
+  --color-ink-3: #1B2128;
+  --color-line: rgb(245 242 233 / 0.13);
+  --color-line-strong: rgb(245 242 233 / 0.24);
+  --color-paper: #F5F2E9;
+  --color-mute: #D0D5DB;
+  --color-faint: #B6BEC8;
+
+  /* Semantic accents specified in design system */
+  --color-marigold: #F4B544;
+  --color-gold: #F4B544;
+  --color-emerald: #49C69B;
+  --color-teal: #42BDB1;
+  --color-sky: #79A9F5;
+  --color-rose: #E58AA7;
+  --color-orange: #F28C48;
+
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+
+  --text-cover: 144px;
+  --text-cover--line-height: 0.9;
+  --text-h1: 72px;
+  --text-h1--line-height: 1.04;
+  --text-h2: 64px;
+  --text-h2--line-height: 1.06;
+  --text-h3: 40px;
+  --text-h3--line-height: 1.15;
+  --text-lead: 32px;
+  --text-lead--line-height: 1.38;
+  --text-body: 28px;
+  --text-body--line-height: 1.42;
+  --text-small: 22px;
+  --text-small--line-height: 1.4;
+  --text-footnote: 19px;
+  --text-footnote--line-height: 1.35;
+  --text-label: 18px;
+  --text-label--line-height: 1.2;
+
+  --radius-card: 24px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: #06080A;
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "ss01", "cv11";
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: rgb(244 181 68 / 0.35);
+  }
+}
+
+@layer utilities {
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .card {
+    background: linear-gradient(180deg, #171C22 0%, #14181D 100%);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+  }
+
+  .card-highlight {
+    background: linear-gradient(180deg, #1E242B 0%, #14181D 100%);
+    border: 1.5px solid rgb(244 181 68 / 0.45);
+    border-radius: var(--radius-card);
+  }
+
+  .glow-marigold {
+    background: radial-gradient(60% 60% at 50% 50%, rgb(244 181 68 / 0.13), transparent 72%);
+  }
+
+  .glow-teal {
+    background: radial-gradient(60% 60% at 50% 50%, rgb(66 189 177 / 0.10), transparent 72%);
+  }
+
+  .glow-emerald {
+    background: radial-gradient(60% 60% at 50% 50%, rgb(73 198 155 / 0.10), transparent 72%);
+  }
+}
+
+/* Print / PDF export: one 1920x1080 slide per page */
+@page {
+  size: 1920px 1080px;
+  margin: 0;
+}
+
+@media print {
+
+  html,
+  body {
+    background: var(--color-ink);
+    overflow: visible;
+    height: auto;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

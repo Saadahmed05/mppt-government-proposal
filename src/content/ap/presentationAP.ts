@@ -1,0 +1,562 @@
+import type { SlideSpec } from '../types'
+import {
+  APSRTC_FINANCE,
+  COMMERCIAL_SCENARIOS,
+  DERIVED_OPERATIONS,
+  INVESTMENT_TOTALS,
+  PILOT,
+  SCENARIO_LIST,
+  SOURCE_INPUTS,
+  fmtInrGrouped,
+  fmtNum,
+} from './apModel'
+
+const S = SOURCE_INPUTS
+const F = APSRTC_FINANCE
+const cons = COMMERCIAL_SCENARIOS.conservative
+const mod = COMMERCIAL_SCENARIOS.moderate
+const agg = COMMERCIAL_SCENARIOS.aggressive
+const b = S.pilotBreakdownLakh
+const sw = S.statewideYear1BreakdownCr
+
+const lakh = (n: number, d = 2) => `${fmtNum(n / 1e5, d)} Lakh`
+const network = `${fmtInrGrouped(S.buses)} buses · ${fmtInrGrouped(S.routes)} routes · ${S.depots} depots`
+
+export const apPresentation12: SlideSpec[] = [
+  /* ── SLIDE 01 · COVER ─────────────────────────────────────────────────────── */
+  {
+    kind: 'tg-cover',
+    id: 'slide-01-cover',
+    sectionTitle: 'Cover',
+    title: 'Transit',
+    subtitle: 'Integrated Public Transport Platform',
+    supportingTitle: 'APSRTC Digital Transformation & Non-Fare Revenue Blueprint',
+    description:
+      'Digital public transport infrastructure for Andhra Pradesh: verified Stree Shakti journeys, new non-fare revenue, and easier daily travel.',
+    image: '/images/cover-bus.jpg',
+    meta: [
+      { label: 'PREPARED FOR', lines: ['Government of Andhra Pradesh & APSRTC'] },
+      { label: 'STATEWIDE NETWORK', lines: [network] },
+      { label: 'FUNDING MODEL', lines: ['CSR-supported pilot & commercial partners'] },
+      { label: 'PILOT HORIZON', lines: [`${S.pilotDurationDays}-day Visakhapatnam proof of concept`] },
+    ],
+    notes: {
+      explain:
+        'Open by presenting Transit as a proposed digital layer for APSRTC: it protects public spending, earns new non-fare revenue, and makes daily travel easier. It works alongside APSRTC’s existing ticketing, not in place of it.',
+      numbers: `APSRTC runs ${network} (At a Glance, 01.10.2026). We start small: a ${S.pilotDurationDays}-day pilot in Visakhapatnam, funded through CSR and external partners.`,
+      matters:
+        'Sets a calm, responsible tone for Transport and Finance officials: pilot first, no guaranteed claims, and APSRTC keeps full control.',
+      transition: 'Let us walk through the ten questions every senior official asks before approving a pilot.',
+    },
+  },
+
+  /* ── SLIDE 02 · AGENDA ────────────────────────────────────────────────────── */
+  {
+    kind: 'tg-agenda',
+    id: 'slide-02-agenda',
+    sectionTitle: 'Presentation Agenda',
+    headline: 'Ten questions.\n*Clear answers.*',
+    support:
+      'Built for Andhra Pradesh leadership: Stree Shakti accountability, non-fare revenue, CSR financing, and a 60-day Visakhapatnam pilot.',
+    items: [
+      { num: '01', title: 'Who benefits from Transit?', description: 'Four tailored journeys for children, students, adults, and women.' },
+      { num: '02', title: "What is APSRTC's financial position?", description: 'Earnings, cost per km, and the current operating gap.' },
+      { num: '03', title: 'How much can Transit help save?', description: 'Stree Shakti reimbursement accuracy and paper savings.' },
+      { num: '04', title: 'How do digital tickets earn revenue?', description: 'Sponsored ad slots with ₹0 extra cost to passengers.' },
+      {
+        num: '05',
+        title: 'What is the annual revenue potential?',
+        description: `25p to ₹1 per ticket models projecting ₹${fmtNum(cons.annualCrExact)}–₹${fmtNum(agg.annualCrExact)} Cr/yr.`,
+      },
+      { num: '06', title: 'What are the commercial channels?', description: 'Six revenue verticals across tickets, offers, SHGs, and WhatsApp.' },
+      { num: '07', title: 'How does the government benefit?', description: 'Public expenditure protection plus a 30%–40% commercial share.' },
+      { num: '08', title: 'How can CSR fund the pilot?', description: 'Eligible Schedule VII CSR separated from commercial ad operations.' },
+      { num: '09', title: 'How will the 60-day pilot work?', description: 'Four-stage Visakhapatnam validation across 200 buses and 1–2 depots.' },
+      { num: '10', title: 'How does Transit scale statewide?', description: `Pilot-gated rollout across ${S.depots} depots with live audit dashboards.` },
+    ],
+    notes: {
+      explain:
+        'Give a short roadmap of the 12 slides so officials see how passenger service, savings, commercial revenue, and the CSR pilot fit together.',
+      numbers: 'APSRTC’s financial baseline comes first on Slide 04, then the 25 paise to ₹1 revenue scenarios on Slide 06.',
+      matters: 'Respects senior officials’ time by putting money and execution up front.',
+      transition: 'First, let us see how Transit serves four groups of passengers across Andhra Pradesh.',
+    },
+  },
+
+  /* ── SLIDE 03 · CITIZEN BENEFITS ──────────────────────────────────────────── */
+  {
+    kind: 'tg-audiences',
+    id: 'slide-03-audiences',
+    sectionTitle: 'Citizen Benefits',
+    headline: 'One platform, *four tailored journeys.*',
+    image: '/images/commuters-boarding.jpg',
+    audiences: [
+      {
+        icon: 'backpack',
+        name: 'Children',
+        tagline: 'Safe school & city travel',
+        accent: 'sky',
+        features: ['Digital travel cards', 'Parent boarding alerts', 'Live bus tracking'],
+        benefit: 'Peace of mind for parents.',
+      },
+      {
+        icon: 'graduation',
+        name: 'Students',
+        tagline: 'Instant digital concessions',
+        accent: 'teal',
+        features: ['Digital concession pass', 'One-tap online renewal', 'Campus route lookup'],
+        benefit: 'No depot queue delays.',
+      },
+      {
+        icon: 'briefcase',
+        name: 'Adults',
+        tagline: 'Fast cashless commutes',
+        accent: 'marigold',
+        features: ['QR & UPI digital tickets', 'Seat booking on express', 'Digital trip history'],
+        benefit: 'Seamless daily boarding.',
+      },
+      {
+        icon: 'shield',
+        name: 'Women',
+        tagline: 'Verified Stree Shakti rides',
+        accent: 'rose',
+        features: ['Zero-fare QR & smart card', 'Fast eligibility check', 'Safety alerts & live tracking'],
+        benefit: 'Free travel with full audit.',
+      },
+    ],
+    footnote: 'Proposed features subject to 60-day pilot evaluation and government approval.',
+    notes: {
+      explain:
+        'Walk across the four passenger groups. These are proposed features to be tested in the pilot, not features that exist today.',
+      numbers: `Stree Shakti carries about ${lakh(S.womenFreeTravelPerDay, 0)} women a day (reported, Oct 2026). Passengers without smartphones keep a smart card option.`,
+      matters: 'Visible convenience for citizens, while free travel for women stays exactly as it is, with a clean audit trail.',
+      transition: 'Now let us look at APSRTC’s earnings, costs, and where Transit can help.',
+    },
+  },
+
+  /* ── SLIDE 04 · FINANCIAL POSITION ────────────────────────────────────────── */
+  {
+    kind: 'tg-financial-position',
+    id: 'slide-04-financial-position',
+    sectionTitle: 'APSRTC Financial Position',
+    headline: "Understanding APSRTC's *financial opportunity.*",
+    leftSection: {
+      title: 'Annual Position (Apr–Jun 2026 rate)',
+      subtitle: 'APSRTC At a Glance, annualised per km',
+      bars: [
+        {
+          label: 'Annual gross earnings',
+          value: `₹${fmtNum(F.annualGrossEarningsCr)} Cr`,
+          numeric: F.annualGrossEarningsCr,
+          accent: 'emerald',
+          note: `₹${fmtNum(S.grossEarningsPerKmInr)} per km × ${fmtNum(S.dailyKmLakh)} lakh km/day`,
+        },
+        {
+          label: 'Annual operating cost',
+          value: `₹${fmtNum(F.annualCostCr)} Cr`,
+          numeric: F.annualCostCr,
+          accent: 'orange',
+          note: `₹${fmtNum(S.costPerKmInr)} per km · ${fmtNum(F.costToEarningsPct, 1)}% of earnings`,
+        },
+        {
+          label: 'Implied operating gap',
+          value: `₹${fmtNum(F.impliedOperatingGapCr)} Cr`,
+          numeric: F.impliedOperatingGapCr,
+          accent: 'marigold',
+          note: `₹${fmtNum(F.gapPerKmInr)} per km shortfall`,
+        },
+      ],
+      surplusNote: `Cross-check: reported loss of ₹${fmtNum(S.quarterLossCr)} Cr for Apr–Jun 2026 (provisional), about ₹${fmtNum(F.quarterLossAnnualisedCr)} Cr a year.`,
+    },
+    rightSection: {
+      title: 'Illustrative Impact Through Transit',
+      items: [
+        {
+          value: `₹${fmtInrGrouped(S.streeShaktiBudgetCr)} Cr`,
+          label: 'Stree Shakti budget 2026-27',
+          sub: 'State reimbursement baseline (BE)',
+          accent: 'sky',
+        },
+        {
+          value: `₹${fmtNum(F.minAccuracyCr)}–${fmtNum(F.maxAccuracyCr)} Cr`,
+          label: 'Reimbursement accuracy (5%–8%)',
+          sub: 'Verified journeys · benefit unchanged',
+          accent: 'teal',
+        },
+        {
+          value: `₹${fmtNum(F.minPaperSavingCr)}–${fmtNum(F.maxPaperSavingCr)} Cr`,
+          label: 'Thermal paper ticket savings',
+          sub: '30%–50% digital shift · ₹0.08–₹0.12/ticket',
+          accent: 'sky',
+        },
+        {
+          value: 'Pilot',
+          label: 'Paid fare collection gain',
+          sub: `Measured in pilot · ${S.cashShareOfTicketRevenuePct}% of fares still cash`,
+          accent: 'orange',
+        },
+      ],
+      combinedTotal: {
+        value: `₹${fmtNum(F.minCombinedCr)}–${fmtNum(F.maxCombinedCr)} Cr`,
+        label: 'Combined illustrative improvement',
+        disclaimer: 'Accuracy + paper only · Excludes fare gains & ad revenue · Subject to pilot audit.',
+      },
+    },
+    footnote:
+      'Source: APSRTC At a Glance (01.10.2026); PRS AP Budget 2026-27. Savings are illustrative and subject to verification and pilot audit.',
+    notes: {
+      explain:
+        'Left: APSRTC’s scale and its operating gap. Right: where Transit can help. Commercial ad revenue is kept completely separate.',
+      numbers: `Apr–Jun 2026: gross earnings ₹${fmtNum(S.grossEarningsPerKmInr)} per km against cost ₹${fmtNum(S.costPerKmInr)} per km. At ${fmtNum(S.dailyKmLakh)} lakh km a day that is ₹${fmtNum(F.annualGrossEarningsCr)} Cr earnings vs ₹${fmtNum(F.annualCostCr)} Cr cost, a gap of ₹${fmtNum(F.impliedOperatingGapCr)} Cr a year. That matches the reported Apr–Jun loss of ₹${fmtNum(S.quarterLossCr)} Cr × 4. On the right: 5%–8% of the ₹${fmtInrGrouped(S.streeShaktiBudgetCr)} Cr Stree Shakti budget = ₹${fmtNum(F.minAccuracyCr)}–${fmtNum(F.maxAccuracyCr)} Cr, plus ₹${fmtNum(F.minPaperSavingCr)}–${fmtNum(F.maxPaperSavingCr)} Cr paper savings = ₹${fmtNum(F.minCombinedCr)}–${fmtNum(F.maxCombinedCr)} Cr. Reported reimbursement runs at about ₹${fmtInrGrouped(S.streeShaktiMonthlyReimbursementCr)} Cr a month, above the budget figure.`,
+      matters:
+        'Accuracy here means paying for journeys that really happened: free travel for women does not change. It is not a loss to APSRTC and not a cut.',
+      transition: 'Next, let us see how digital tickets create a new commercial revenue engine.',
+    },
+  },
+
+  /* ── SLIDE 05 · AD FUNNEL ─────────────────────────────────────────────────── */
+  {
+    kind: 'tg-ad-funnel',
+    id: 'slide-05-ad-funnel',
+    sectionTitle: 'Ticket Monetization',
+    headline: 'Every digital ticket *creates a new revenue opportunity.*',
+    prominentStatement: 'New non-fare revenue with ₹0 increase in bus fares.',
+    funnelSteps: [
+      { value: lakh(S.dailyPassengerJourneys), label: 'Daily passenger journeys', sub: 'APSRTC, Apr–Sep 2026', accent: 'sky', widthPct: 100 },
+      { value: `${Math.round(S.digitalAdoption * 100)}%`, label: 'Target digital adoption', sub: 'App & WhatsApp shift', accent: 'teal', widthPct: 78 },
+      {
+        value: lakh(DERIVED_OPERATIONS.dailyDigitalSessions),
+        label: 'Daily digital ticket sessions',
+        sub: `${fmtInrGrouped(DERIVED_OPERATIONS.dailyDigitalSessions)} tickets/day`,
+        accent: 'marigold',
+        widthPct: 62,
+      },
+      { value: `${S.impressionsPerTicket.toFixed(1)}×`, label: 'Ad views per digital ticket', sub: 'Booking · Ride · Check', accent: 'rose', widthPct: 50 },
+      {
+        value: lakh(DERIVED_OPERATIONS.dailyImpressions),
+        label: 'Daily ad impression capacity',
+        sub: `Exact ${DERIVED_OPERATIONS.dailyImpressionsLakh.toFixed(3)} Lakh/day`,
+        accent: 'emerald',
+        widthPct: 76,
+      },
+      {
+        value: `${fmtNum(DERIVED_OPERATIONS.monthlyImpressionsCr)} Crore`,
+        label: 'Monthly impression capacity',
+        sub: `${DERIVED_OPERATIONS.monthlyImpressionsCr.toFixed(4)} Cr / 30 days`,
+        accent: 'emerald',
+        widthPct: 92,
+      },
+    ],
+    footnote: 'Ad impressions reflect inventory capacity, not monetized impressions; journeys are not unique users.',
+    notes: {
+      explain:
+        'Show on the phone how an approved local ad (a supermarket, clinic, or coaching centre) appears below the QR ticket without affecting scanning or fares.',
+      numbers: `${fmtNum(S.dailyPassengerJourneys / 1e5)} lakh daily journeys × 30% = ${DERIVED_OPERATIONS.dailyDigitalSessionsLakh.toFixed(3)} lakh sessions × 2.5 = ${DERIVED_OPERATIONS.dailyImpressionsLakh.toFixed(3)} lakh daily impressions × 30 days = ${DERIVED_OPERATIONS.monthlyImpressionsCr.toFixed(4)} crore monthly impressions.`,
+      matters: 'Advertisers pay for reach. Passengers never pay extra.',
+      transition: 'Let us look at the annual revenue at 25 paise to ₹1 per digital ticket.',
+    },
+  },
+
+  /* ── SLIDE 06 · REVENUE PROJECTIONS ───────────────────────────────────────── */
+  {
+    kind: 'tg-revenue-projections',
+    id: 'slide-06-revenue-projections',
+    sectionTitle: 'Commercial Revenue Projections',
+    headline: 'From 25 paise to ₹1 *per digital ticket.*',
+    supportingHeadline: `₹${fmtNum(cons.annualCrExact)}–₹${fmtNum(agg.annualCrExact)} Crore in potential annual commercial revenue.`,
+    baselineSummary: `${fmtNum(S.dailyPassengerJourneys / 1e5)}L/day · 30% digital · ${fmtInrGrouped(DERIVED_OPERATIONS.dailyDigitalSessions)} sessions/day`,
+    formula: 'Sessions/day × Rate/ticket × 365 days',
+    scenarios: SCENARIO_LIST.map((sc) => ({
+      key: sc.key,
+      label: sc.label,
+      yieldTag: sc.yieldLabel,
+      annualCr: `₹${fmtNum(sc.annualCrExact)} Cr`,
+      annualNumeric: sc.annualCrExact,
+      dailyText: `₹${fmtNum(sc.dailyLakhExact)} Lakh`,
+      monthlyText: `₹${fmtNum(sc.monthlyCrExact)} Cr`,
+      accent: sc.accent,
+      featured: sc.key === 'moderate',
+    })),
+    disclaimers: ['Gross commercial projections (not guaranteed profit)', '₹0 extra fare charged to passengers', 'Subject to advertiser demand & fill rates'],
+    footnote: `Yield assumptions (25p / 50p / ₹1) across ${fmtInrGrouped(DERIVED_OPERATIONS.annualDigitalSessions)} annual sessions (365 days).`,
+    notes: {
+      explain: 'Three yield scenarios: Conservative (25 paise), Moderate (50 paise), Aggressive (₹1). Each doubles the one before.',
+      numbers: SCENARIO_LIST.map(
+        (sc) =>
+          `${sc.label} (${sc.yieldLabel}) = ₹${fmtNum(sc.dailyLakhExact)} lakh/day, ₹${fmtNum(sc.monthlyCrExact)} Cr/month, ₹${fmtNum(sc.annualCrExact)} Cr/year`,
+      ).join('. ') + `. Based on ${fmtInrGrouped(DERIVED_OPERATIONS.dailyDigitalSessions)} digital sessions a day.`,
+      matters:
+        'Passengers are never charged 25p, 50p or ₹1: these are what advertisers pay. Statewide figures are not what the pilot fleet would earn.',
+      transition: 'Now let us look at the six channels that earn this per-ticket revenue.',
+    },
+  },
+
+  /* ── SLIDE 07 · REVENUE CHANNELS ──────────────────────────────────────────── */
+  {
+    kind: 'tg-revenue-channels',
+    id: 'slide-07-revenue-channels',
+    sectionTitle: 'Commercial Revenue Verticals',
+    headline: 'How Transit generates *commercial revenue.*',
+    channels: [
+      {
+        num: '01',
+        title: 'Hyperlocal Advertising',
+        icon: 'store',
+        accent: 'emerald',
+        description: 'Nearby clinics, supermarkets, and colleges reach destination-bound riders.',
+        highlight: 'Sponsored ticket placement',
+        visualTag: 'Ticket Slot',
+      },
+      {
+        num: '02',
+        title: 'Sponsored Offers & Affiliates',
+        icon: 'sparkles',
+        accent: 'sky',
+        description: 'Opt-in commuter coupons earn partner commissions on verified redemptions.',
+        highlight: 'Commission per redemption',
+        visualTag: 'Opt-In Coupons',
+      },
+      {
+        num: '03',
+        title: "Women's & SHG Marketplace",
+        icon: 'shoppingBag',
+        accent: 'rose',
+        description: 'Visibility for Andhra Pradesh women enterprises and Self-Help Group products.',
+        highlight: 'Supports local SHG livelihoods',
+        visualTag: 'SHG Focus',
+      },
+      {
+        num: '04',
+        title: 'Last-Mile & Intercity Links',
+        icon: 'route',
+        accent: 'teal',
+        description: 'Approved feeder connections and links to APSRTC intercity booking.',
+        highlight: 'Referral fee per trip',
+        visualTag: 'Mobility Links',
+      },
+      {
+        num: '05',
+        title: 'Corporate & Campus Passes',
+        icon: 'building',
+        accent: 'marigold',
+        description: 'Bulk digital commuter passes for offices, industrial parks, and universities.',
+        highlight: 'Recurring institutional volume',
+        visualTag: 'Bulk Passes',
+      },
+      {
+        num: '06',
+        title: 'WhatsApp & Telugu Audio',
+        icon: 'message',
+        accent: 'emerald',
+        description: 'Sponsored WhatsApp ticket cards and policy-approved Telugu voice spots.',
+        highlight: 'Consent & APSRTC policy gated',
+        visualTag: 'WhatsApp + Audio',
+      },
+    ],
+    complianceNote:
+      'User consent required on WhatsApp; Telugu audio spots need APSRTC sign-off and never interrupt bus announcements.',
+    footnote:
+      'Channels explain how per-ticket yield is achieved, not separate revenue on top of Slide 06. No tobacco, alcohol, or gambling ads.',
+    notes: {
+      explain: 'Six ways the per-ticket yield is earned. Each one fits APSRTC’s passengers, and none adds a separate total on top of Slide 06.',
+      numbers: 'No per-channel totals are claimed. Rates are agreed with partners during the pilot and sit inside the 25 paise to ₹1 per ticket model.',
+      matters: 'APSRTC approves every channel, especially WhatsApp consent and Telugu audio. Tobacco, alcohol and gambling ads are excluded.',
+      transition: 'Now let us bring together the financial benefits for the Government of Andhra Pradesh and APSRTC.',
+    },
+  },
+
+  /* ── SLIDE 08 · GOVERNMENT BENEFITS ───────────────────────────────────────── */
+  {
+    kind: 'tg-gov-benefits',
+    id: 'slide-08-gov-benefits',
+    sectionTitle: 'Government Savings & Share',
+    headline: 'Generate additional revenue. *Protect public expenditure.*',
+    subsidySection: {
+      title: '01 · Stree Shakti Accountability',
+      allocation: `₹${fmtInrGrouped(S.streeShaktiBudgetCr)} Cr`,
+      highlight: `₹${fmtNum(F.minAccuracyCr)}–${fmtNum(F.maxAccuracyCr)} Cr`,
+      explain: 'Verified digital journeys make reimbursement precise.',
+      bars: F.accuracySensitivity.map((x) => ({ pctLabel: x.pctLabel, savingsCr: x.savingsCr, highlighted: x.rate >= 0.05 })),
+    },
+    paperSection: {
+      title: '02 · Paper Ticket Savings',
+      value: `₹${fmtNum(F.minPaperSavingCr)}–${fmtNum(F.maxPaperSavingCr)} Cr`,
+      formulaText: `~${fmtNum(DERIVED_OPERATIONS.annualPassengerJourneysCr)} Cr tickets × 30%–50% digital`,
+    },
+    fareSection: {
+      title: '03 · Paid Fare Recovery',
+      value: 'In pilot',
+      explain: `${S.cashShareOfTicketRevenuePct}% of ticket revenue is cash; UPI & QR audit measured in pilot`,
+    },
+    commercialSection: {
+      title: '04 · APSRTC Commercial Share',
+      highlight: `₹${fmtNum(cons.apsrtcMinCrExact)}–₹${fmtNum(agg.apsrtcMaxCrExact)} Cr`,
+      rows: SCENARIO_LIST.map((sc) => ({
+        label: `${sc.label} (${sc.yieldLabel})`,
+        gross: `₹${fmtNum(sc.annualCrExact)} Cr`,
+        share: `₹${fmtNum(sc.apsrtcMinCrExact)}–₹${fmtNum(sc.apsrtcMaxCrExact)} Cr`,
+        accent: sc.accent,
+      })),
+      note: 'Proposed 30%–40% of gross commercial revenue (contractual; separate from expenditure savings).',
+    },
+    footnote: 'Savings, fare gains & commercial share are separate categories, never combined into one guaranteed profit.',
+    notes: {
+      explain:
+        'Four separate benefits on one slide: Stree Shakti accuracy for the State, paper savings and fare recovery for APSRTC, and APSRTC’s 30%–40% commercial share.',
+      numbers: `Accuracy on the ₹${fmtInrGrouped(S.streeShaktiBudgetCr)} Cr budget: ${F.accuracySensitivity.map((x) => `${x.pctLabel} = ₹${fmtNum(x.savingsCr)} Cr`).join(', ')}. Paper: ₹${fmtNum(F.minPaperSavingCr)}–${fmtNum(F.maxPaperSavingCr)} Cr. Fare recovery: no published APSRTC estimate, so it is measured in the pilot. APSRTC 30%–40% share: ${SCENARIO_LIST.map((sc) => `${sc.label} ₹${fmtNum(sc.apsrtcMinCrExact)}–₹${fmtNum(sc.apsrtcMaxCrExact)} Cr`).join(', ')}.`,
+      matters: 'Nothing is double-counted, and State reimbursement is never mixed with APSRTC’s commercial income.',
+      transition: 'Now let us see how the 60-day Visakhapatnam pilot can be funded through CSR and external support.',
+    },
+  },
+
+  /* ── SLIDE 09 · CSR & INVESTMENT ──────────────────────────────────────────── */
+  {
+    kind: 'tg-csr-investment',
+    id: 'slide-09-csr-investment',
+    sectionTitle: 'CSR Funding & Investment',
+    headline: 'Public benefit through *CSR-supported innovation.*',
+    heroZero: { value: '₹0', label: 'Target upfront government capex', sub: 'Subject to CSR & external funding confirmation' },
+    phase1: {
+      title: `Phase 1 · ${S.pilotDurationDays}-Day Pilot Breakdown`,
+      total: `₹${INVESTMENT_TOTALS.pilotMinLakh}–₹${INVESTMENT_TOTALS.pilotMaxLakh} Lakh`,
+      fundingBullets: ['Eligible CSR funding', 'Public-benefit partners', 'Private commercial ad budget'],
+      breakdown: [
+        { label: 'Mobile app, WhatsApp QR & offline ticket engine', range: `₹${b.appWhatsappQr[0]}–${b.appWhatsappQr[1]} Lakh`, maxLakh: b.appWhatsappQr[1], accent: 'emerald' },
+        { label: 'Ticket machine integration & government dashboard', range: `₹${b.timDashboard[0]}–${b.timDashboard[1]} Lakh`, maxLakh: b.timDashboard[1], accent: 'sky' },
+        { label: 'Ad server, cloud hosting & security audit', range: `₹${b.adServerCloudSecurity[0]}–${b.adServerCloudSecurity[1]} Lakh`, maxLakh: b.adServerCloudSecurity[1], accent: 'orange' },
+        { label: 'Passenger onboarding & field support', range: `₹${b.onboardingFieldSupport[0]}–${b.onboardingFieldSupport[1]} Lakh`, maxLakh: b.onboardingFieldSupport[1], accent: 'teal' },
+      ],
+    },
+    csrFlow: ['CSR Partners', 'Eligible Public Scope', '60-Day Pilot', 'Social Impact'],
+    socialOutcomes: ['Student Access', "Women's Safety", 'Digital Inclusion', 'Smart-Card Access'],
+    phase2: {
+      title: 'Phase 2 · Statewide Year 1',
+      total: `₹${fmtNum(INVESTMENT_TOTALS.statewideMinCr)}–₹${fmtNum(INVESTMENT_TOTALS.statewideMaxCr)} Cr`,
+      items: [
+        { label: 'Enterprise cloud & WhatsApp APIs', range: `₹${fmtNum(sw.cloudWhatsappApi[0])}–${fmtNum(sw.cloudWhatsappApi[1])} Cr` },
+        { label: 'Regional ad sales operations', range: `₹${fmtNum(sw.regionalAdSales[0])}–${fmtNum(sw.regionalAdSales[1])} Cr` },
+        { label: `Promotion & ${S.depots}-depot rollout`, range: `₹${fmtNum(sw.promotionDepotSupport[0])}–${fmtNum(sw.promotionDepotSupport[1])} Cr` },
+      ],
+      note: 'Mixed financing: commercial revenue, private capital & eligible CSR.',
+    },
+    governanceNote: 'Ad servers & sales funded privately. CSR unconfirmed; Schedule VII legal compliance with zero ad rights promised.',
+    footnote: 'Indicative budgets, to be confirmed with APSRTC and funding partners before the pilot starts. No per-bus fees.',
+    notes: {
+      explain:
+        'The pilot is funded through CSR and external partners. Public-benefit parts (access, inclusion) are kept separate from the commercial ad system.',
+      numbers: `Phase 1 (₹${INVESTMENT_TOTALS.pilotMinLakh}–${INVESTMENT_TOTALS.pilotMaxLakh} lakh): app, WhatsApp & offline QR ₹${b.appWhatsappQr[0]}–${b.appWhatsappQr[1]}L; ticket machine integration & dashboard ₹${b.timDashboard[0]}–${b.timDashboard[1]}L; ad server, cloud & security ₹${b.adServerCloudSecurity[0]}–${b.adServerCloudSecurity[1]}L; onboarding & field support ₹${b.onboardingFieldSupport[0]}–${b.onboardingFieldSupport[1]}L. Phase 2 Year 1 (₹${fmtNum(INVESTMENT_TOTALS.statewideMinCr)}–${fmtNum(INVESTMENT_TOTALS.statewideMaxCr)} Cr): cloud & APIs, ad sales, promotion across ${S.depots} depots.`,
+      matters: 'CSR money never buys ad rights, which keeps donors and government clear of Companies Act risk. No CSR sponsor is committed yet.',
+      transition: 'Once approvals and funding are in place, here is the 60-day plan.',
+    },
+  },
+
+  /* ── SLIDE 10 · 60-DAY PILOT ──────────────────────────────────────────────── */
+  {
+    kind: 'tg-pilot-60',
+    id: 'slide-10-pilot-60',
+    sectionTitle: '60-Day Pilot Plan',
+    headline: 'From approval to *measurable outcomes in 60 days.*',
+    indicators: [
+      { value: `${S.pilotDurationDays} Days`, label: 'Pilot duration', sub: 'Post-approval kickoff', accent: 'marigold' },
+      { value: `${S.pilotTargetBuses} Buses`, label: 'Pilot fleet', sub: 'Visakhapatnam city', accent: 'sky' },
+      { value: '1–2 Depots', label: 'Target sites', sub: 'Chosen with APSRTC', accent: 'teal' },
+      { value: `${fmtNum(PILOT.dailyJourneys / 1e5)} Lakh`, label: 'Daily journeys', sub: 'Pilot scope (estimate)', accent: 'rose' },
+      { value: `₹${INVESTMENT_TOTALS.pilotMinLakh}–${INVESTMENT_TOTALS.pilotMaxLakh} Lakh`, label: 'Pilot budget', sub: 'CSR & external target', accent: 'emerald' },
+    ],
+    stages: [
+      { days: 'Days 01–10', title: 'Approvals & Readiness', accent: 'sky', items: ['Govt approval & pilot MoU', 'CSR funding confirmation', 'Depot & ticket machine check', 'Baseline financial capture'] },
+      { days: 'Days 11–25', title: 'Build & Integration', accent: 'teal', items: ['QR & WhatsApp ticketing', 'Ticket machine sync', 'Govt audit dashboard', 'Security & privacy QA'] },
+      { days: 'Days 26–45', title: 'Controlled Live Pilot', accent: 'marigold', items: ['Conductor & staff training', 'Commuter QR onboarding', 'Sponsored ticket ad go-live', 'Daily depot monitoring'] },
+      { days: 'Days 46–60', title: 'Audit & State Decision', accent: 'emerald', items: ['Ad revenue verification', 'Reimbursement & paper audit', 'Passenger feedback report', 'Statewide rollout review'] },
+    ],
+    locationsNote: 'Proposed: Visakhapatnam city depots, selected with APSRTC',
+    successIndicators: [
+      'Digital adoption',
+      'QR validation reliability',
+      'Actual advertising revenue',
+      'Reimbursement accuracy',
+      'Paper ticket reduction',
+      'Passenger satisfaction',
+      'Accessibility & safety outcomes',
+    ],
+    footnote: '60-day schedule begins only after government approvals, CSR/external funding, depot access & ticket system readiness.',
+    notes: {
+      explain: 'Four phases over 60 days. Days 01–10 confirm funding and ticket system compatibility before any passenger sees anything.',
+      numbers: `60 days · 200 buses · 1–2 Visakhapatnam depots · about ${fmtNum(PILOT.dailyJourneys / 1e5)} lakh daily journeys (Visakhapatnam’s reported ${lakh(S.vizagDailyPassengers, 1)} a day on ${S.vizagBuses} buses, scaled to 200) · ₹${INVESTMENT_TOTALS.pilotMinLakh}–${INVESTMENT_TOTALS.pilotMaxLakh} lakh budget · 7 success indicators at Day 60.`,
+      matters: 'The government sees audited Visakhapatnam results before committing to anything statewide.',
+      transition: 'If the pilot succeeds and the government approves, here is how Transit scales across the state.',
+    },
+  },
+
+  /* ── SLIDE 11 · STATEWIDE EXPANSION ───────────────────────────────────────── */
+  {
+    kind: 'tg-scale-monitoring',
+    id: 'slide-11-scale-monitoring',
+    sectionTitle: 'Statewide Expansion & Monitoring',
+    headline: 'Start in Visakhapatnam. *Scale across Andhra Pradesh.*',
+    phases: ['Visakhapatnam', 'Regional corridors', 'Statewide AP'],
+    cities: [
+      { name: 'Visakhapatnam', x: 430, y: 136, primary: true },
+      { name: 'Rajahmundry', x: 354, y: 173, side: 'left' },
+      { name: 'Vijayawada', x: 292, y: 199 },
+      { name: 'Tirupati', x: 226, y: 354 },
+      { name: 'Kurnool', x: 152, y: 236, side: 'left' },
+    ],
+    mapCaption: 'AP Rollout: Visakhapatnam → Corridors → Statewide',
+    mapFooter: `${S.depots} Depots · ${fmtInrGrouped(S.routes)} Routes`,
+    statewideStats: [
+      { value: `${fmtInrGrouped(S.buses)} Buses`, label: 'Statewide fleet coverage', accent: 'marigold' },
+      { value: `${fmtInrGrouped(S.routes)} Routes`, label: 'Urban & district corridors', accent: 'teal' },
+      { value: `${S.depots} Depots`, label: 'Full APSRTC depot network', accent: 'sky' },
+      { value: lakh(S.dailyPassengerJourneys), label: 'Daily passenger journeys', accent: 'emerald' },
+    ],
+    dashboardMetrics: [
+      { label: 'Digital adoption', value: `30% (${fmtNum(DERIVED_OPERATIONS.dailyDigitalSessionsLakh)}L)`, accent: 'sky' },
+      { label: 'Commercial revenue', value: `₹${fmtNum(mod.annualCrExact)} Cr/yr`, accent: 'marigold' },
+      { label: 'APSRTC share (30–40%)', value: `₹${fmtNum(mod.apsrtcMinCrExact)}–${fmtNum(mod.apsrtcMaxCrExact)} Cr`, accent: 'emerald' },
+      { label: 'Stree Shakti scans', value: `${fmtNum(PILOT.womenDigitalScansPerDay / 1e5)}L/day`, accent: 'rose' },
+      { label: 'Reimbursement audit', value: 'Audited Logs', accent: 'teal' },
+      { label: 'Route occupancy', value: `${S.occupancyPct.toFixed(2)}%`, accent: 'marigold' },
+      { label: 'Network scope', value: `${fmtInrGrouped(S.routes)} routes`, accent: 'sky' },
+    ],
+    approvalStatement: 'Statewide expansion proceeds only after 60-day pilot verification and formal government approval.',
+    footnote: 'Dashboard figures are illustrative; statewide expansion requires pilot evaluation and government approval.',
+    notes: {
+      explain:
+        'Show the rollout across Andhra Pradesh (Visakhapatnam, then the Rajahmundry and Vijayawada corridors, then Tirupati, Kurnool and all depots) beside the government dashboard.',
+      numbers: `Statewide footprint: ${network} and ${fmtNum(S.dailyPassengerJourneys / 1e5)} lakh daily journeys (APSRTC, Apr–Sep 2026). Stree Shakti scans assume 30% of the reported ${lakh(S.womenFreeTravelPerDay, 0)} daily women passengers use a digital pass. Dashboard values are illustrative.`,
+      matters: 'Live audit visibility for Transport and Finance, with every statewide step gated on pilot results.',
+      transition: 'We close with the summary and our pilot approval request.',
+    },
+  },
+
+  /* ── SLIDE 12 · FINAL PROPOSAL ────────────────────────────────────────────── */
+  {
+    kind: 'tg-closing',
+    id: 'slide-12-closing',
+    sectionTitle: 'Final Proposal',
+    headline: 'A smarter transport system.\n*A stronger financial future for Andhra Pradesh.*',
+    highlights: [
+      { value: `₹${fmtNum(cons.annualCrExact)}–₹${fmtNum(agg.annualCrExact)} Cr`, label: 'Potential annual commercial revenue', accent: 'emerald' },
+      { value: `₹${fmtNum(F.minCombinedCr)}–₹${fmtNum(F.maxCombinedCr)} Cr`, label: 'Illustrative accuracy & paper savings', accent: 'teal' },
+      { value: `₹${INVESTMENT_TOTALS.pilotMinLakh}–₹${INVESTMENT_TOTALS.pilotMaxLakh} Lakh`, label: 'CSR & externally funded pilot budget', accent: 'marigold' },
+      { value: `${S.pilotDurationDays} Days`, label: 'Visakhapatnam pilot window', accent: 'sky' },
+    ],
+    zeroCapexNote: 'Target ₹0 upfront government capex (subject to funding confirmation)',
+    approvalTitle: 'Approval Requested · Government of Andhra Pradesh & APSRTC',
+    approvalRequest:
+      'Sanction a non-exclusive 60-day Visakhapatnam pilot across ~200 APSRTC buses, subject to CSR funding readiness and technical sign-off.',
+    brand: {
+      name: 'Transit',
+      tagline: 'Digital Mobility. Transparent Governance. Sustainable Revenue.',
+      preparedFor: 'Prepared for Government of Andhra Pradesh & APSRTC',
+    },
+    image: '/images/cover-bus.jpg',
+    notes: {
+      explain: 'Close with the four highlights, the conditional ₹0 capex statement, and the non-exclusive 60-day Visakhapatnam pilot request.',
+      numbers: `₹${fmtNum(cons.annualCrExact)}–₹${fmtNum(agg.annualCrExact)} Cr potential gross commercial revenue (25p–₹1 per ticket); ₹${fmtNum(F.minCombinedCr)}–₹${fmtNum(F.maxCombinedCr)} Cr illustrative accuracy and paper savings; ₹${INVESTMENT_TOTALS.pilotMinLakh}–₹${INVESTMENT_TOTALS.pilotMaxLakh} lakh pilot budget; 60 days on about 200 Visakhapatnam buses.`,
+      matters: 'A low-risk decision: prove the numbers on 200 buses before any statewide commitment.',
+      transition: 'Thank you. We welcome your questions and guidance on the pilot.',
+    },
+  },
+]
