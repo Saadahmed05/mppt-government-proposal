@@ -6,7 +6,7 @@
  *   [GLANCE] APSRTC "At a Glance" as on 01.10.2026, https://apsrtc.ap.gov.in/images/AT%20a%20GLANCE%20011026.pdf
  *            (scanned image, read cell by cell; official, profit and loss provisional)
  *   [IT]     APSRTC IT initiatives page, https://apsrtc.ap.gov.in/itinitiatives.php (official, undated)
- *   [PRS]    PRS Legislative Research, Andhra Pradesh Budget Analysis 2026-27 (official budget figures)
+ *   [PRS]    PRS Legislative Research, Andhra Pradesh Budget Analysis 2026-2027 (official budget figures)
  *   [DC]     Deccan Chronicle reports on Stree Shakti (Oct 2026) (reported)
  *   [MKT]    published India messaging rates, Dec 2026, before 18% GST: Meta WhatsApp rate card via resellers,
  *            DLT SMS bulk rate cards, Amazon SES ($0.10 per 1,000). Indicative; to be confirmed in writing
@@ -31,7 +31,7 @@ export const SOURCE_INPUTS = {
   cashShareOfTicketRevenuePct: 85, // share of ticket revenue in cash (UTS project text, about 2022)
 
   // Stree Shakti free travel for women
-  streeShaktiBudgetCr: 1420, // [PRS] budget estimate 2026-27
+  streeShaktiBudgetCr: 1420, // [PRS] budget estimate 2026-2027
   streeShaktiMonthlyReimbursementCr: 160, // [DC] reported, Oct 2026
   womenFreeTravelPerDay: 2_400_000, // [DC] reported, Oct 2026
   minReimbursementAccuracy: 0.05, // [ASSUMPTION] illustrative sensitivity
