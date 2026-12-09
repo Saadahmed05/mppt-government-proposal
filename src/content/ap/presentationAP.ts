@@ -381,6 +381,12 @@ export const apPresentation15: SlideSpec[] = [
     subsidySection: {
       title: '01 · Stree Shakti Accountability',
       allocation: `₹${fmtInrGrouped(S.streeShaktiBudgetCr)} Cr`,
+      allocationLabel: 'Budget 2026-27',
+      budgetFacts: [
+        { value: `~₹${S.streeShaktiMonthlyReimbursementCr} Cr`, label: 'Paid to APSRTC a month (reported)' },
+        { value: `₹${fmtInrGrouped(F.streeShaktiRunRateCr)} Cr`, label: 'Yearly at that pace' },
+        { value: `${fmtNum(S.womenFreeTravelPerDay / 1e5, 0)} lakh`, label: 'Women travel free daily' },
+      ],
       highlight: `₹${fmtNum(F.minAccuracyCr)}–${fmtNum(F.maxAccuracyCr)} Cr`,
       explain: 'Verified digital journeys make reimbursement precise.',
       bars: F.accuracySensitivity.map((x) => ({ pctLabel: x.pctLabel, savingsCr: x.savingsCr, highlighted: x.rate >= 0.05 })),
@@ -410,7 +416,7 @@ export const apPresentation15: SlideSpec[] = [
     notes: {
       explain:
         'Four separate benefits on one slide: Stree Shakti accuracy for the State, paper savings and fare recovery for APSRTC, and APSRTC’s 30%–40% commercial share.',
-      numbers: `Accuracy on the ₹${fmtInrGrouped(S.streeShaktiBudgetCr)} Cr budget: ${F.accuracySensitivity.map((x) => `${x.pctLabel} = ₹${fmtNum(x.savingsCr)} Cr`).join(', ')}. Paper: ₹${fmtNum(F.minPaperSavingCr)}–${fmtNum(F.maxPaperSavingCr)} Cr. Fare recovery: no published APSRTC estimate, so it is measured in the pilot. APSRTC 30%–40% share: ${SCENARIO_LIST.map((sc) => `${sc.label} ₹${fmtNum(sc.apsrtcMinCrExact)}–₹${fmtNum(sc.apsrtcMaxCrExact)} Cr`).join(', ')}.`,
+      numbers: `Stree Shakti budget 2026-27: ₹${fmtInrGrouped(S.streeShaktiBudgetCr)} Cr; reported payments of about ₹${S.streeShaktiMonthlyReimbursementCr} Cr a month run at ₹${fmtInrGrouped(F.streeShaktiRunRateCr)} Cr a year, so the saving below is conservative. Accuracy on the ₹${fmtInrGrouped(S.streeShaktiBudgetCr)} Cr budget: ${F.accuracySensitivity.map((x) => `${x.pctLabel} = ₹${fmtNum(x.savingsCr)} Cr`).join(', ')}. Paper: ₹${fmtNum(F.minPaperSavingCr)}–${fmtNum(F.maxPaperSavingCr)} Cr. Fare recovery: no published APSRTC estimate, so it is measured in the pilot. APSRTC 30%–40% share: ${SCENARIO_LIST.map((sc) => `${sc.label} ₹${fmtNum(sc.apsrtcMinCrExact)}–₹${fmtNum(sc.apsrtcMaxCrExact)} Cr`).join(', ')}.`,
       matters: 'Nothing is double-counted, and State reimbursement is never mixed with APSRTC’s commercial income.',
       transition: 'Now let us see how the 60-day Amaravati pilot can be funded through CSR and external support.',
     },

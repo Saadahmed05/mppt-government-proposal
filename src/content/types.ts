@@ -151,6 +151,8 @@ export type SlideSpec =
       subsidySection: {
         title: string
         allocation: string
+        allocationLabel: string
+        budgetFacts: { value: string; label: string }[]
         highlight: string
         explain: string
         bars: { pctLabel: string; savingsCr: number; highlighted?: boolean }[]

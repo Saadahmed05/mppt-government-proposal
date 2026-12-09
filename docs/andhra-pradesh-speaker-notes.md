@@ -57,7 +57,7 @@ Audience: Government of Andhra Pradesh, Transport Department, APSRTC leadership 
 ### Slide 08: Government Savings & Share: Generate additional revenue. Protect public expenditure.
 
 - **What to explain:** Four separate benefits on one slide: Stree Shakti accuracy for the State, paper savings and fare recovery for APSRTC, and APSRTC’s 30%–40% commercial share.
-- **How to explain the numbers:** Accuracy on the ₹1,420 Cr budget: 1% = ₹14.20 Cr, 3% = ₹42.60 Cr, 5% = ₹71.00 Cr, 8% = ₹113.60 Cr. Paper: ₹3.91–9.78 Cr. Fare recovery: no published APSRTC estimate, so it is measured in the pilot. APSRTC 30%–40% share: Conservative ₹3.67–₹4.89 Cr, Moderate ₹7.34–₹9.78 Cr, Aggressive ₹14.67–₹19.56 Cr.
+- **How to explain the numbers:** Stree Shakti budget 2026-27: ₹1,420 Cr; reported payments of about ₹160 Cr a month run at ₹1,920 Cr a year, so the saving below is conservative. Accuracy on the ₹1,420 Cr budget: 1% = ₹14.20 Cr, 3% = ₹42.60 Cr, 5% = ₹71.00 Cr, 8% = ₹113.60 Cr. Paper: ₹3.91–9.78 Cr. Fare recovery: no published APSRTC estimate, so it is measured in the pilot. APSRTC 30%–40% share: Conservative ₹3.67–₹4.89 Cr, Moderate ₹7.34–₹9.78 Cr, Aggressive ₹14.67–₹19.56 Cr.
 - **Why it matters to the government:** Nothing is double-counted, and State reimbursement is never mixed with APSRTC’s commercial income.
 - **Transition to next slide:** Now let us see how the 60-day Amaravati pilot can be funded through CSR and external support.
 

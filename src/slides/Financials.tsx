@@ -333,12 +333,21 @@ export function TgGovBenefits({ s }: { s: Of<'tg-gov-benefits'> }) {
                 <div className="mt-1 text-[21px] text-mute">{s.subsidySection.explain}</div>
               </div>
               <div className="shrink-0 text-right">
-                <div className="font-mono text-[14px] text-faint">Annual Allocation</div>
+                <div className="font-mono text-[14px] text-faint">{s.subsidySection.allocationLabel}</div>
                 <div className="text-[40px] font-extrabold leading-none text-paper tnum">{s.subsidySection.allocation}</div>
               </div>
             </div>
 
-            <div className="my-2 grid h-[210px] grid-cols-4 items-end gap-5">
+            <div className="mt-4 grid grid-cols-3 gap-3">
+              {s.subsidySection.budgetFacts.map((f) => (
+                <div key={f.label} className="rounded-xl border border-line bg-ink/70 px-4 py-2.5">
+                  <div className="text-[24px] font-extrabold leading-none text-paper tnum">{f.value}</div>
+                  <div className="mt-1.5 text-[16px] leading-snug text-mute">{f.label}</div>
+                </div>
+              ))}
+            </div>
+
+            <div className="my-2 grid h-[170px] grid-cols-4 items-end gap-5">
               {s.subsidySection.bars.map((b, i) => (
                 <div key={b.pctLabel} className="flex h-full flex-col items-center justify-end">
                   <div className={`mb-2 text-[24px] font-extrabold tnum ${b.highlighted ? 'text-emerald' : 'text-paper'}`}>
