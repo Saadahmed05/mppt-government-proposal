@@ -59,7 +59,7 @@ export const apPresentation12: SlideSpec[] = [
     support:
       'Built for Andhra Pradesh leadership: Stree Shakti accountability, non-fare revenue, CSR financing, and a 60-day Visakhapatnam pilot.',
     items: [
-      { num: '01', title: 'Who benefits from Transit?', description: 'Four tailored journeys for children, students, adults, and women.' },
+      { num: '01', title: 'Who benefits from Transit?', description: 'Four tailored journeys, contactless even in a health emergency.' },
       { num: '02', title: "What is APSRTC's financial position?", description: 'Earnings, cost per km, and the current operating gap.' },
       { num: '03', title: 'How much can Transit help save?', description: 'Stree Shakti reimbursement accuracy and paper savings.' },
       { num: '04', title: 'How do digital tickets earn revenue?', description: 'Sponsored ad slots with ₹0 extra cost to passengers.' },
@@ -124,12 +124,18 @@ export const apPresentation12: SlideSpec[] = [
         benefit: 'Free travel with full audit.',
       },
     ],
+    healthReady: {
+      title: 'Ready for health emergencies',
+      text: 'Fully contactless ticketing. In outbreaks like COVID-19 or Nipah, people keep travelling safely: buy on the phone, then scan a QR or tap a smart card at the door.',
+      points: ['No cash or paper changes hands', 'Ticketing runs without a conductor', 'Staff freed for safety & crowding'],
+    },
     footnote: 'Proposed features subject to 60-day pilot evaluation and government approval.',
     notes: {
       explain:
-        'Walk across the four passenger groups. These are proposed features to be tested in the pilot, not features that exist today.',
+        'Walk across the four passenger groups. These are proposed features to be tested in the pilot, not features that exist today. Then point to the band at the bottom: the whole ticket journey can run without contact, which keeps buses moving during an outbreak such as COVID-19 or Nipah.',
       numbers: `Stree Shakti carries about ${lakh(S.womenFreeTravelPerDay, 0)} women a day (reported, Oct 2026). Passengers without smartphones keep a smart card option.`,
-      matters: 'Visible convenience for citizens, while free travel for women stays exactly as it is, with a clean audit trail.',
+      matters:
+        'Visible convenience for citizens, while Stree Shakti free travel stays exactly as it is, with a clean audit trail. In a health emergency, ticketing is automated end to end: no cash, no paper and no hand-to-hand contact, so services can continue and conductors can focus on passenger safety and crowding instead of selling tickets.',
       transition: 'Now let us look at APSRTC’s earnings, costs, and where Transit can help.',
     },
   },

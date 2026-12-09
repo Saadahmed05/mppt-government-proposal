@@ -21,9 +21,9 @@ Audience: Government of Andhra Pradesh, Transport Department, APSRTC leadership 
 
 ### Slide 03: Citizen Benefits: One platform, four tailored journeys.
 
-- **What to explain:** Walk across the four passenger groups. These are proposed features to be tested in the pilot, not features that exist today.
+- **What to explain:** Walk across the four passenger groups. These are proposed features to be tested in the pilot, not features that exist today. Then point to the band at the bottom: the whole ticket journey can run without contact, which keeps buses moving during an outbreak such as COVID-19 or Nipah.
 - **How to explain the numbers:** Stree Shakti carries about 24 Lakh women a day (reported, Oct 2026). Passengers without smartphones keep a smart card option.
-- **Why it matters to the government:** Visible convenience for citizens, while free travel for women stays exactly as it is, with a clean audit trail.
+- **Why it matters to the government:** Visible convenience for citizens, while Stree Shakti free travel stays exactly as it is, with a clean audit trail. In a health emergency, ticketing is automated end to end: no cash, no paper and no hand-to-hand contact, so services can continue and conductors can focus on passenger safety and crowding instead of selling tickets.
 - **Transition to next slide:** Now let us look at APSRTC’s earnings, costs, and where Transit can help.
 
 ### Slide 04: APSRTC Financial Position: Understanding APSRTC's financial opportunity.

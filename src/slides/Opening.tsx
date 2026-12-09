@@ -168,7 +168,8 @@ export function TgAgenda({ s }: { s: Of<'tg-agenda'> }) {
 export function TgAudiences({ s }: { s: Of<'tg-audiences'> }) {
   return (
     <SlideFrame eyebrow="03 · Citizen Benefits" headline={s.headline} footnote={s.footnote} backdrop="a">
-      <div className="grid h-full grid-cols-4 gap-7 pb-1">
+      <div className="flex h-full flex-col gap-5 pb-1">
+      <div className="grid min-h-0 flex-1 grid-cols-4 gap-7">
         {s.audiences.map((a, i) => (
           <Reveal
             key={a.name}
@@ -185,7 +186,7 @@ export function TgAudiences({ s }: { s: Of<'tg-audiences'> }) {
               </span>
             </div>
 
-            <h3 className="mt-7 font-display text-[58px] leading-none text-paper">{a.name}</h3>
+            <h3 className="mt-5 font-display text-[54px] leading-none text-paper">{a.name}</h3>
             <p className={`mt-2.5 text-[24px] font-semibold ${accentText[a.accent]}`}>{a.tagline}</p>
 
             <ul className="mt-6 flex flex-col gap-4 border-t border-line pt-6">
@@ -205,6 +206,26 @@ export function TgAudiences({ s }: { s: Of<'tg-audiences'> }) {
             </div>
           </Reveal>
         ))}
+      </div>
+      {s.healthReady && (
+        <Reveal delay={0.36} className="card-highlight flex items-center gap-6 border-emerald/55 bg-emerald/[0.09] px-7 py-4">
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-emerald/15 text-emerald">
+            <Icon name="shield" size={30} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="font-mono text-[15px] font-semibold uppercase tracking-[0.14em] text-emerald">{s.healthReady.title}</div>
+            <div className="mt-1 text-[21px] leading-snug text-paper">{s.healthReady.text}</div>
+          </div>
+          <div className="flex shrink-0 flex-col gap-1.5">
+            {s.healthReady.points.map((p) => (
+              <span key={p} className="flex items-center gap-2.5 text-[18px] font-semibold text-paper">
+                <Icon name="check" size={18} className="text-emerald" />
+                {p}
+              </span>
+            ))}
+          </div>
+        </Reveal>
+      )}
       </div>
     </SlideFrame>
   )

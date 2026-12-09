@@ -82,6 +82,8 @@ export type SlideSpec =
       headline: string
       image: string
       audiences: AudienceCard[]
+      /** Optional band under the cards: contactless travel during health emergencies. */
+      healthReady?: { title: string; text: string; points: string[] }
       footnote: string
       notes: SpeakerNotes
     }
