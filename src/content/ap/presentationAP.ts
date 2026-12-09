@@ -500,15 +500,9 @@ export const apPresentation12: SlideSpec[] = [
     id: 'slide-11-scale-monitoring',
     sectionTitle: 'Statewide Expansion & Monitoring',
     headline: 'Pilot in Amaravati. *Scale only if it works.*',
-    phases: ['Amaravati pilot', 'Regional corridors', 'Statewide AP'],
-    cities: [
-      { name: 'Amaravati', x: 285, y: 199, primary: true },
-      { name: 'Visakhapatnam', x: 430, y: 136 },
-      { name: 'Rajahmundry', x: 354, y: 173, side: 'left' },
-      { name: 'Tirupati', x: 226, y: 354 },
-      { name: 'Kurnool', x: 152, y: 236, side: 'left' },
-    ],
-    mapCaption: 'Pilot in Amaravati · later phases need separate approval',
+    phases: ['Amaravati pilot', 'Verified results', 'Government decision'],
+    cities: [{ name: 'Amaravati', x: 285, y: 199, primary: true }],
+    mapCaption: 'Pilot zone: Amaravati only',
     mapFooter: `${S.depots} Depots · ${fmtInrGrouped(S.routes)} Routes`,
     statewideStats: [
       { value: `${fmtInrGrouped(S.buses)} Buses`, label: 'Statewide fleet coverage', accent: 'marigold' },
@@ -529,7 +523,7 @@ export const apPresentation12: SlideSpec[] = [
     footnote: 'Dashboard figures are illustrative; statewide expansion requires pilot evaluation and government approval.',
     notes: {
       explain:
-        'Make clear the request today is only the Amaravati pilot. The map shows what could follow if it works and the government approves (regional corridors to Visakhapatnam, Rajahmundry, Tirupati, Kurnool and all depots) beside the government dashboard.',
+        'Make clear the request today is only the Amaravati pilot; the map marks Amaravati and nowhere else. The dashboard shows what the government would monitor, live, if the pilot later grows with its approval.',
       numbers: `Statewide footprint: ${network} and ${fmtNum(S.dailyPassengerJourneys / 1e5)} lakh daily journeys (APSRTC, Apr–Sep 2026). Stree Shakti scans assume 30% of the reported ${lakh(S.womenFreeTravelPerDay, 0)} daily women passengers use a digital pass. Dashboard values are illustrative.`,
       matters: 'Live audit visibility for Transport and Finance, with every statewide step gated on pilot results.',
       transition: 'We close with the summary and our pilot approval request.',

@@ -81,7 +81,7 @@ export function DigitalTicketPhone({
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <div className="font-mono text-[13px] uppercase tracking-wider text-sky">Route 218 · Express</div>
-                  <div className={`mt-0.5 ${compact ? 'text-[21px]' : 'text-[23px]'} font-bold leading-tight text-paper`}>Velagapudi → PNBS Vijayawada</div>
+                  <div className={`mt-0.5 ${compact ? 'text-[21px]' : 'text-[23px]'} font-bold leading-tight text-paper`}>Thullur → Velagapudi</div>
                 </div>
                 <div className="text-right">
                   <div className={`${compact ? 'text-[32px]' : 'text-[36px]'} font-extrabold leading-none text-emerald tnum`}>₹25</div>
@@ -152,7 +152,7 @@ export function WhatsAppTicketMockup() {
 
       <div className="space-y-3 text-[19px]">
         <div className="ml-auto w-fit rounded-xl bg-emerald/25 px-4 py-2 font-medium text-paper">
-          Benz Circle → Pandit Nehru Bus Station
+          Mandadam → Velagapudi Secretariat
         </div>
         <div className="rounded-xl border border-line bg-ink-2 px-4 py-2.5 text-mute">
           <span className="font-bold text-paper">Route 90L · ₹20</span> — Instant UPI payment

@@ -1,5 +1,5 @@
 /**
- * Audit for the 12-slide Andhra Pradesh deck: slide count and order, no Telangana or Hyderabad terms
+ * Audit for the 12-slide Andhra Pradesh deck: slide count and order, no Telangana terms or any city other than Amaravati
  * anywhere in the app, and headline figures that match the model. Run: npm run audit:ap
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs'
@@ -19,7 +19,7 @@ check(slides.length === 12, `expected 12 slides, found ${slides.length}`)
 slides.forEach((s, i) => check(s.sectionTitle === ORDER[i], `slide ${i + 1} is "${s.sectionTitle}", expected "${ORDER[i]}"`))
 slides.forEach((s, i) => check(Object.values(s.notes).every((n) => n.length > 40), `slide ${i + 1} notes incomplete`))
 
-const FORBIDDEN = /Telangana|TGSRTC|Hyderabad|Mahalakshmi|Secunderabad|KPHB|Dilsukhnagar|Mehdipatnam|Kukatpally|Warangal|Karimnagar|Nizamabad|Khammam|iTIMS/
+const FORBIDDEN = /Telangana|TGSRTC|Hyderabad|Mahalakshmi|Visakhapatnam|Vizag|Vijayawada|Tirupati|Tirupathi|Kurnool|Rajahmundry|Nellore|Srikakulam|Anantapur|Guntur|Kakinada|Secunderabad|KPHB|Dilsukhnagar|Mehdipatnam|Kukatpally|Warangal|Karimnagar|Nizamabad|Khammam|iTIMS/
 const walk = (d: string): string[] => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]))
 for (const f of [...walk('src'), 'index.html']) {
   const m = readFileSync(f, 'utf8').match(FORBIDDEN)

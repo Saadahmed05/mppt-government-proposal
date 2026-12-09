@@ -77,7 +77,7 @@ Audience: Government of Andhra Pradesh, Transport Department, APSRTC leadership 
 
 ### Slide 11: Statewide Expansion & Monitoring: Pilot in Amaravati. Scale only if it works.
 
-- **What to explain:** Make clear the request today is only the Amaravati pilot. The map shows what could follow if it works and the government approves (regional corridors to Visakhapatnam, Rajahmundry, Tirupati, Kurnool and all depots) beside the government dashboard.
+- **What to explain:** Make clear the request today is only the Amaravati pilot; the map marks Amaravati and nowhere else. The dashboard shows what the government would monitor, live, if the pilot later grows with its approval.
 - **How to explain the numbers:** Statewide footprint: 10,363 buses · 3,433 routes · 129 depots and 44.66 lakh daily journeys (APSRTC, Apr–Sep 2026). Stree Shakti scans assume 30% of the reported 24 Lakh daily women passengers use a digital pass. Dashboard values are illustrative.
 - **Why it matters to the government:** Live audit visibility for Transport and Finance, with every statewide step gated on pilot results.
 - **Transition to next slide:** We close with the summary and our pilot approval request.
