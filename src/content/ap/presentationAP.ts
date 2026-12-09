@@ -499,7 +499,7 @@ export const apPresentation12: SlideSpec[] = [
     kind: 'tg-scale-monitoring',
     id: 'slide-11-scale-monitoring',
     sectionTitle: 'Statewide Expansion & Monitoring',
-    headline: 'Pilot in Amaravati. *Scale only if it works.*',
+    headline: 'Succeed in Amaravati. *Then scale statewide.*',
     phases: ['Amaravati pilot', 'Verified results', 'Government decision'],
     cities: [{ name: 'Amaravati', x: 285, y: 199, primary: true }],
     mapCaption: 'Pilot zone: Amaravati only',
