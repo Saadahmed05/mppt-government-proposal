@@ -67,7 +67,7 @@ export function DigitalTicketPhone({
               </span>
               <div>
                 <div className="font-mono text-[14px] font-bold tracking-wider text-paper">TRANSIT · APSRTC</div>
-                <div className="font-mono text-[12px] text-mute">VISAKHAPATNAM METRO EXPRESS</div>
+                <div className="font-mono text-[12px] text-mute">AMARAVATI CAPITAL ROUTE</div>
               </div>
             </div>
             <span className="rounded-full border border-emerald/45 bg-emerald/20 px-3 py-0.5 font-mono text-[13px] font-bold text-emerald">
@@ -81,7 +81,7 @@ export function DigitalTicketPhone({
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <div className="font-mono text-[13px] uppercase tracking-wider text-sky">Route 218 · Express</div>
-                  <div className={`mt-0.5 ${compact ? 'text-[21px]' : 'text-[23px]'} font-bold leading-tight text-paper`}>RTC Complex → Gajuwaka</div>
+                  <div className={`mt-0.5 ${compact ? 'text-[21px]' : 'text-[23px]'} font-bold leading-tight text-paper`}>Velagapudi → PNBS Vijayawada</div>
                 </div>
                 <div className="text-right">
                   <div className={`${compact ? 'text-[32px]' : 'text-[36px]'} font-extrabold leading-none text-emerald tnum`}>₹25</div>
@@ -110,7 +110,7 @@ export function DigitalTicketPhone({
                       <span className="rounded-md bg-marigold px-2 py-0.5 font-mono text-[12px] font-bold uppercase tracking-wider text-ink">
                         Sponsored Ad
                       </span>
-                      <span className="font-mono text-[13px] font-medium text-marigold">Dwaraka Nagar · 400m</span>
+                      <span className="font-mono text-[13px] font-medium text-marigold">Thullur · 400m</span>
                     </div>
                     <div className="mt-2 flex items-center gap-3">
                       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-marigold text-ink shadow-md">

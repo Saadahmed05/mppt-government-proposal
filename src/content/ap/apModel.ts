@@ -7,7 +7,7 @@
  *            (scanned image, read cell by cell; official, profit and loss provisional)
  *   [IT]     APSRTC IT initiatives page, https://apsrtc.ap.gov.in/itinitiatives.php (official, undated)
  *   [PRS]    PRS Legislative Research, Andhra Pradesh Budget Analysis 2026-27 (official budget figures)
- *   [DC]     Deccan Chronicle reports on Stree Shakti (Oct 2026) and Visakhapatnam crowding (Dec 2026) (reported)
+ *   [DC]     Deccan Chronicle reports on Stree Shakti (Oct 2026) (reported)
  *   [ASSUMPTION] proposal assumption, to be validated in the pilot
  */
 
@@ -36,9 +36,6 @@ export const SOURCE_INPUTS = {
   maxReimbursementAccuracy: 0.08,
   accuracySensitivityRates: [0.01, 0.03, 0.05, 0.08] as const,
 
-  // Visakhapatnam pilot city [DC]
-  vizagDailyPassengers: 450_000, // Visakhapatnam district, Dec 2026, reported
-  vizagBuses: 720,
 
   // Adoption and time horizon [ASSUMPTION]
   digitalAdoption: 0.3,
@@ -197,8 +194,8 @@ export const SCENARIO_LIST = [
 
 // ── Pilot ────────────────────────────────────────────────────────────────────
 export const PILOT = {
-  /** Visakhapatnam journeys per bus per day × pilot buses (estimate from a reported figure). */
-  dailyJourneys: (S.vizagDailyPassengers / S.vizagBuses) * S.pilotTargetBuses, // 1,25,000
+  /** APSRTC network average journeys per bus per day × pilot buses (estimate; Amaravati route data to come from APSRTC). */
+  dailyJourneys: (S.dailyPassengerJourneys / S.buses) * S.pilotTargetBuses, // 86,191
   /** Stree Shakti scans if 30% of women's free journeys move to digital passes (illustrative). */
   womenDigitalScansPerDay: S.womenFreeTravelPerDay * S.digitalAdoption, // 7,20,000
 }

@@ -8,7 +8,7 @@ Audience: Government of Andhra Pradesh, Transport Department, APSRTC leadership 
 ### Slide 01: Cover: Transit
 
 - **What to explain:** Open by presenting Transit as a proposed digital layer for APSRTC: it protects public spending, earns new non-fare revenue, and makes daily travel easier. It works alongside APSRTC’s existing ticketing, not in place of it.
-- **How to explain the numbers:** APSRTC runs 10,363 buses · 3,433 routes · 129 depots (At a Glance, 01.10.2026). We start small: a 60-day pilot in Visakhapatnam, funded through CSR and external partners.
+- **How to explain the numbers:** APSRTC runs 10,363 buses · 3,433 routes · 129 depots (At a Glance, 01.10.2026). We are asking only for a pilot: 60 days in Amaravati, funded through CSR and external partners.
 - **Why it matters to the government:** Sets a calm, responsible tone for Transport and Finance officials: pilot first, no guaranteed claims, and APSRTC keeps full control.
 - **Transition to next slide:** Let us walk through the ten questions every senior official asks before approving a pilot.
 
@@ -59,7 +59,7 @@ Audience: Government of Andhra Pradesh, Transport Department, APSRTC leadership 
 - **What to explain:** Four separate benefits on one slide: Stree Shakti accuracy for the State, paper savings and fare recovery for APSRTC, and APSRTC’s 30%–40% commercial share.
 - **How to explain the numbers:** Accuracy on the ₹1,420 Cr budget: 1% = ₹14.20 Cr, 3% = ₹42.60 Cr, 5% = ₹71.00 Cr, 8% = ₹113.60 Cr. Paper: ₹3.91–9.78 Cr. Fare recovery: no published APSRTC estimate, so it is measured in the pilot. APSRTC 30%–40% share: Conservative ₹3.67–₹4.89 Cr, Moderate ₹7.34–₹9.78 Cr, Aggressive ₹14.67–₹19.56 Cr.
 - **Why it matters to the government:** Nothing is double-counted, and State reimbursement is never mixed with APSRTC’s commercial income.
-- **Transition to next slide:** Now let us see how the 60-day Visakhapatnam pilot can be funded through CSR and external support.
+- **Transition to next slide:** Now let us see how the 60-day Amaravati pilot can be funded through CSR and external support.
 
 ### Slide 09: CSR Funding & Investment: Public benefit through CSR-supported innovation.
 
@@ -71,20 +71,20 @@ Audience: Government of Andhra Pradesh, Transport Department, APSRTC leadership 
 ### Slide 10: 60-Day Pilot Plan: From approval to measurable outcomes in 60 days.
 
 - **What to explain:** Four phases over 60 days. Days 01–10 confirm funding and ticket system compatibility before any passenger sees anything.
-- **How to explain the numbers:** 60 days · 200 buses · 1–2 Visakhapatnam depots · about 1.25 lakh daily journeys (Visakhapatnam’s reported 4.5 Lakh a day on 720 buses, scaled to 200) · ₹35–55 lakh budget · 7 success indicators at Day 60.
-- **Why it matters to the government:** The government sees audited Visakhapatnam results before committing to anything statewide.
+- **How to explain the numbers:** Pilot only, in Amaravati: 60 days · 200 buses · 1–2 depots · about 0.86 lakh daily journeys (APSRTC network average of 431 journeys per bus a day × 200; to be replaced with Amaravati route data from APSRTC) · ₹35–55 lakh budget · 7 success indicators at Day 60.
+- **Why it matters to the government:** We are asking only for this Amaravati pilot. The government sees audited results before deciding anything further.
 - **Transition to next slide:** If the pilot succeeds and the government approves, here is how Transit scales across the state.
 
-### Slide 11: Statewide Expansion & Monitoring: Start in Visakhapatnam. Scale across Andhra Pradesh.
+### Slide 11: Statewide Expansion & Monitoring: Pilot in Amaravati. Scale only if it works.
 
-- **What to explain:** Show the rollout across Andhra Pradesh (Visakhapatnam, then the Rajahmundry and Vijayawada corridors, then Tirupati, Kurnool and all depots) beside the government dashboard.
+- **What to explain:** Make clear the request today is only the Amaravati pilot. The map shows what could follow if it works and the government approves (regional corridors to Visakhapatnam, Rajahmundry, Tirupati, Kurnool and all depots) beside the government dashboard.
 - **How to explain the numbers:** Statewide footprint: 10,363 buses · 3,433 routes · 129 depots and 44.66 lakh daily journeys (APSRTC, Apr–Sep 2026). Stree Shakti scans assume 30% of the reported 24 Lakh daily women passengers use a digital pass. Dashboard values are illustrative.
 - **Why it matters to the government:** Live audit visibility for Transport and Finance, with every statewide step gated on pilot results.
 - **Transition to next slide:** We close with the summary and our pilot approval request.
 
 ### Slide 12: Final Proposal: A smarter transport system. A stronger financial future for Andhra Pradesh.
 
-- **What to explain:** Close with the four highlights, the conditional ₹0 capex statement, and the non-exclusive 60-day Visakhapatnam pilot request.
-- **How to explain the numbers:** ₹12.23–₹48.90 Cr potential gross commercial revenue (25p–₹1 per ticket); ₹74.91–₹123.38 Cr illustrative accuracy and paper savings; ₹35–₹55 lakh pilot budget; 60 days on about 200 Visakhapatnam buses.
+- **What to explain:** Close with the four highlights, the conditional ₹0 capex statement, and the one request: a non-exclusive 60-day pilot in Amaravati, nothing statewide.
+- **How to explain the numbers:** ₹12.23–₹48.90 Cr potential gross commercial revenue (25p–₹1 per ticket); ₹74.91–₹123.38 Cr illustrative accuracy and paper savings; ₹35–₹55 lakh pilot budget; 60 days on about 200 buses, in Amaravati only.
 - **Why it matters to the government:** A low-risk decision: prove the numbers on 200 buses before any statewide commitment.
 - **Transition to next slide:** Thank you. We welcome your questions and guidance on the pilot.

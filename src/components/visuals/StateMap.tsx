@@ -10,9 +10,9 @@ type CityNode = {
 }
 
 const DEFAULT_CITIES: CityNode[] = [
-  { name: 'Visakhapatnam', x: 430, y: 136, primary: true },
+  { name: 'Amaravati', x: 285, y: 199, primary: true },
+  { name: 'Visakhapatnam', x: 430, y: 136 },
   { name: 'Rajahmundry', x: 354, y: 173, side: 'left' },
-  { name: 'Vijayawada', x: 292, y: 199 },
   { name: 'Tirupati', x: 226, y: 354 },
   { name: 'Kurnool', x: 152, y: 236, side: 'left' },
 ]
@@ -28,9 +28,9 @@ const AP_OUTLINE =
 /** Corridors follow the coast and inland roads, so no line crosses the sea. */
 const MAIN_CORRIDORS: [string, string][] = [
   ['Visakhapatnam', 'Rajahmundry'],
-  ['Rajahmundry', 'Vijayawada'],
-  ['Vijayawada', 'Kurnool'],
-  ['Vijayawada', 'Nellore'],
+  ['Rajahmundry', 'Amaravati'],
+  ['Amaravati', 'Kurnool'],
+  ['Amaravati', 'Nellore'],
   ['Nellore', 'Tirupati'],
 ]
 
@@ -89,7 +89,7 @@ export function StateMap({
           {/* Secondary feeder lines */}
           {showCorridors && (
             <g stroke="#42BDB1" strokeWidth="2" strokeDasharray="5 5" opacity="0.65">
-              <line x1={hub.x} y1={hub.y} x2={467} y2={103} />
+              <line x1={430} y1={136} x2={467} y2={103} />
               <line x1={152} y1={236} x2={128} y2={297} />
               <line x1={128} y1={297} x2={226} y2={354} />
             </g>
@@ -125,7 +125,7 @@ export function StateMap({
                 <>
                   <circle cx={c.x} cy={c.y} r="22" fill="#F4B544" opacity="0.28" />
                   <circle cx={c.x} cy={c.y} r="10.5" fill="#0B0F12" stroke="#F4B544" strokeWidth="4" />
-                  <text x={c.x - 22} y={c.y - 20} textAnchor="end" className="fill-marigold font-sans text-[22px] font-extrabold">
+                  <text x={c.x - 26} y={c.y - 4} textAnchor="end" className="fill-marigold font-sans text-[22px] font-extrabold">
                     {c.name}
                   </text>
                 </>

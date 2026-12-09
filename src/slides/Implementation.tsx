@@ -136,7 +136,7 @@ export function TgCsrInvestment({ s }: { s: Of<'tg-csr-investment'> }) {
 export function TgPilot60({ s }: { s: Of<'tg-pilot-60'> }) {
   return (
     <SlideFrame
-      eyebrow="10 · Accelerated Visakhapatnam Proof of Concept"
+      eyebrow="10 · Amaravati Pilot Only"
       headline={s.headline}
       footnote={s.footnote}
       badge={{ label: 'Proposed 60-Day Pilot Schedule', tone: 'gold' }}

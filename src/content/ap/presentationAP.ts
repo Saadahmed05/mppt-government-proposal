@@ -38,12 +38,12 @@ export const apPresentation12: SlideSpec[] = [
       { label: 'PREPARED FOR', lines: ['Government of Andhra Pradesh & APSRTC'] },
       { label: 'STATEWIDE NETWORK', lines: [network] },
       { label: 'FUNDING MODEL', lines: ['CSR-supported pilot & commercial partners'] },
-      { label: 'PILOT HORIZON', lines: [`${S.pilotDurationDays}-day Visakhapatnam proof of concept`] },
+      { label: 'PILOT HORIZON', lines: [`${S.pilotDurationDays}-day Amaravati pilot only`] },
     ],
     notes: {
       explain:
         'Open by presenting Transit as a proposed digital layer for APSRTC: it protects public spending, earns new non-fare revenue, and makes daily travel easier. It works alongside APSRTC’s existing ticketing, not in place of it.',
-      numbers: `APSRTC runs ${network} (At a Glance, 01.10.2026). We start small: a ${S.pilotDurationDays}-day pilot in Visakhapatnam, funded through CSR and external partners.`,
+      numbers: `APSRTC runs ${network} (At a Glance, 01.10.2026). We are asking only for a pilot: ${S.pilotDurationDays} days in Amaravati, funded through CSR and external partners.`,
       matters:
         'Sets a calm, responsible tone for Transport and Finance officials: pilot first, no guaranteed claims, and APSRTC keeps full control.',
       transition: 'Let us walk through the ten questions every senior official asks before approving a pilot.',
@@ -57,7 +57,7 @@ export const apPresentation12: SlideSpec[] = [
     sectionTitle: 'Presentation Agenda',
     headline: 'Ten questions.\n*Clear answers.*',
     support:
-      'Built for Andhra Pradesh leadership: Stree Shakti accountability, non-fare revenue, CSR financing, and a 60-day Visakhapatnam pilot.',
+      'Built for Andhra Pradesh leadership: Stree Shakti accountability, non-fare revenue, CSR financing, and a 60-day pilot in Amaravati only.',
     items: [
       { num: '01', title: 'Who benefits from Transit?', description: 'Four tailored journeys, contactless even in a health emergency.' },
       { num: '02', title: "What is APSRTC's financial position?", description: 'Earnings, cost per km, and the current operating gap.' },
@@ -71,7 +71,7 @@ export const apPresentation12: SlideSpec[] = [
       { num: '06', title: 'What are the commercial channels?', description: 'Six revenue verticals across tickets, offers, SHGs, and WhatsApp.' },
       { num: '07', title: 'How does the government benefit?', description: 'Public expenditure protection plus a 30%–40% commercial share.' },
       { num: '08', title: 'How can CSR fund the pilot?', description: 'Eligible Schedule VII CSR separated from commercial ad operations.' },
-      { num: '09', title: 'How will the 60-day pilot work?', description: 'Four-stage Visakhapatnam validation across 200 buses and 1–2 depots.' },
+      { num: '09', title: 'How will the 60-day pilot work?', description: 'Four-stage Amaravati pilot across 200 buses and 1–2 depots.' },
       { num: '10', title: 'How does Transit scale statewide?', description: `Pilot-gated rollout across ${S.depots} depots with live audit dashboards.` },
     ],
     notes: {
@@ -411,7 +411,7 @@ export const apPresentation12: SlideSpec[] = [
         'Four separate benefits on one slide: Stree Shakti accuracy for the State, paper savings and fare recovery for APSRTC, and APSRTC’s 30%–40% commercial share.',
       numbers: `Accuracy on the ₹${fmtInrGrouped(S.streeShaktiBudgetCr)} Cr budget: ${F.accuracySensitivity.map((x) => `${x.pctLabel} = ₹${fmtNum(x.savingsCr)} Cr`).join(', ')}. Paper: ₹${fmtNum(F.minPaperSavingCr)}–${fmtNum(F.maxPaperSavingCr)} Cr. Fare recovery: no published APSRTC estimate, so it is measured in the pilot. APSRTC 30%–40% share: ${SCENARIO_LIST.map((sc) => `${sc.label} ₹${fmtNum(sc.apsrtcMinCrExact)}–₹${fmtNum(sc.apsrtcMaxCrExact)} Cr`).join(', ')}.`,
       matters: 'Nothing is double-counted, and State reimbursement is never mixed with APSRTC’s commercial income.',
-      transition: 'Now let us see how the 60-day Visakhapatnam pilot can be funded through CSR and external support.',
+      transition: 'Now let us see how the 60-day Amaravati pilot can be funded through CSR and external support.',
     },
   },
 
@@ -464,7 +464,7 @@ export const apPresentation12: SlideSpec[] = [
     headline: 'From approval to *measurable outcomes in 60 days.*',
     indicators: [
       { value: `${S.pilotDurationDays} Days`, label: 'Pilot duration', sub: 'Post-approval kickoff', accent: 'marigold' },
-      { value: `${S.pilotTargetBuses} Buses`, label: 'Pilot fleet', sub: 'Visakhapatnam city', accent: 'sky' },
+      { value: `${S.pilotTargetBuses} Buses`, label: 'Pilot fleet', sub: 'Amaravati capital region', accent: 'sky' },
       { value: '1–2 Depots', label: 'Target sites', sub: 'Chosen with APSRTC', accent: 'teal' },
       { value: `${fmtNum(PILOT.dailyJourneys / 1e5)} Lakh`, label: 'Daily journeys', sub: 'Pilot scope (estimate)', accent: 'rose' },
       { value: `₹${INVESTMENT_TOTALS.pilotMinLakh}–${INVESTMENT_TOTALS.pilotMaxLakh} Lakh`, label: 'Pilot budget', sub: 'CSR & external target', accent: 'emerald' },
@@ -475,7 +475,7 @@ export const apPresentation12: SlideSpec[] = [
       { days: 'Days 26–45', title: 'Controlled Live Pilot', accent: 'marigold', items: ['Conductor & staff training', 'Commuter QR onboarding', 'Sponsored ticket ad go-live', 'Daily depot monitoring'] },
       { days: 'Days 46–60', title: 'Audit & State Decision', accent: 'emerald', items: ['Ad revenue verification', 'Reimbursement & paper audit', 'Passenger feedback report', 'Statewide rollout review'] },
     ],
-    locationsNote: 'Proposed: Visakhapatnam city depots, selected with APSRTC',
+    locationsNote: 'Pilot only: Amaravati capital-region routes, selected with APSRTC',
     successIndicators: [
       'Digital adoption',
       'QR validation reliability',
@@ -488,8 +488,8 @@ export const apPresentation12: SlideSpec[] = [
     footnote: '60-day schedule begins only after government approvals, CSR/external funding, depot access & ticket system readiness.',
     notes: {
       explain: 'Four phases over 60 days. Days 01–10 confirm funding and ticket system compatibility before any passenger sees anything.',
-      numbers: `60 days · 200 buses · 1–2 Visakhapatnam depots · about ${fmtNum(PILOT.dailyJourneys / 1e5)} lakh daily journeys (Visakhapatnam’s reported ${lakh(S.vizagDailyPassengers, 1)} a day on ${S.vizagBuses} buses, scaled to 200) · ₹${INVESTMENT_TOTALS.pilotMinLakh}–${INVESTMENT_TOTALS.pilotMaxLakh} lakh budget · 7 success indicators at Day 60.`,
-      matters: 'The government sees audited Visakhapatnam results before committing to anything statewide.',
+      numbers: `Pilot only, in Amaravati: 60 days · 200 buses · 1–2 depots · about ${fmtNum(PILOT.dailyJourneys / 1e5)} lakh daily journeys (APSRTC network average of ${fmtInrGrouped(S.dailyPassengerJourneys / S.buses)} journeys per bus a day × 200; to be replaced with Amaravati route data from APSRTC) · ₹${INVESTMENT_TOTALS.pilotMinLakh}–${INVESTMENT_TOTALS.pilotMaxLakh} lakh budget · 7 success indicators at Day 60.`,
+      matters: 'We are asking only for this Amaravati pilot. The government sees audited results before deciding anything further.',
       transition: 'If the pilot succeeds and the government approves, here is how Transit scales across the state.',
     },
   },
@@ -499,16 +499,16 @@ export const apPresentation12: SlideSpec[] = [
     kind: 'tg-scale-monitoring',
     id: 'slide-11-scale-monitoring',
     sectionTitle: 'Statewide Expansion & Monitoring',
-    headline: 'Start in Visakhapatnam. *Scale across Andhra Pradesh.*',
-    phases: ['Visakhapatnam', 'Regional corridors', 'Statewide AP'],
+    headline: 'Pilot in Amaravati. *Scale only if it works.*',
+    phases: ['Amaravati pilot', 'Regional corridors', 'Statewide AP'],
     cities: [
-      { name: 'Visakhapatnam', x: 430, y: 136, primary: true },
+      { name: 'Amaravati', x: 285, y: 199, primary: true },
+      { name: 'Visakhapatnam', x: 430, y: 136 },
       { name: 'Rajahmundry', x: 354, y: 173, side: 'left' },
-      { name: 'Vijayawada', x: 292, y: 199 },
       { name: 'Tirupati', x: 226, y: 354 },
       { name: 'Kurnool', x: 152, y: 236, side: 'left' },
     ],
-    mapCaption: 'AP Rollout: Visakhapatnam → Corridors → Statewide',
+    mapCaption: 'Pilot in Amaravati · later phases need separate approval',
     mapFooter: `${S.depots} Depots · ${fmtInrGrouped(S.routes)} Routes`,
     statewideStats: [
       { value: `${fmtInrGrouped(S.buses)} Buses`, label: 'Statewide fleet coverage', accent: 'marigold' },
@@ -525,11 +525,11 @@ export const apPresentation12: SlideSpec[] = [
       { label: 'Route occupancy', value: `${S.occupancyPct.toFixed(2)}%`, accent: 'marigold' },
       { label: 'Network scope', value: `${fmtInrGrouped(S.routes)} routes`, accent: 'sky' },
     ],
-    approvalStatement: 'Statewide expansion proceeds only after 60-day pilot verification and formal government approval.',
+    approvalStatement: 'Today we ask only for the Amaravati pilot. Any wider rollout is a separate decision after verified results and formal approval.',
     footnote: 'Dashboard figures are illustrative; statewide expansion requires pilot evaluation and government approval.',
     notes: {
       explain:
-        'Show the rollout across Andhra Pradesh (Visakhapatnam, then the Rajahmundry and Vijayawada corridors, then Tirupati, Kurnool and all depots) beside the government dashboard.',
+        'Make clear the request today is only the Amaravati pilot. The map shows what could follow if it works and the government approves (regional corridors to Visakhapatnam, Rajahmundry, Tirupati, Kurnool and all depots) beside the government dashboard.',
       numbers: `Statewide footprint: ${network} and ${fmtNum(S.dailyPassengerJourneys / 1e5)} lakh daily journeys (APSRTC, Apr–Sep 2026). Stree Shakti scans assume 30% of the reported ${lakh(S.womenFreeTravelPerDay, 0)} daily women passengers use a digital pass. Dashboard values are illustrative.`,
       matters: 'Live audit visibility for Transport and Finance, with every statewide step gated on pilot results.',
       transition: 'We close with the summary and our pilot approval request.',
@@ -546,12 +546,12 @@ export const apPresentation12: SlideSpec[] = [
       { value: `₹${fmtNum(cons.annualCrExact)}–₹${fmtNum(agg.annualCrExact)} Cr`, label: 'Potential annual commercial revenue', accent: 'emerald' },
       { value: `₹${fmtNum(F.minCombinedCr)}–₹${fmtNum(F.maxCombinedCr)} Cr`, label: 'Illustrative accuracy & paper savings', accent: 'teal' },
       { value: `₹${INVESTMENT_TOTALS.pilotMinLakh}–₹${INVESTMENT_TOTALS.pilotMaxLakh} Lakh`, label: 'CSR & externally funded pilot budget', accent: 'marigold' },
-      { value: `${S.pilotDurationDays} Days`, label: 'Visakhapatnam pilot window', accent: 'sky' },
+      { value: `${S.pilotDurationDays} Days`, label: 'Amaravati pilot only', accent: 'sky' },
     ],
     zeroCapexNote: 'Target ₹0 upfront government capex (subject to funding confirmation)',
-    approvalTitle: 'Approval Requested · Government of Andhra Pradesh & APSRTC',
+    approvalTitle: 'Our Only Request · Government of Andhra Pradesh & APSRTC',
     approvalRequest:
-      'Sanction a non-exclusive 60-day Visakhapatnam pilot across ~200 APSRTC buses, subject to CSR funding readiness and technical sign-off.',
+      'We are seeking only a pilot: a non-exclusive 60-day pilot in Amaravati on ~200 APSRTC buses, subject to CSR funding readiness and technical sign-off.',
     brand: {
       name: 'Transit',
       tagline: 'Digital Mobility. Transparent Governance. Sustainable Revenue.',
@@ -559,8 +559,8 @@ export const apPresentation12: SlideSpec[] = [
     },
     image: '/images/cover-bus.jpg',
     notes: {
-      explain: 'Close with the four highlights, the conditional ₹0 capex statement, and the non-exclusive 60-day Visakhapatnam pilot request.',
-      numbers: `₹${fmtNum(cons.annualCrExact)}–₹${fmtNum(agg.annualCrExact)} Cr potential gross commercial revenue (25p–₹1 per ticket); ₹${fmtNum(F.minCombinedCr)}–₹${fmtNum(F.maxCombinedCr)} Cr illustrative accuracy and paper savings; ₹${INVESTMENT_TOTALS.pilotMinLakh}–₹${INVESTMENT_TOTALS.pilotMaxLakh} lakh pilot budget; 60 days on about 200 Visakhapatnam buses.`,
+      explain: 'Close with the four highlights, the conditional ₹0 capex statement, and the one request: a non-exclusive 60-day pilot in Amaravati, nothing statewide.',
+      numbers: `₹${fmtNum(cons.annualCrExact)}–₹${fmtNum(agg.annualCrExact)} Cr potential gross commercial revenue (25p–₹1 per ticket); ₹${fmtNum(F.minCombinedCr)}–₹${fmtNum(F.maxCombinedCr)} Cr illustrative accuracy and paper savings; ₹${INVESTMENT_TOTALS.pilotMinLakh}–₹${INVESTMENT_TOTALS.pilotMaxLakh} lakh pilot budget; 60 days on about 200 buses, in Amaravati only.`,
       matters: 'A low-risk decision: prove the numbers on 200 buses before any statewide commitment.',
       transition: 'Thank you. We welcome your questions and guidance on the pilot.',
     },

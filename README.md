@@ -27,5 +27,5 @@ Keys: `→` / `Space` next, `←` back, `O` overview, `N` speaker notes, `F` ful
 ## Sources
 APSRTC "At a Glance" as on 01.10.2026 (network, ridership, earnings and cost per km, provisional loss);
 PRS Andhra Pradesh Budget 2026-27 (Stree Shakti budget); Deccan Chronicle (Stree Shakti ridership and
-reimbursement, Visakhapatnam ridership; reported). Yields, adoption, paper costs, revenue share and budgets
+reimbursement; reported). Yields, adoption, paper costs, revenue share and budgets
 are proposal assumptions to be validated in the pilot.
