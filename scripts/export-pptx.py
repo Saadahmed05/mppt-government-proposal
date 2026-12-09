@@ -1,5 +1,5 @@
 """
-Build a crisp 16:9 PowerPoint presentation (exports/transit-andhra-pradesh-13-slides.pptx)
+Build a crisp 16:9 PowerPoint presentation (exports/transit-andhra-pradesh-15-slides.pptx)
 from the verified 1920x1080 slide renders (exports/qa-1920/NN.png) and embed
 structured speaker notes on every slide.
 """
@@ -11,8 +11,8 @@ from pptx.dml.color import RGBColor
 
 ROOT = Path(__file__).resolve().parent.parent
 IMG_DIR = ROOT / "exports" / "qa-1920"
-NOTES_PATH = ROOT / "exports" / "notes-13.json"
-OUT_PATH = ROOT / "exports" / "transit-andhra-pradesh-13-slides.pptx"
+NOTES_PATH = ROOT / "exports" / "notes-15.json"
+OUT_PATH = ROOT / "exports" / "transit-andhra-pradesh-15-slides.pptx"
 
 prs = Presentation()
 prs.slide_width = Inches(13.333)

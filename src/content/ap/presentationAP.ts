@@ -4,6 +4,7 @@ import {
   COMMERCIAL_SCENARIOS,
   DERIVED_OPERATIONS,
   INVESTMENT_TOTALS,
+  MESSAGING,
   PILOT,
   SCENARIO_LIST,
   SOURCE_INPUTS,
@@ -22,7 +23,7 @@ const sw = S.statewideYear1BreakdownCr
 const lakh = (n: number, d = 2) => `${fmtNum(n / 1e5, d)} Lakh`
 const network = `${fmtInrGrouped(S.buses)} buses · ${fmtInrGrouped(S.routes)} routes · ${S.depots} depots`
 
-export const apPresentation13: SlideSpec[] = [
+export const apPresentation15: SlideSpec[] = [
   /* ── SLIDE 01 · COVER ─────────────────────────────────────────────────────── */
   {
     kind: 'tg-cover',
@@ -68,7 +69,7 @@ export const apPresentation13: SlideSpec[] = [
         title: 'What is the annual revenue potential?',
         description: `25p to ₹1 per ticket models projecting ₹${fmtNum(cons.annualCrExact)}–₹${fmtNum(agg.annualCrExact)} Cr/yr.`,
       },
-      { num: '06', title: 'What are the commercial channels?', description: 'Six revenue verticals across tickets, offers, SHGs, and WhatsApp.' },
+      { num: '06', title: 'What are the commercial channels?', description: 'Six revenue verticals across tickets, offers, SHGs, and e-tickets.' },
       { num: '07', title: 'How does the government benefit?', description: 'Public expenditure protection plus a 30%–40% commercial share.' },
       { num: '08', title: 'How can CSR fund the pilot?', description: 'Eligible Schedule VII CSR separated from commercial ad operations.' },
       { num: '09', title: 'How will the 60-day pilot work?', description: 'Four-stage Amaravati pilot across 200 buses and 1–2 depots.' },
@@ -76,7 +77,7 @@ export const apPresentation13: SlideSpec[] = [
     ],
     notes: {
       explain:
-        'Give a short roadmap of the 13 slides so officials see how passenger service, savings, commercial revenue, and the CSR pilot fit together.',
+        'Give a short roadmap of the 15 slides so officials see how passenger service, savings, commercial revenue, and the CSR pilot fit together.',
       numbers: 'APSRTC’s financial baseline comes first on Slide 04, then the 25 paise to ₹1 revenue scenarios on Slide 06.',
       matters: 'Respects senior officials’ time by putting money and execution up front.',
       transition: 'First, let us see how Transit serves four groups of passengers across Andhra Pradesh.',
@@ -229,7 +230,7 @@ export const apPresentation13: SlideSpec[] = [
     prominentStatement: 'New non-fare revenue with ₹0 increase in bus fares.',
     funnelSteps: [
       { value: lakh(S.dailyPassengerJourneys), label: 'Daily passenger journeys', sub: 'APSRTC, Apr–Sep 2026', accent: 'sky', widthPct: 100 },
-      { value: `${Math.round(S.digitalAdoption * 100)}%`, label: 'Target digital adoption', sub: 'App & WhatsApp shift', accent: 'teal', widthPct: 78 },
+      { value: `${Math.round(S.digitalAdoption * 100)}%`, label: 'Target digital adoption', sub: 'App QR & email e-tickets', accent: 'teal', widthPct: 78 },
       {
         value: lakh(DERIVED_OPERATIONS.dailyDigitalSessions),
         label: 'Daily digital ticket sessions',
@@ -351,22 +352,22 @@ export const apPresentation13: SlideSpec[] = [
       },
       {
         num: '06',
-        title: 'WhatsApp & Telugu Audio',
+        title: 'E-tickets & Telugu Audio',
         icon: 'message',
         accent: 'emerald',
-        description: 'Sponsored WhatsApp ticket cards and policy-approved Telugu voice spots.',
+        description: 'Sponsored slots on email e-tickets and receipts, plus policy-approved Telugu voice spots.',
         highlight: 'Consent & APSRTC policy gated',
-        visualTag: 'WhatsApp + Audio',
+        visualTag: 'E-ticket + Audio',
       },
     ],
     complianceNote:
-      'User consent required on WhatsApp; Telugu audio spots need APSRTC sign-off and never interrupt bus announcements.',
+      'Email offers only with user consent; Telugu audio spots need APSRTC sign-off and never interrupt bus announcements.',
     footnote:
       'Channels explain how per-ticket yield is achieved, not separate revenue on top of Slide 06. No tobacco, alcohol, or gambling ads.',
     notes: {
       explain: 'Six ways the per-ticket yield is earned. Each one fits APSRTC’s passengers, and none adds a separate total on top of Slide 06.',
       numbers: 'No per-channel totals are claimed. Rates are agreed with partners during the pilot and sit inside the 25 paise to ₹1 per ticket model.',
-      matters: 'APSRTC approves every channel, especially WhatsApp consent and Telugu audio. Tobacco, alcohol and gambling ads are excluded.',
+      matters: 'APSRTC approves every channel, especially email consent and Telugu audio. Tobacco, alcohol and gambling ads are excluded.',
       transition: 'Now let us bring together the financial benefits for the Government of Andhra Pradesh and APSRTC.',
     },
   },
@@ -427,7 +428,7 @@ export const apPresentation13: SlideSpec[] = [
       total: `₹${INVESTMENT_TOTALS.pilotMinLakh}–₹${INVESTMENT_TOTALS.pilotMaxLakh} Lakh`,
       fundingBullets: ['Eligible CSR funding', 'Public-benefit partners', 'Private commercial ad budget'],
       breakdown: [
-        { label: 'Mobile app, WhatsApp QR & offline ticket engine', range: `₹${b.appWhatsappQr[0]}–${b.appWhatsappQr[1]} Lakh`, maxLakh: b.appWhatsappQr[1], accent: 'emerald' },
+        { label: 'Mobile app, QR, email & offline ticket engine', range: `₹${b.appQrEmail[0]}–${b.appQrEmail[1]} Lakh`, maxLakh: b.appQrEmail[1], accent: 'emerald' },
         { label: 'Ticket machine integration & government dashboard', range: `₹${b.timDashboard[0]}–${b.timDashboard[1]} Lakh`, maxLakh: b.timDashboard[1], accent: 'sky' },
         { label: 'Ad server, cloud hosting & security audit', range: `₹${b.adServerCloudSecurity[0]}–${b.adServerCloudSecurity[1]} Lakh`, maxLakh: b.adServerCloudSecurity[1], accent: 'orange' },
         { label: 'Passenger onboarding & field support', range: `₹${b.onboardingFieldSupport[0]}–${b.onboardingFieldSupport[1]} Lakh`, maxLakh: b.onboardingFieldSupport[1], accent: 'teal' },
@@ -439,7 +440,7 @@ export const apPresentation13: SlideSpec[] = [
       title: 'Phase 2 · Statewide Year 1',
       total: `₹${fmtNum(INVESTMENT_TOTALS.statewideMinCr)}–₹${fmtNum(INVESTMENT_TOTALS.statewideMaxCr)} Cr`,
       items: [
-        { label: 'Enterprise cloud & WhatsApp APIs', range: `₹${fmtNum(sw.cloudWhatsappApi[0])}–${fmtNum(sw.cloudWhatsappApi[1])} Cr` },
+        { label: 'Enterprise cloud, email & SMS OTP', range: `₹${fmtNum(sw.cloudEmailSms[0])}–${fmtNum(sw.cloudEmailSms[1])} Cr` },
         { label: 'Regional ad sales operations', range: `₹${fmtNum(sw.regionalAdSales[0])}–${fmtNum(sw.regionalAdSales[1])} Cr` },
         { label: `Promotion & ${S.depots}-depot rollout`, range: `₹${fmtNum(sw.promotionDepotSupport[0])}–${fmtNum(sw.promotionDepotSupport[1])} Cr` },
       ],
@@ -450,7 +451,7 @@ export const apPresentation13: SlideSpec[] = [
     notes: {
       explain:
         'The pilot is funded through CSR and external partners. Public-benefit parts (access, inclusion) are kept separate from the commercial ad system.',
-      numbers: `Phase 1 (₹${INVESTMENT_TOTALS.pilotMinLakh}–${INVESTMENT_TOTALS.pilotMaxLakh} lakh): app, WhatsApp & offline QR ₹${b.appWhatsappQr[0]}–${b.appWhatsappQr[1]}L; ticket machine integration & dashboard ₹${b.timDashboard[0]}–${b.timDashboard[1]}L; ad server, cloud & security ₹${b.adServerCloudSecurity[0]}–${b.adServerCloudSecurity[1]}L; onboarding & field support ₹${b.onboardingFieldSupport[0]}–${b.onboardingFieldSupport[1]}L. Phase 2 Year 1 (₹${fmtNum(INVESTMENT_TOTALS.statewideMinCr)}–${fmtNum(INVESTMENT_TOTALS.statewideMaxCr)} Cr): cloud & APIs, ad sales, promotion across ${S.depots} depots.`,
+      numbers: `Phase 1 (₹${INVESTMENT_TOTALS.pilotMinLakh}–${INVESTMENT_TOTALS.pilotMaxLakh} lakh): app, QR, email & offline ticket engine ₹${b.appQrEmail[0]}–${b.appQrEmail[1]}L; ticket machine integration & dashboard ₹${b.timDashboard[0]}–${b.timDashboard[1]}L; ad server, cloud & security ₹${b.adServerCloudSecurity[0]}–${b.adServerCloudSecurity[1]}L; onboarding & field support ₹${b.onboardingFieldSupport[0]}–${b.onboardingFieldSupport[1]}L. Phase 2 Year 1 (₹${fmtNum(INVESTMENT_TOTALS.statewideMinCr)}–${fmtNum(INVESTMENT_TOTALS.statewideMaxCr)} Cr): cloud & APIs, ad sales, promotion across ${S.depots} depots.`,
       matters: 'CSR money never buys ad rights, which keeps donors and government clear of Companies Act risk. No CSR sponsor is committed yet.',
       transition: 'Once approvals and funding are in place, here is the 60-day plan.',
     },
@@ -471,7 +472,7 @@ export const apPresentation13: SlideSpec[] = [
     ],
     stages: [
       { days: 'Days 01–10', title: 'Approvals & Readiness', accent: 'sky', items: ['Govt approval & pilot MoU', 'CSR funding confirmation', 'Depot & ticket machine check', 'Baseline financial capture'] },
-      { days: 'Days 11–25', title: 'Build & Integration', accent: 'teal', items: ['QR & WhatsApp ticketing', 'Ticket machine sync', 'Govt audit dashboard', 'Security & privacy QA'] },
+      { days: 'Days 11–25', title: 'Build & Integration', accent: 'teal', items: ['App QR & email e-tickets', 'Ticket machine sync', 'Govt audit dashboard', 'Security & privacy QA'] },
       { days: 'Days 26–45', title: 'Controlled Live Pilot', accent: 'marigold', items: ['Conductor & staff training', 'Commuter QR onboarding', 'Sponsored ticket ad go-live', 'Daily depot monitoring'] },
       { days: 'Days 46–60', title: 'Audit & State Decision', accent: 'emerald', items: ['Ad revenue verification', 'Reimbursement & paper audit', 'Passenger feedback report', 'Statewide rollout review'] },
     ],
@@ -526,14 +527,95 @@ export const apPresentation13: SlideSpec[] = [
         'Make clear the request today is only the Amaravati pilot; the map marks Amaravati and nowhere else. The dashboard shows what the government would monitor, live, if the pilot later grows with its approval.',
       numbers: `Statewide footprint: ${network} and ${fmtNum(S.dailyPassengerJourneys / 1e5)} lakh daily journeys (APSRTC, Apr–Sep 2026). Stree Shakti scans assume 30% of the reported ${lakh(S.womenFreeTravelPerDay, 0)} daily women passengers use a digital pass. Dashboard values are illustrative.`,
       matters: 'Live audit visibility for Transport and Finance, with every statewide step gated on pilot results.',
-      transition: 'We close with the summary and our pilot approval request.',
+      transition: 'Before the request, two points officials always ask: how this cuts costs, and how the data helps.',
     },
   },
 
-  /* ── SLIDE 12 · FINAL PROPOSAL ────────────────────────────────────────────── */
+  /* ── SLIDE 12 · COST REDUCTION ────────────────────────────────────────────── */
+  {
+    kind: 'tg-cost-reduction',
+    id: 'slide-12-cost-reduction',
+    sectionTitle: 'Cost Reduction',
+    headline: 'Cut today’s costs. *Not just add revenue.*',
+    gap: {
+      items: [
+        { value: `₹${fmtNum(S.costPerKmInr)}`, label: 'Cost per km', accent: 'rose' },
+        { value: `₹${fmtNum(S.grossEarningsPerKmInr)}`, label: 'Earnings per km', accent: 'teal' },
+        { value: `₹${fmtNum(F.impliedOperatingGapCr)} Cr`, label: 'Yearly gap today', accent: 'marigold' },
+      ],
+      text: 'APSRTC spends more per km than it earns. Transit attacks the cost side as well as adding income.',
+    },
+    levers: [
+      { icon: 'shield', title: 'Stree Shakti paid on verified trips', value: `₹${fmtNum(F.minAccuracyCr)}–${fmtNum(F.maxAccuracyCr)} Cr`, who: 'State, a year', text: `Pay for real, scanned journeys on the ₹${fmtInrGrouped(S.streeShaktiBudgetCr)} Cr budget`, accent: 'rose' },
+      { icon: 'ticket', title: 'Fewer paper tickets', value: `₹${fmtNum(F.minPaperSavingCr)}–${fmtNum(F.maxPaperSavingCr)} Cr`, who: 'APSRTC, a year', text: '30%–50% of tickets move to app QR', accent: 'teal' },
+      { icon: 'coins', title: 'Less cash handling', value: 'In pilot', who: 'APSRTC', text: `${S.cashShareOfTicketRevenuePct}% of ticket revenue is cash: less counting, deposits & leakage`, accent: 'marigold' },
+      { icon: 'route', title: 'Buses where demand is', value: 'In pilot', who: 'APSRTC', text: 'Trip data trims empty km and right-sizes route frequency', accent: 'sky' },
+      { icon: 'landmark', title: 'No upfront spend', value: '₹0', who: 'Target govt capex', text: 'Pilot funded by CSR & external partners', accent: 'emerald' },
+    ],
+    messaging: {
+      title: 'Low-cost messaging · WhatsApp removed statewide',
+      rows: [
+        { channel: 'App QR ticket', use: 'Every ticket', cost: '₹0', accent: 'emerald' },
+        { channel: 'Email', use: 'E-tickets & receipts', cost: '~₹0.01', accent: 'teal' },
+        { channel: 'SMS', use: 'One-time OTP only', cost: `₹${fmtNum(S.smsCostPerMessageInr[0])}–${fmtNum(S.smsCostPerMessageInr[1])}`, accent: 'sky' },
+        { channel: 'WhatsApp', use: 'Optional, Amaravati pilot only', cost: `₹${fmtNum(S.whatsappUtilityCostInr, 3)}`, accent: 'orange', muted: true },
+      ],
+      saving: `Email for every ticket statewide: about ₹${fmtNum(MESSAGING.emailAnnualCr)} Cr a year, against ₹${fmtNum(MESSAGING.whatsappAnnualCr)} Cr on WhatsApp or ₹${fmtNum(MESSAGING.smsMinAnnualCr)}–${fmtNum(MESSAGING.smsMaxAnnualCr)} Cr on SMS.`,
+    },
+    plus: `Plus point for APSRTC: ₹${fmtNum(F.minPaperSavingCr + cons.apsrtcMinCrExact)}–${fmtNum(F.maxPaperSavingCr + agg.apsrtcMaxCrExact)} Cr a year from paper savings and its commercial share, before cash and fleet savings.`,
+    footnote: 'Per-message rates are published India rates before GST (Dec 2026), to be confirmed with providers. Savings categories are separate.',
+    notes: {
+      explain: 'This slide answers how Transit lowers costs, not only how it earns. Start with today’s per-km gap, then walk through the five cost levers, then the cheaper messaging choice.',
+      numbers: `Cost ₹${fmtNum(S.costPerKmInr)}/km against earnings ₹${fmtNum(S.grossEarningsPerKmInr)}/km, a ₹${fmtNum(F.impliedOperatingGapCr)} Cr yearly gap. Stree Shakti accuracy ₹${fmtNum(F.minAccuracyCr)}–${fmtNum(F.maxAccuracyCr)} Cr for the State; paper ₹${fmtNum(F.minPaperSavingCr)}–${fmtNum(F.maxPaperSavingCr)} Cr for APSRTC; cash handling and fleet savings are measured in the pilot. Messaging for ${fmtNum(MESSAGING.annualTickets / 1e7)} Cr digital tickets a year: email about ₹${fmtNum(MESSAGING.emailAnnualCr)} Cr, WhatsApp ₹${fmtNum(MESSAGING.whatsappAnnualCr)} Cr, SMS ₹${fmtNum(MESSAGING.smsMinAnnualCr)}–${fmtNum(MESSAGING.smsMaxAnnualCr)} Cr. SMS is kept only for one-time OTPs; WhatsApp may be tested in the Amaravati pilot only.`,
+      matters: 'Moving tickets from WhatsApp to email keeps messaging to about ₹43 lakh a year instead of ₹5–12 Cr, so delivery costs do not eat the ad income per ticket.',
+      transition: 'The second question: what does all this data do for passengers and for the government?',
+    },
+  },
+
+  /* ── SLIDE 13 · PASSENGER INSIGHTS ────────────────────────────────────────── */
+  {
+    kind: 'tg-data-insights',
+    id: 'slide-13-insights',
+    sectionTitle: 'Passenger Insights',
+    headline: 'Every journey teaches the system. *Better service for every group.*',
+    learn: {
+      title: 'What the platform learns',
+      items: ['Trips by route, stop & hour', 'Age group & gender (self-declared)', 'Daily, weekly & seasonal peaks', 'Concession & Stree Shakti use', 'Cash, UPI & QR payment mix', 'Feedback & complaints by route'],
+    },
+    segments: [
+      { icon: 'shield', title: 'Women', accent: 'rose', points: ['Safer, busier departure times', 'Late-night bus alerts', 'Stree Shakti status at a glance'] },
+      { icon: 'users', title: 'Senior citizens', accent: 'marigold', points: ['Seat & low-floor bus alerts', 'Large text, Telugu voice', 'Senior concession reminders'] },
+      { icon: 'graduation', title: 'Students & youth', accent: 'teal', points: ['Concession renewal reminders', 'Exam & campus route alerts', 'Student pass at a tap'] },
+      { icon: 'briefcase', title: 'Daily commuters', accent: 'sky', points: ['Best departure suggestions', 'Delay alerts on usual route', 'Monthly pass that saves money'] },
+    ],
+    government: {
+      title: 'How the government benefits',
+      items: [
+        'Plan routes & frequency from real demand',
+        'Target schemes with evidence, by age & gender',
+        'Add buses on late-night routes women use',
+        'Verified numbers for budgets & audits',
+        'Spot crowding early and add trips',
+        'Anonymised reports for city planners',
+      ],
+    },
+    safeguards: {
+      title: 'Consent first · DPDP Act 2023',
+      items: ['Opt-in, user can withdraw', 'Reports anonymised & aggregated', 'Data never sold', 'No targeted ads to under-18s'],
+    },
+    footnote: 'Proposed safeguards; data handling to be agreed with APSRTC and the Government before the pilot.',
+    notes: {
+      explain: 'Because many passengers use one platform, we see travel patterns no paper ticket shows. With consent, that lets us tailor suggestions by age group and gender, and gives the government anonymised evidence for planning.',
+      numbers: `At 30% adoption that is about ${fmtNum(DERIVED_OPERATIONS.dailyDigitalSessionsLakh)} lakh digital journeys a day statewide, each with route, stop and time. Age group and gender come only from what passengers choose to declare.`,
+      matters: 'This is the strongest long-term benefit for the State: planning, schemes and women’s safety decided on verified data. Under the DPDP Act, consent comes first, reports are anonymised, data is never sold, and children are never targeted with ads.',
+      transition: 'We close with the summary and our pilot request.',
+    },
+  },
+
+  /* ── SLIDE 14 · FINAL PROPOSAL ────────────────────────────────────────────── */
   {
     kind: 'tg-closing',
-    id: 'slide-12-closing',
+    id: 'slide-14-closing',
     sectionTitle: 'Final Proposal',
     headline: 'A smarter transport system.\n*A stronger financial future for Andhra Pradesh.*',
     highlights: [
@@ -560,10 +642,10 @@ export const apPresentation13: SlideSpec[] = [
     },
   },
 
-  /* ── SLIDE 13 · BENEFITS FOR EVERYONE ─────────────────────────────────────── */
+  /* ── SLIDE 15 · BENEFITS FOR EVERYONE ─────────────────────────────────────── */
   {
     kind: 'tg-benefits-all',
-    id: 'slide-13-benefits',
+    id: 'slide-15-benefits',
     sectionTitle: 'Benefits for Everyone',
     headline: 'One platform. *Benefits for everyone.*',
     glance: [
@@ -600,7 +682,7 @@ export const apPresentation13: SlideSpec[] = [
         title: 'Passengers',
         accent: 'sky',
         points: [
-          'Tickets on phone & WhatsApp',
+          'App tickets, email receipts',
           'No change or queue hassles',
           'Live bus tracking & alerts',
           'Contactless in health emergencies',

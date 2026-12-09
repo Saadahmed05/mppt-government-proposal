@@ -236,6 +236,30 @@ export type SlideSpec =
       notes: SpeakerNotes
     }
   | {
+      kind: 'tg-cost-reduction'
+      id: string
+      sectionTitle: string
+      headline: string
+      gap: { items: { value: string; label: string; accent: Accent }[]; text: string }
+      levers: { icon: IconName; title: string; value: string; who: string; text: string; accent: Accent }[]
+      messaging: { title: string; rows: { channel: string; use: string; cost: string; accent: Accent; muted?: boolean }[]; saving: string }
+      plus: string
+      footnote: string
+      notes: SpeakerNotes
+    }
+  | {
+      kind: 'tg-data-insights'
+      id: string
+      sectionTitle: string
+      headline: string
+      learn: { title: string; items: string[] }
+      segments: { icon: IconName; title: string; accent: Accent; points: string[] }[]
+      government: { title: string; items: string[] }
+      safeguards: { title: string; items: string[] }
+      footnote: string
+      notes: SpeakerNotes
+    }
+  | {
       kind: 'tg-closing'
       id: string
       sectionTitle: string

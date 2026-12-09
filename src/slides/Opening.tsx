@@ -80,7 +80,7 @@ export function TgCover({ s }: { s: Of<'tg-cover'> }) {
               {s.supportingTitle}
             </div>
             <span className="rounded-full border border-line-strong bg-ink-2/85 px-4 py-1.5 font-mono text-[15px] uppercase tracking-[0.14em] text-mute">
-              Illustrative Visual · 01 / 13
+              Illustrative Visual · 01 / 15
             </span>
           </div>
         </Reveal>
@@ -158,7 +158,7 @@ export function TgAgenda({ s }: { s: Of<'tg-agenda'> }) {
         <span className="font-mono text-[16px] uppercase tracking-[0.11em] text-faint">
           Transit · Andhra Pradesh &amp; APSRTC
         </span>
-        <span className="font-mono text-[18px] font-semibold tracking-[0.1em] text-paper tnum">02 / 13</span>
+        <span className="font-mono text-[18px] font-semibold tracking-[0.1em] text-paper tnum">02 / 15</span>
       </footer>
     </div>
   )
@@ -254,7 +254,7 @@ export function TgClosing({ s }: { s: Of<'tg-closing'> }) {
           <Reveal y={10}>
             <div className="eyebrow flex items-center gap-4 text-marigold">
               <span className="h-2 w-2 rounded-full bg-marigold" />
-              12 · Final Proposal to Andhra Pradesh Government
+              14 · Final Proposal to Andhra Pradesh Government
             </div>
           </Reveal>
           <Reveal delay={0.05}>
@@ -303,7 +303,7 @@ export function TgClosing({ s }: { s: Of<'tg-closing'> }) {
             <div className="text-right">
               <div className="text-[22px] text-paper">{s.brand.preparedFor}</div>
               <div className="mt-1 font-mono text-[16px] text-faint">
-                12 / 13 · Estimates subject to verification &amp; 60-day pilot audit
+                14 / 15 · Estimates subject to verification &amp; 60-day pilot audit
               </div>
             </div>
           </div>
@@ -316,7 +316,7 @@ export function TgClosing({ s }: { s: Of<'tg-closing'> }) {
 /* ── Slide 13 — Benefits for Everyone ─────────────────────────────────────────── */
 export function TgBenefitsAll({ s }: { s: Of<'tg-benefits-all'> }) {
   return (
-    <SlideFrame eyebrow="13 · Benefits for Everyone" headline={s.headline} footnote={s.footnote} backdrop="c">
+    <SlideFrame eyebrow="15 · Benefits for Everyone" headline={s.headline} footnote={s.footnote} backdrop="c">
       <div className="flex h-full flex-col gap-6 pb-1">
         <Reveal delay={0.08} className="card-highlight flex items-stretch gap-0 overflow-hidden border-marigold/45 p-0">
           <div className="flex w-[230px] shrink-0 flex-col justify-center border-r border-line bg-marigold/[0.08] px-7">

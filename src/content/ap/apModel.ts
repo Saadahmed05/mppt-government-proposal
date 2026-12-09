@@ -8,6 +8,8 @@
  *   [IT]     APSRTC IT initiatives page, https://apsrtc.ap.gov.in/itinitiatives.php (official, undated)
  *   [PRS]    PRS Legislative Research, Andhra Pradesh Budget Analysis 2026-27 (official budget figures)
  *   [DC]     Deccan Chronicle reports on Stree Shakti (Oct 2026) (reported)
+ *   [MKT]    published India messaging rates, Dec 2026, before 18% GST: Meta WhatsApp rate card via resellers,
+ *            DLT SMS bulk rate cards, Amazon SES ($0.10 per 1,000). Indicative; to be confirmed in writing
  *   [ASSUMPTION] proposal assumption, to be validated in the pilot
  */
 
@@ -37,6 +39,11 @@ export const SOURCE_INPUTS = {
   accuracySensitivityRates: [0.01, 0.03, 0.05, 0.08] as const,
 
 
+  // Messaging cost per message, India, before GST [MKT]
+  emailCostPerMessageInr: 0.0088, // Amazon SES $0.10 per 1,000 emails at about ₹88 per US$ [ASSUMPTION fx]
+  smsCostPerMessageInr: [0.1, 0.25] as const, // DLT transactional SMS, bulk slabs
+  whatsappUtilityCostInr: 0.115, // Meta utility template message, India
+
   // Adoption and time horizon [ASSUMPTION]
   digitalAdoption: 0.3,
   monthlyDays: 30,
@@ -62,13 +69,13 @@ export const SOURCE_INPUTS = {
   pilotDurationDays: 60,
   pilotTargetBuses: 200,
   pilotBreakdownLakh: {
-    appWhatsappQr: [15, 22] as const,
+    appQrEmail: [15, 22] as const,
     timDashboard: [6, 10] as const,
     adServerCloudSecurity: [9, 14] as const,
     onboardingFieldSupport: [5, 9] as const,
   },
   statewideYear1BreakdownCr: {
-    cloudWhatsappApi: [1.55, 2.2] as const,
+    cloudEmailSms: [1.55, 2.2] as const,
     regionalAdSales: [0.85, 1.3] as const,
     promotionDepotSupport: [0.8, 1.3] as const,
   },
@@ -192,6 +199,23 @@ export const SCENARIO_LIST = [
   COMMERCIAL_SCENARIOS.aggressive,
 ] as const
 
+// ── Messaging: one message per digital ticket for a year, statewide ─────────
+export const MESSAGING = {
+  annualTickets: DERIVED_OPERATIONS.dailyDigitalSessions * S.annualDays, // 48,90,27,000
+  get emailAnnualCr() {
+    return (this.annualTickets * S.emailCostPerMessageInr) / 1e7 // 0.43
+  },
+  get smsMinAnnualCr() {
+    return (this.annualTickets * S.smsCostPerMessageInr[0]) / 1e7 // 4.89
+  },
+  get smsMaxAnnualCr() {
+    return (this.annualTickets * S.smsCostPerMessageInr[1]) / 1e7 // 12.23
+  },
+  get whatsappAnnualCr() {
+    return (this.annualTickets * S.whatsappUtilityCostInr) / 1e7 // 5.62
+  },
+}
+
 // ── Pilot ────────────────────────────────────────────────────────────────────
 export const PILOT = {
   /** APSRTC network average journeys per bus per day × pilot buses (estimate; Amaravati route data to come from APSRTC). */
@@ -203,8 +227,8 @@ export const PILOT = {
 const b = S.pilotBreakdownLakh
 const sw = S.statewideYear1BreakdownCr
 export const INVESTMENT_TOTALS = {
-  pilotMinLakh: b.appWhatsappQr[0] + b.timDashboard[0] + b.adServerCloudSecurity[0] + b.onboardingFieldSupport[0], // 35
-  pilotMaxLakh: b.appWhatsappQr[1] + b.timDashboard[1] + b.adServerCloudSecurity[1] + b.onboardingFieldSupport[1], // 55
-  statewideMinCr: sw.cloudWhatsappApi[0] + sw.regionalAdSales[0] + sw.promotionDepotSupport[0], // 3.20
-  statewideMaxCr: sw.cloudWhatsappApi[1] + sw.regionalAdSales[1] + sw.promotionDepotSupport[1], // 4.80
+  pilotMinLakh: b.appQrEmail[0] + b.timDashboard[0] + b.adServerCloudSecurity[0] + b.onboardingFieldSupport[0], // 35
+  pilotMaxLakh: b.appQrEmail[1] + b.timDashboard[1] + b.adServerCloudSecurity[1] + b.onboardingFieldSupport[1], // 55
+  statewideMinCr: sw.cloudEmailSms[0] + sw.regionalAdSales[0] + sw.promotionDepotSupport[0], // 3.20
+  statewideMaxCr: sw.cloudEmailSms[1] + sw.regionalAdSales[1] + sw.promotionDepotSupport[1], // 4.80
 } as const

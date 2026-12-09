@@ -133,39 +133,6 @@ export function DigitalTicketPhone({
   )
 }
 
-/** Realistic WhatsApp ticketing flow mockup for Slide 07. */
-export function WhatsAppTicketMockup() {
-  return (
-    <div className="flex h-full flex-col justify-center gap-5 rounded-2xl border border-emerald/40 bg-[#12191F] p-6">
-      <div className="flex items-center justify-between border-b border-line pb-3.5">
-        <div className="flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald/20 text-emerald">
-            <Icon name="message" size={22} />
-          </span>
-          <div>
-            <div className="text-[24px] font-bold text-paper">Paid Ticket via WhatsApp</div>
-            <div className="text-[18px] text-mute">No app download required</div>
-          </div>
-        </div>
-        <span className="rounded-full bg-emerald/15 px-3 py-1 font-mono text-[14px] text-emerald">Conceptual</span>
-      </div>
-
-      <div className="space-y-3 text-[19px]">
-        <div className="ml-auto w-fit rounded-xl bg-emerald/25 px-4 py-2 font-medium text-paper">
-          Mandadam → Velagapudi Secretariat
-        </div>
-        <div className="rounded-xl border border-line bg-ink-2 px-4 py-2.5 text-mute">
-          <span className="font-bold text-paper">Route 90L · ₹20</span> — Instant UPI payment
-        </div>
-        <div className="flex items-center justify-between rounded-xl border border-teal/40 bg-teal/12 px-4 py-2.5">
-          <span className="font-bold text-teal">QR Ticket Sent in Chat</span>
-          <Icon name="qr" size={24} className="text-teal" />
-        </div>
-      </div>
-    </div>
-  )
-}
-
 /** Realistic Stree Shakti zero-fare & smart-card inclusive access visual. */
 export function FreeTravelPassMockup() {
   return (

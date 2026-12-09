@@ -1,7 +1,7 @@
 /**
- * QA for the 13-slide Government of Andhra Pradesh & APSRTC presentation:
+ * QA for the 15-slide Government of Andhra Pradesh & APSRTC presentation:
  *   1. Starts Vite preview from the production build
- *   2. Captures all 13 slides at 1920x1080 (exports/qa-1920/NN.png)
+ *   2. Captures all 15 slides at 1920x1080 (exports/qa-1920/NN.png)
  *   3. Checks overflow, clipped text, footer collisions, broken images, and loaded fonts
  *   4. Tests interactive presentation mode at 1920x1080 and 1280x720 (keyboard arrows, Space, N notes, O overview, F fullscreen)
  */
@@ -110,7 +110,7 @@ try {
   console.log(`✓ 1280x720 interactive checks: ArrowRight->${hash2}, Space->${hash3}, Notes=${notesVisible}`)
   console.log(`Layout issues: ${bad.length} slides`)
   for (const r of bad) console.log(`  Slide #${r.n}: ${r.issues.join(' | ')}`)
-  if (bad.length > 0 || report.count !== 13 || hash2 !== '#2' || hash3 !== '#3' || !notesVisible) {
+  if (bad.length > 0 || report.count !== 15 || hash2 !== '#2' || hash3 !== '#3' || !notesVisible) {
     process.exitCode = 1
   }
 } finally {
