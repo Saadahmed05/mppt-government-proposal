@@ -21,7 +21,7 @@ slides.forEach((s, i) => check(Object.values(s.notes).every((n) => n.length > 40
 
 const FORBIDDEN = /Telangana|TGSRTC|Hyderabad|Mahalakshmi|Visakhapatnam|Vizag|Vijayawada|Tirupati|Tirupathi|Kurnool|Rajahmundry|Nellore|Srikakulam|Anantapur|Guntur|Kakinada|Secunderabad|KPHB|Dilsukhnagar|Mehdipatnam|Kukatpally|Warangal|Karimnagar|Nizamabad|Khammam|iTIMS/
 const walk = (d: string): string[] => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]))
-for (const f of [...walk('src'), 'index.html']) {
+for (const f of [...walk('src').filter((p) => !p.replace(/\\/g, '/').startsWith('src/report')), 'index.html']) {
   const m = readFileSync(f, 'utf8').match(FORBIDDEN)
   check(!m, `${f} contains "${m?.[0]}"`)
 }

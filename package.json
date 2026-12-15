@@ -14,7 +14,12 @@
     "export:pptx": "tsx scripts/export-speaker-notes.ts && python scripts/export-pptx.py",
     "qa": "node scripts/qa-slides.mjs",
     "check": "npm run typecheck && npm run audit:ap && npm run build",
-    "audit:ap": "tsx scripts/audit-ap.ts"
+    "audit:ap": "tsx scripts/audit-ap.ts",
+    "report:data": "tsx scripts/report/export-data.ts",
+    "report:md": "tsx scripts/report/build-markdown.ts",
+    "report:xlsx": "npm run report:data && python scripts/report/build-xlsx.py && python scripts/report/verify-xlsx.py",
+    "report:pdf": "node scripts/report/export-pdf.mjs",
+    "report": "npm run report:pdf && npm run report:md && npm run report:xlsx"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",
