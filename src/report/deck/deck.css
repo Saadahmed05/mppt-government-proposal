@@ -301,3 +301,36 @@ h1 { font: 400 54px/1.04 var(--serif); color: var(--navy); letter-spacing: -.01e
 .benefits { grid-auto-rows: 1fr; }
 .dash-shot { justify-content: center; }
 @media (max-width: 760px) { .ph-frame { padding: 3px; border-radius: 12px; } .ph-shot img { height: auto; border-radius: 10px; } .s3-grid { grid-template-columns: 1fr; } }
+
+/* phone layout: last so it wins over the desktop rules above */
+@media (max-width: 760px) {
+  .s2-grid, .s3-grid, .s6-top { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .s2-grid > *, .s3-grid > *, .s6-top > *, .benefits > *, .road > * { min-width: 0; }
+  .phones { width: 100%; gap: 10px; }
+  .ph-shot { min-width: 0; width: 100%; }
+  .ph-shot figcaption { font-size: 12.5px; line-height: 1.3; }
+  .pillars { width: 100%; }
+  .pilot { min-width: 0; }
+  .pilot-c { display: flex; flex-wrap: wrap; gap: 8px; }
+  .road { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .road-t span { white-space: normal; }
+}
+@media (max-width: 760px) {
+  .dash-cap, .pilot-h { flex-wrap: wrap; }
+  .j-dot { width: 44px; height: 44px; margin: 0; flex-shrink: 0; }
+  .j-step { min-width: 0; }
+  .j-step > .j-t { min-width: 0; flex: 0 0 38%; }
+  .j-d { min-width: 0; }
+  .split { flex-wrap: wrap; justify-content: center; }
+  .split { align-items: center; }
+  .split-k { min-width: 0; flex: 0 0 auto; width: 100%; }
+  .split-row span:last-child { white-space: normal; }
+  .fl-v { white-space: normal; }
+}
+@media (max-width: 360px) {
+  .slide { padding: 16px 12px 12px; }
+  h2 { font-size: 28px; }
+  .split-row b { font-size: 22px; }
+}
+@media (max-width: 480px) { .s-kick { display: none; } }
+@media (max-width: 360px) { .bar a, .bar button { white-space: nowrap; padding-left: 10px; padding-right: 10px; font-size: 13px; } }
