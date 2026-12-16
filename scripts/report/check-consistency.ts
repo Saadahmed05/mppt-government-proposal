@@ -35,8 +35,8 @@ const cr = (v: number) => `₹${n(v)} Cr`
 const y3 = consolidated(3, 'base')
 const want: Record<number, string[]> = {
   1: [`${n(TOTAL_JOURNEYS_LAKH)} lakh journeys a day`, 'Visakhapatnam', 'Hyderabad', 'Andhra Pradesh', 'Telangana', 'Karnataka', 'Tamil Nadu', 'Proposed'],
-  2: ['Proposed', 'Exists today', 'not yet built'],
-  3: ['Concept · not built', 'nothing shown is live data'],
+  2: ['Design preview · demo data', 'demo data', 'will be built for the pilots'],
+  3: ['Design preview · demo data', 'nothing shown is live data', 'sample data'],
   4: [
     'Up to 40%', '60%', 'subject to contract', 'net advertising revenue',
     cr(y3.gross), cr(y3.net), cr(y3.gov), cr(y3.mpptRevenue), 'before its costs',

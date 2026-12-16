@@ -25,8 +25,8 @@ const PNG_DIR = resolve('exports', 'deck-png')
 
 const NOTES = [
   'Introducing Transit. Explain in one breath: a passenger app and data platform for state bus corporations, paid for by advertising rather than fares. 442 lakh journeys a day is the sum of the latest official or reported daily passenger figures for APSRTC (AP-09), TGSRTC (TG-03), the four Karnataka corporations (KA-01, reported) and the Tamil Nadu STUs (TN-03, unaudited); reporting periods differ. The screenshot is our live proposal website; the app itself is proposed. Visakhapatnam and Hyderabad are proposed pilots only.',
-  'How Transit works. Walk the five steps. Tickets and passes are issued through the corporation’s own ticketing system; QR boarding and card taps only where the corporation’s machines support them. Nothing on this slide is built yet: the screens are from our proposal website, and the ticket screen is a design mock-up.',
-  'Benefits to the corporation. These are expected benefits to be measured in the pilot, not results. Real-time information needs the corporation’s ticketing and GPS feeds. The dashboard picture is a concept sketch with no data.',
+  'How Transit works. Walk the five steps. Tickets and passes are issued through the corporation’s own ticketing system; QR boarding and card taps only where the corporation’s machines support them. The three phone screens are a design preview filled with demo data (sample routes D-xx, sample fares and adverts); the app itself is built for the pilots.',
+  'Benefits to the corporation. These are expected benefits to be measured in the pilot, not results. Real-time information needs the corporation’s ticketing and GPS feeds. The dashboard picture is a design preview filled with sample data, not real corporation figures.',
   'Commercial revenue model. All figures are projections from Transit’s four-state financial model (docs/government-transport-financial-model.xlsx), not actual revenue. Gross = what advertisers pay, excluding GST. Net = gross minus 20% for agency commission, ad technology and refunds. The proposed split is up to 40% of net to the corporation and 60% to Transit; the basis is subject to contract. Transit’s 60% is revenue before Transit’s own costs, not profit. Existing free and concession passes (including Stree Shakti) are never counted; the model includes ₹0 from passes.',
   'Four-state opportunity. Passenger figures: AP-09 (Apr–Sep 2026), TG-03 (FY to Oct 2026), KA-01 (Nov 2026, reported), TN-03 (Apr–Jul 2026, unaudited). Fleet: AP-01 buses held, TG-01, TN-01; Karnataka KA-03 is buses operated a day by four corporations, not buses held, so it is not directly comparable. Depots: AP-05, TG-28, TN-07; Karnataka not publicly verified across all four corporations. Revenue potential is the year-3 base-case projection.',
   'Proposed pilots and next steps. Neither pilot is approved. The only approval to mention: APSRTC’s IT Team has approved the project to move to the next stage, as communicated to us. Visakhapatnam: about 4.50 lakh passengers a day in the district, 720 buses (Deccan Chronicle, 5 Dec 2026, AP-67). Hyderabad: about 25 lakh TGSRTC passengers a day in Greater Hyderabad (The Hans India, 2 Oct 2026, TG-04). CSR support is subject to eligibility and approval. Ask: a discussion with APSRTC and TGSRTC to evaluate a pilot.',
@@ -182,7 +182,7 @@ slides.forEach((items, si) => {
     } else if (it.kind === 'line') {
       s.addShape(pres.shapes.LINE, { x: inch(it.x), y: inch(it.y), w: inch(it.w), h: 0, line: { color: it.color, width: pt(it.bw) } })
     } else if (it.kind === 'img') {
-      s.addImage({ path: resolve('public', '.' + it.src), ...pos, altText: 'Screenshot of the Transit proposal website' })
+      s.addImage({ path: resolve('public', '.' + it.src), ...pos, altText: 'Transit design screenshot' })
     } else if (it.kind === 'icon') {
       s.addImage({ data: it.data, ...pos })
     } else if (it.kind === 'text') {

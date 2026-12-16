@@ -196,7 +196,7 @@ export function Deck() {
         </Slide>
 
         {/* 2 ─ HOW Transit WORKS */}
-        <Slide i={1} foot="Screens are from our live proposal website. The passenger app, dashboard and student cards are proposed and not yet built.">
+        <Slide i={1} foot="App screens are a design preview with demo data (sample routes D-xx, sample fares and adverts). The app will be built for the pilots and connected to the corporation’s ticketing.">
           <h2>How Transit works</h2>
           <div className="journey">
             {(
@@ -210,7 +210,7 @@ export function Deck() {
             ).map(([I, t, d], k) => (
               <div key={t} className="j-step">
                 <span className="j-dot">
-                  <Ic i={I} size={26} />
+                  <Ic i={I} size={24} />
                 </span>
                 {k < 4 && <span className="j-line" />}
                 <b className="j-t">
@@ -221,15 +221,26 @@ export function Deck() {
             ))}
           </div>
           <div className="s2-grid">
-            <figure className="shot">
-              <img src="/report/screens/ap-05-ticket-monetization.jpg" alt="Digital ticket concept" width={1600} height={900} />
-              <figcaption>Digital ticket concept (design mock-up)</figcaption>
-            </figure>
-            <figure className="shot">
-              <img src="/report/screens/ap-03-citizen-benefits.jpg" alt="Passenger features by group" width={1600} height={900} />
-              <figcaption>Features for each passenger group</figcaption>
-            </figure>
+            <div className="phones">
+              {(
+                [
+                  ['home', 'Home and trip search'],
+                  ['ticket', 'QR ticket, advert below'],
+                  ['student', 'Student travel card'],
+                ] as [string, string][]
+              ).map(([k, c]) => (
+                <figure key={k} className="ph-shot">
+                  <div className="ph-frame">
+                    <img src={`/report/screens/demo-app-${k}.png`} alt={`Transit app design: ${c} (demo data)`} width={780} height={1560} />
+                  </div>
+                  <figcaption>{c}</figcaption>
+                </figure>
+              ))}
+            </div>
             <div className="pillars">
+              <div className="pv">
+                <Tag k="prop">Design preview · demo data</Tag>
+              </div>
               {(
                 [
                   [Smartphone, 'Passenger app', 'Android, iPhone, web · local languages'],
@@ -250,20 +261,10 @@ export function Deck() {
               ))}
             </div>
           </div>
-          <div className="status">
-            <div className="status-i">
-              <Tag k="live">Exists today</Tag>
-              <span>Live proposal websites for Andhra Pradesh and Telangana</span>
-            </div>
-            <div className="status-i">
-              <Tag k="prop">Proposed</Tag>
-              <span>Passenger app, QR tickets, student cards and dashboard — built for the pilots</span>
-            </div>
-          </div>
         </Slide>
 
         {/* 3 ─ BENEFITS */}
-        <Slide i={2} foot="Benefits are expected outcomes to be measured in the pilot. The dashboard is a concept: nothing shown is live data.">
+        <Slide i={2} foot="Benefits are expected outcomes to be measured in the pilot. The dashboard is a design preview with demo data: nothing shown is live data.">
           <h2>What the transport corporation gains</h2>
           <div className="s3-grid">
             <div className="benefits">
@@ -281,42 +282,21 @@ export function Deck() {
                   <span className="ic-tile">
                     <Ic i={I} />
                   </span>
-                  <b>{t}</b>
-                  <span>{d}</span>
+                  <div className="benefit-t">
+                    <b>{t}</b>
+                    <span>{d}</span>
+                  </div>
                 </div>
               ))}
             </div>
-            <div className="dash">
-              <div className="dash-head">
-                <span className="dash-title">Corporation dashboard</span>
-                <Tag k="prop">Concept · not built</Tag>
+            <figure className="dash-shot">
+              <div className="dash-cap">
+                <b>Corporation dashboard</b>
+                <Tag k="prop">Design preview · demo data</Tag>
               </div>
-              <div className="dash-kpis">
-                {['Digital tickets', 'Active passes', 'Student cards', 'Ad income'].map((k) => (
-                  <div key={k} className="dash-kpi">
-                    <span className="dash-kl">{k}</span>
-                    <span className="dash-bar w60" />
-                  </div>
-                ))}
-              </div>
-              <div className="dash-chart">
-                <span className="dash-kl">Usage by depot</span>
-                <div className="dash-cols">
-                  {[46, 72, 58, 88, 64, 94, 70].map((h, k) => (
-                    <span key={k} className="dash-col" style={{ height: `${h}%` }} />
-                  ))}
-                </div>
-              </div>
-              <div className="dash-rows">
-                {[80, 64, 72].map((w, k) => (
-                  <div key={k} className="dash-row">
-                    <span className="dash-dot" />
-                    <span className="dash-bar" style={{ width: `${w}%` }} />
-                  </div>
-                ))}
-              </div>
-              <div className="dash-note">Illustration only — shapes, not data</div>
-            </div>
+              <img src="/report/screens/demo-dashboard.png" alt="Transit corporation dashboard design with demo data" width={1920} height={1080} />
+              <figcaption>Tickets, passes, student cards and advertising income by depot and route — figures are sample data.</figcaption>
+            </figure>
           </div>
         </Slide>
 

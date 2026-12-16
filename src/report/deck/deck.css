@@ -267,3 +267,37 @@ h1 { font: 400 54px/1.04 var(--serif); color: var(--navy); letter-spacing: -.01e
   .streams { grid-template-columns: 1fr; gap: 8px; }
 }
 .shot img.wide { aspect-ratio: 16 / 7; }
+
+/* design previews (demo data) on slides 2 and 3 */
+.j-dot { width: 52px; height: 52px; margin-bottom: 4px; }
+.j-line { top: 25px; left: calc(50% + 34px); width: calc(100% - 56px); }
+.s2-grid { grid-template-columns: 1fr 380px; gap: 32px; align-items: center; }
+.phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; justify-items: center; }
+.ph-shot { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.ph-shot img { display: block; height: 340px; width: auto; aspect-ratio: 1 / 2; border-radius: 22px; border: 6px solid #101828; }
+.ph-shot figcaption { font-size: 14px; color: var(--mute); text-align: center; }
+.pv { margin-bottom: 2px; }
+.s3-grid { grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+.benefits { grid-template-columns: 1fr 1fr; grid-template-rows: none; gap: 12px; }
+.benefit { flex-direction: row; align-items: center; gap: 14px; padding: 14px 16px; }
+.benefit .ic-tile { width: 46px; height: 46px; }
+.benefit-t { display: flex; flex-direction: column; gap: 2px; }
+.benefit-t b { font-size: 17.5px; line-height: 1.2; color: var(--navy); min-height: 0; margin: 0; }
+.benefit-t span { font-size: 14.5px; line-height: 1.35; color: var(--mute); }
+.dash-shot { display: flex; flex-direction: column; gap: 10px; }
+.dash-cap { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.dash-cap b { font-size: 18px; color: var(--navy); }
+.dash-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; border: 1px solid var(--line); }
+.dash-shot figcaption { font-size: 14px; line-height: 1.4; color: var(--mute); }
+@media (max-width: 760px) {
+  .phones { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .ph-shot img { height: auto; width: 100%; border-width: 3px; border-radius: 12px; }
+  .ph-shot figcaption { font-size: 12px; }
+  .benefits { grid-template-columns: 1fr; }
+}
+.ph-frame { padding: 6px; border-radius: 24px; background: #101828; }
+.ph-shot img { border: 0; border-radius: 18px; height: 330px; }
+.s3-grid { grid-template-columns: 1fr 1.18fr; align-items: stretch; }
+.benefits { grid-auto-rows: 1fr; }
+.dash-shot { justify-content: center; }
+@media (max-width: 760px) { .ph-frame { padding: 3px; border-radius: 12px; } .ph-shot img { height: auto; border-radius: 10px; } .s3-grid { grid-template-columns: 1fr; } }
