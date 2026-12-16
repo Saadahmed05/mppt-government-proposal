@@ -16,7 +16,7 @@ excel.Visible = False
 excel.DisplayAlerts = False
 bad = []
 try:
-    wb = excel.Workbooks.Open(path)
+    wb = excel.Workbooks.Open(path, 0, True)  # read-only: verification never writes the file
     excel.CalculateFull()
     for key, exp in expected.items():
         if key not in cellmap:
@@ -34,7 +34,7 @@ try:
                 for v in row if isinstance(row, tuple) else (row,):
                     if isinstance(v, int) and v < 0 and v in (-2146826281, -2146826246, -2146826259, -2146826288, -2146826252, -2146826265):
                         errors += 1
-    wb.Close(SaveChanges=True)
+    wb.Close(SaveChanges=False)
 finally:
     excel.Quit()
 if bad:

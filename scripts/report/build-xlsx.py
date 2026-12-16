@@ -376,6 +376,7 @@ for y in (1, 2, 3):
         r += 1
 widths(s, [8, 14] + [18] * 9)
 
+wb.calculation.fullCalcOnLoad = True  # Excel recalculates every formula when the file opens
 wb.save(OUT)
 
 # Map of expected-value keys to cells for verification.

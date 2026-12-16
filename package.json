@@ -19,7 +19,8 @@
     "report:md": "tsx scripts/report/build-markdown.ts",
     "report:xlsx": "npm run report:data && python scripts/report/build-xlsx.py && python scripts/report/verify-xlsx.py",
     "report:pdf": "node scripts/report/export-pdf.mjs",
-    "report": "npm run report:pdf && npm run report:md && npm run report:xlsx"
+    "report": "npm run report:pdf && npm run report:check && npm run report:md && npm run report:xlsx",
+    "report:check": "tsx scripts/report/check-consistency.ts"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",

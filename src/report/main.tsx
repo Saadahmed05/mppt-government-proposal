@@ -3,11 +3,11 @@ import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/geist'
 import '@fontsource-variable/geist-mono'
 import '@fontsource/instrument-serif/400.css'
-import './report.css'
-import { ReportPage } from './ReportPage'
+import './exec/exec.css'
+import { ExecReport } from './exec/ExecReport'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ReportPage />
+    <ExecReport />
   </StrictMode>,
 )
