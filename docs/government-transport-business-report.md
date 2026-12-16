@@ -6,7 +6,7 @@ _Digital passenger services and commercial revenue for state transport corporati
 
 > **Status.** Proposal for discussion. As communicated to us, the APSRTC IT team has approved the project to move to the next stage. No pilot, commercial term or partnership described here has been approved, signed or launched.
 
-> **Supporting document.** This is the detailed research report behind the 5-page business proposal (web: https://transit-andhra-pradesh.vercel.app/government-proposal · PDF: https://transit-andhra-pradesh.vercel.app/downloads/MPPT-Government-Transport-Business-Proposal.pdf). Both use the same model (src/report/model.ts) and evidence register (src/report/evidence.ts).
+> **Supporting document.** This is the detailed research report behind the 6-slide proposal (web: https://transit-andhra-pradesh.vercel.app/government-proposal · PDF: https://transit-andhra-pradesh.vercel.app/downloads/MPPT-Government-Transport-Business-Proposal.pdf). Both use the same model (src/report/model.ts) and evidence register (src/report/evidence.ts).
 
 ## Contents
 

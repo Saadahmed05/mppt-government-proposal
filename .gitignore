@@ -27,3 +27,4 @@ exports/qa-web*
 exports/report-*.json
 exports/preview.log
 exports/report-links.txt
+exports/deck-png/
