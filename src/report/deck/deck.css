@@ -266,3 +266,4 @@ h1 { font: 400 54px/1.04 var(--serif); color: var(--navy); letter-spacing: -.01e
   .split-k { flex-direction: row; gap: 24px; }
   .streams { grid-template-columns: 1fr; gap: 8px; }
 }
+.shot img.wide { aspect-ratio: 16 / 7; }

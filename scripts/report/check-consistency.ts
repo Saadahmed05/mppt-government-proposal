@@ -50,17 +50,17 @@ const want: Record<number, string[]> = {
     '10,363', '10,221', '26,125', '21,198', '129', '98', '317', 'depots not verified', 'not directly comparable',
     ...STATE_KEYS.map((k) => `${cr(grossCr(STATES[k].journeysLakh, 3, 'base'))} a year`),
   ],
-  6: ['APSRTC’s IT Team has approved the project to move to the next stage, as communicated to us', 'Neither pilot is approved yet', '4.50 lakh', '25 lakh', 'subject to eligibility and approval', 'Amaravati'],
+  6: ['APSRTC’s IT Team has approved the project to move to the next stage, as communicated to us', 'Neither pilot is approved yet', '4.50 lakh', '25 lakh', 'subject to eligibility and approval', 'Pilot locations are proposed'],
 }
 for (const [i, list] of Object.entries(want)) {
   for (const w of list) {
     for (const [name, doc] of [['PPTX', pptx], ['PDF', pdf]] as const) if (!flat(doc[+i - 1] ?? '').includes(flat(w))) problems.push(`slide ${i} ${name}: missing "${w}"`)
   }
 }
-for (const [name, doc] of [['PPTX', pptx], ['PDF', pdf]] as const) if (doc.join(' ').match(/MPPT/i)) problems.push(`${name} mentions MPPT`)
+for (const [name, doc] of [['PPTX', pptx], ['PDF', pdf]] as const) if (doc.join(' ').match(/MPPT|Amaravati/i)) problems.push(`${name} mentions MPPT or Amaravati`)
 
 if (problems.length) {
   console.error(problems.join('\n'))
   process.exit(1)
 }
-console.log(`✓ PPTX and PDF: same 6 slides, same words; ${Object.values(want).flat().length} figures and statements match the model; no "MPPT"`)
+console.log(`✓ PPTX and PDF: same 6 slides, same words; ${Object.values(want).flat().length} figures and statements match the model; no "MPPT" or "Amaravati"`)

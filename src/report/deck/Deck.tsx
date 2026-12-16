@@ -163,7 +163,7 @@ export function Deck() {
             </div>
             <div className="s1-right">
               <figure className="shot">
-                <img src="/report/screens/ap-01-cover.jpg" alt="Our Andhra Pradesh proposal website" width={1600} height={900} />
+                <img className="wide" src="/report/screens/ap-01-cover-top.jpg" alt="Our Andhra Pradesh proposal website" width={1600} height={700} />
                 <figcaption>Live today: our Andhra Pradesh proposal website. The passenger app is proposed.</figcaption>
               </figure>
               <div className="lbl">Target states</div>
@@ -459,7 +459,7 @@ export function Deck() {
         </Slide>
 
         {/* 6 ─ PILOTS */}
-        <Slide i={5} foot="Visakhapatnam: Deccan Chronicle, 5 Dec 2026 (district, 720 buses). Hyderabad: The Hans India, 2 Oct 2026. These pilot locations update our earlier Amaravati pilot suggestion; final choice rests with the corporations.">
+        <Slide i={5} foot="Visakhapatnam: Deccan Chronicle, 5 Dec 2026 (district, 720 buses). Hyderabad: The Hans India, 2 Oct 2026. Pilot locations are proposed, for discussion with the corporations.">
           <h2>Proposed pilots and next steps</h2>
           <div className="s6-top">
             <div className="pilot">
