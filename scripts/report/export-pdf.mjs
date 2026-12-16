@@ -1,5 +1,5 @@
 /**
- * Print /government-proposal (the 11-page executive report) to A4 PDF.
+ * Print /government-proposal (the 5-page proposal) to A4 PDF.
  * Each report page is one fixed A4 sheet; the export fails if any page's
  * content overflows, the page count is wrong, or a page number is out of place.
  * Output: exports/ and public/downloads/.
@@ -11,7 +11,7 @@ import { chromium } from 'playwright-core'
 import { build, preview } from 'vite'
 
 const NAME = 'MPPT-Government-Transport-Business-Proposal.pdf'
-const EXPECTED_PAGES = 11
+const EXPECTED_PAGES = 5
 const out = resolve('exports', NAME)
 mkdirSync('exports', { recursive: true })
 

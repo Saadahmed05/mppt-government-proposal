@@ -55,7 +55,7 @@ const report = [
   `_${REPORT_META.subtitle}_`,
   `**${REPORT_META.version}** · ${REPORT_META.prepared}`,
   `> **Status.** ${REPORT_META.status}`,
-  `> **Supporting document.** This is the detailed research report behind the 11-page executive proposal (web: ${BASE}/government-proposal · PDF: ${BASE}${REPORT_META.pdfHref}). Both use the same model (src/report/model.ts) and evidence register (src/report/evidence.ts).`,
+  `> **Supporting document.** This is the detailed research report behind the 5-page business proposal (web: ${BASE}/government-proposal · PDF: ${BASE}${REPORT_META.pdfHref}). Both use the same model (src/report/model.ts) and evidence register (src/report/evidence.ts).`,
   '## Contents',
   SECTIONS.map((s) => `${s.n}. [${s.title}](#${s.n}-${s.title.toLowerCase().replace(/[^a-z0-9 -]/g, '').replace(/ /g, '-')})`).join('\n'),
   ...SECTIONS.map((s) => [`## ${s.n}. ${s.title}`, `_${s.kicker}_`, ...s.blocks.map(block)].join('\n\n')),

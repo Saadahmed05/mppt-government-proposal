@@ -23,13 +23,13 @@ for (const [name, vp] of [['desktop', { width: 1440, height: 900 }], ['mobile', 
     await page.getByRole('button', { name: /contents/i }).click()
     await page.waitForTimeout(400)
     await page.screenshot({ path: `${out}-mobile-drawer.png` })
-    await page.locator('.drawer-panel').getByRole('link', { name: /Revenue and profitability/ }).click()
+    await page.locator('.drawer-panel').getByRole('link', { name: /How we generate revenue/ }).click()
     await page.waitForTimeout(3500)
     drawer = await page.evaluate(() => [Math.round(document.getElementById('revenue')?.getBoundingClientRect().top ?? -999), Math.round(scrollY), location.hash, document.querySelector('.drawer') ? 'open' : 'closed'].join(' | '))
   }
   await page.goto(`${base}${path}`, { waitUntil: 'networkidle' })
   await page.screenshot({ path: `${out}-${name}.png` })
-  await page.locator('#advertising').scrollIntoViewIfNeeded()
+  await page.locator('#revenue').scrollIntoViewIfNeeded()
   await page.screenshot({ path: `${out}-${name}-split.png` })
   res[name] = { status: r.status(), pages: sections, charts: svgs, horizontalOverflowPx: overflow, brokenImages: broken, pdf: `${href} → ${pdf.status()} ${pdf.headers()['content-type']} ${(await pdf.body()).length} bytes`, drawerJumpTop: drawer, errors }
 }
