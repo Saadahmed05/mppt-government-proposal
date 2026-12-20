@@ -1,5 +1,5 @@
 /**
- * MPPT Government Transport Business Proposal — the one content source.
+ * Transit Government Transport Business Proposal — the one content source.
  * The web report (/government-proposal), the PDF (printed from that page) and
  * the Markdown report (scripts/report/build-markdown.ts) all render these
  * sections. Every number comes from model.ts or evidence.ts.
@@ -7,7 +7,6 @@
 import { EVIDENCE, evidenceById } from './evidence'
 import {
   A,
-  ACCEL,
   ASSUMPTIONS,
   CITIES,
   DEDUCTION_RATE,
@@ -70,12 +69,12 @@ const ev = (id: string) => {
 const val = (id: string) => `${ev(id).value} ${ev(id).unit} (${id})`
 
 export const REPORT_META = {
-  title: 'MPPT Government Transport Business & Technology Proposal',
+  title: 'Transit Government Transport Business & Technology Proposal',
   subtitle: 'Digital passenger services and commercial revenue for state transport corporations in Andhra Pradesh, Telangana, Karnataka and Tamil Nadu',
   version: 'Version 1.0 · 15 December 2026',
-  prepared: 'Prepared by MPPT for the founder, APSRTC, TGSRTC, other state transport corporations, government departments, educational institutions and prospective CSR partners',
+  prepared: 'Prepared by Transit for the founder, APSRTC, TGSRTC, other state transport corporations, government departments, educational institutions and prospective CSR partners',
   status: 'Proposal for discussion. As communicated to us, the APSRTC IT team has approved the project to move to the next stage. No pilot, commercial term or partnership described here has been approved, signed or launched.',
-  pdfHref: '/downloads/MPPT-Government-Transport-Business-Proposal.pdf',
+  pdfHref: '/downloads/Transit-Government-Transport-Business-Proposal.pdf',
 }
 
 const y3 = (s: ScenarioKey) => consolidated(3, s)
@@ -94,7 +93,7 @@ const stateStreamTable = (k: StateKey): Block => {
   return {
     t: 'table',
     caption: `${STATES[k].name}: advertising revenue (Stream 1) by year and scenario`,
-    head: ['Year', 'Scenario', 'Digital journeys/day (lakh)', 'Gross collections (excl. GST)', `Deductions (${pct(DEDUCTION_RATE)})`, 'Net distributable', 'Government (40%)', 'MPPT (60%)'],
+    head: ['Year', 'Scenario', 'Digital journeys/day (lakh)', 'Gross collections (excl. GST)', `Deductions (${pct(DEDUCTION_RATE)})`, 'Net distributable', 'Government (40%)', 'Transit (60%)'],
     rows,
     numeric: [2, 3, 4, 5, 6, 7],
     note: `Formula: ${inr(j)} lakh journeys/day (${STATES[k].evidence}) × adoption (A-01) × yield (A-02) × 365. Streams 2–6 (student passes, other passes, sponsored campaigns, partnerships, other) add ₹0 — see Section 21.`,
@@ -137,7 +136,7 @@ export const SECTIONS: Section[] = [
     blocks: [
       {
         t: 'p',
-        text: 'MPPT is a digital passenger-service and commercial-revenue platform for state transport corporations. It gives passengers digital tickets, passes and student travel cards, gives corporations dashboards built on their own transaction data, and sells advertising on the ticket and pass screens that passengers already open on every journey. The corporation receives a proposed share of up to 40% of the net distributable advertising revenue, and the platform is proposed to be provided without a conventional upfront software licence fee, subject to final scope and agreement.',
+        text: 'Transit is a digital passenger-service and commercial-revenue platform for state transport corporations. It gives passengers digital tickets, passes and student travel cards, gives corporations dashboards built on their own transaction data, and sells advertising on the ticket and pass screens that passengers already open on every journey. The corporation receives a proposed share of up to 40% of the net distributable advertising revenue, and the platform is proposed to be provided without a conventional upfront software licence fee, subject to final scope and agreement.',
       },
       {
         t: 'kpis',
@@ -145,17 +144,17 @@ export const SECTIONS: Section[] = [
           { value: `${inr(TOTAL_JOURNEYS_LAKH)} lakh`, label: 'Passenger journeys a day across the four states’ corporations (AP-09, TG-03, KA-01, TN-03)', tag: 'Official / reported' },
           { value: `${cr(y3('conservative').gross)} – ${cr(y3('optimistic').gross)}`, label: 'Gross advertising collections a year, all four states, year 3 (excl. GST)', tag: 'Projection' },
           { value: `${cr(y3('conservative').gov)} – ${cr(y3('optimistic').gov)}`, label: 'Proposed corporation share (40% of net), year 3, four states', tag: 'Projection' },
-          { value: cr(y3('base').operatingProfit), label: 'MPPT operating profit, base case, year 3, four states', tag: 'Projection' },
+          { value: cr(y3('base').operatingProfit), label: 'Transit operating profit, base case, year 3, four states', tag: 'Projection' },
         ],
       },
       {
         t: 'list',
         items: [
           'Status: as communicated to us, the APSRTC IT team has approved the project to move to the next stage. Nothing else is approved.',
-          'Today MPPT exists as two web presentations (Andhra Pradesh and Telangana). The passenger application, dashboards and integrations described in this report are proposed and will be built and configured for the pilots (Section 4).',
+          'Today Transit exists as two web presentations (Andhra Pradesh and Telangana). The passenger application, dashboards and integrations described in this report are proposed and will be built and configured for the pilots (Section 4).',
           'We request two proposed pilots: Visakhapatnam with APSRTC and Hyderabad with TGSRTC (Sections 25–27).',
           'Revenue modelled: advertising only. Student passes and other passes add ₹0 until the corporations share baseline data, because existing free and concession passes are not new revenue.',
-          `Break-even: at the year-3 adoption assumption, MPPT covers its four-state operating costs at about ₹${breakEvenYield(3).toFixed(2)} of advertising per digital journey, below the 25-paise conservative case. In year 1 it needs ₹${breakEvenYield(1).toFixed(2)}, so the conservative case makes a loss in year 1 (Section 22).`,
+          `Break-even: at the year-3 adoption assumption, Transit covers its four-state operating costs at about ₹${breakEvenYield(3).toFixed(2)} of advertising per digital journey, below the 25-paise conservative case. In year 1 it needs ₹${breakEvenYield(1).toFixed(2)}, so the conservative case makes a loss in year 1 (Section 22).`,
           'Every figure is labelled as official, reported, estimate, assumption or proposed commercial term. Projections are not guaranteed earnings.',
         ],
       },
@@ -163,7 +162,7 @@ export const SECTIONS: Section[] = [
         t: 'callout',
         tone: 'warn',
         title: 'How to read the numbers',
-        text: 'Gross collections are what advertisers pay, before GST. Net distributable revenue is gross minus agency commission, ad-technology costs and refunds. The 40% / 60% split is applied to net distributable revenue. Revenue is not profit: MPPT’s profit is its 60% share minus its own operating costs and tax.',
+        text: 'Gross collections are what advertisers pay, before GST. Net distributable revenue is gross minus agency commission, ad-technology costs and refunds. The 40% / 60% split is applied to net distributable revenue. Revenue is not profit: Transit’s profit is its 60% share minus its own operating costs and tax.',
       },
     ],
   },
@@ -171,16 +170,16 @@ export const SECTIONS: Section[] = [
     id: 'who-we-are',
     n: 2,
     title: 'Who we are',
-    kicker: 'MPPT in four lines',
+    kicker: 'Transit in four lines',
     blocks: [
       {
         t: 'p',
-        text: 'MPPT is a digital technology and revenue-enablement platform for public bus transport. We help passengers buy and show tickets and passes on their phones or a smart card instead of queues and paper; we help corporations see verified journey, pass and revenue data in one place; and we turn the screens passengers already use into advertising inventory that earns new, non-fare revenue shared with the corporation. One core platform is configured per corporation — its fares, pass rules, language and existing systems — so it can scale from one city to four states without forcing every corporation onto the same software.',
+        text: 'Transit is a digital technology and revenue-enablement platform for public bus transport. We help passengers buy and show tickets and passes on their phones or a smart card instead of queues and paper; we help corporations see verified journey, pass and revenue data in one place; and we turn the screens passengers already use into advertising inventory that earns new, non-fare revenue shared with the corporation. One core platform is configured per corporation — its fares, pass rules, language and existing systems — so it can scale from one city to four states without forcing every corporation onto the same software.',
       },
       {
         t: 'table',
-        caption: 'What MPPT is and is not',
-        head: ['MPPT is', 'MPPT is not'],
+        caption: 'What Transit is and is not',
+        head: ['Transit is', 'Transit is not'],
         rows: [
           ['A passenger-facing digital layer (app, web, smart card) and a corporation dashboard layer', 'A replacement for the corporation’s ticket machines, depots, fares or fleet operations'],
           ['A commercial partner that sells and manages advertising and shares the revenue', 'A buyer of buses, a fare-setter or an operator of services'],
@@ -190,7 +189,7 @@ export const SECTIONS: Section[] = [
       },
       {
         t: 'p',
-        text: 'The state presentations use the working product name “Transit”. This report uses MPPT, the platform and company name.',
+        text: 'The state presentations use the working product name “Transit”. This report uses Transit, the platform and company name.',
       },
     ],
   },
@@ -203,7 +202,7 @@ export const SECTIONS: Section[] = [
       {
         t: 'table',
         caption: 'Passengers',
-        head: ['Group', 'What MPPT offers', 'Benefit'],
+        head: ['Group', 'What Transit offers', 'Benefit'],
         rows: [
           ['Daily commuters and office employees', 'Digital tickets and passes, trip history, service alerts', 'Less time at counters; one place for tickets and passes'],
           ['College students', 'Online concession-pass application and renewal, institution verification', 'No repeat visits to pass counters'],
@@ -254,10 +253,10 @@ export const SECTIONS: Section[] = [
   {
     id: 'how-it-works',
     n: 4,
-    title: 'How the MPPT system works',
+    title: 'How the Transit system works',
     kicker: 'From the passenger to the dashboard',
     blocks: [
-      { t: 'diagram', kind: 'flow', caption: 'System workflow: Passenger → MPPT application → backend and APIs → corporation systems → dashboards → operational insights and commercial revenue' },
+      { t: 'diagram', kind: 'flow', caption: 'System workflow: Passenger → Transit application → backend and APIs → corporation systems → dashboards → operational insights and commercial revenue' },
       {
         t: 'table',
         caption: 'Role of each component, and whether it exists today',
@@ -265,7 +264,7 @@ export const SECTIONS: Section[] = [
         rows: [
           ['Passenger application (Android, iOS, web)', 'Registration, onboarding, route information, tickets, passes, student card, notifications, ad display', 'Proposed — designs shown in the AP deck; not yet built'],
           ['Student travel card (QR or NFC)', 'Identifies the student and the pass at boarding', 'Proposed'],
-          ['MPPT backend and APIs', 'Accounts, pass records, ticket records, ad serving, consent records, audit logs', 'Proposed'],
+          ['Transit backend and APIs', 'Accounts, pass records, ticket records, ad serving, consent records, audit logs', 'Proposed'],
           ['Integration adapters', 'Connect to the corporation’s ticketing, pass, reservation and payment systems', 'Proposed — depends on each corporation’s APIs'],
           ['Corporation systems', 'Ticket Issuing Machines / ETMs, pass systems, OPRS, payment gateways, GPS where available', 'Existing, owned by the corporation (AP-59, AP-60, TN-16, TN-17, KA-14)'],
           ['Dashboards', 'Corporation, government, depot, advertising and institution views', 'Proposed (Section 7)'],
@@ -280,7 +279,7 @@ export const SECTIONS: Section[] = [
           'Registration: the passenger signs up with a mobile number (one-time SMS OTP) and consents to data use under the Digital Personal Data Protection Act, 2023.',
           'Onboarding: language choice, home stop, optional concession category with proof uploaded for verification by the corporation or institution.',
           'Route and service discovery: from the corporation’s published timetables and, where GPS feeds exist, live positions.',
-          'Ticketing and passes: tickets and passes are issued by, or reconciled with, the corporation’s system; MPPT never sets fares.',
+          'Ticketing and passes: tickets and passes are issued by, or reconciled with, the corporation’s system; Transit never sets fares.',
           'QR-based verification: the conductor’s machine or a validator scans the ticket or pass QR, where the hardware supports it.',
           'Contactless payment: UPI or card through the corporation’s payment gateway; NFC cards where readers exist.',
           'Student travel cards: issued through the institution, verified by the corporation (Section 11).',
@@ -363,7 +362,7 @@ export const SECTIONS: Section[] = [
           ['1. Transport corporation', 'MD, IT, finance, commercial', 'Passenger activity, digital transactions, pass usage, revenue performance, advertising revenue, adoption, regional performance, trends', 'Where to push digital adoption; which regions lag; monthly settlement', 'Daily batch; near real time only after live ticket APIs are connected'],
           ['2. Government', 'Transport department, finance department', 'State overview, corporation comparison, adoption, revenue contribution, commercial performance, regional KPIs', 'Scheme monitoring; budgeting; policy decisions', 'Monthly'],
           ['3. Depot / regional', 'Depot and regional managers', 'Depot-level ticket and pass trends, route data where available, busiest stops, peak-hour indicators, ad opportunities', 'Extra trips at peak; staff at busy stops', 'Daily batch'],
-          ['4. Advertising', 'MPPT ad operations; corporation commercial team (read-only)', 'Advertisers, campaigns, impressions, clicks and engagement, revenue, government share, MPPT share', 'Campaign approvals; content policy; settlement checks', 'Daily'],
+          ['4. Advertising', 'Transit ad operations; corporation commercial team (read-only)', 'Advertisers, campaigns, impressions, clicks and engagement, revenue, government share, Transit share', 'Campaign approvals; content policy; settlement checks', 'Daily'],
           ['5. Educational institution', 'Principals, administrators', 'Student registrations, pass applications, active passes, expiry and renewals, verification status', 'Which students need renewal; verification backlog', 'Daily'],
         ],
       },
@@ -446,7 +445,7 @@ export const SECTIONS: Section[] = [
           `Deductions = gross × ${pct(DEDUCTION_RATE)} (agency commission ${pct(A.agencyCommission)} + ad technology ${pct(A.adTechCost)} + refunds and make-goods ${pct(A.refundsMakeGoods)}; A-05 to A-07).`,
           'Net distributable revenue = gross − deductions.',
           `Government / corporation share = net × ${pct(A.govShare)} (P-01, proposed, “up to”).`,
-          `MPPT share = net × ${pct(A.mpptShare)} (P-02, proposed).`,
+          `Transit share = net × ${pct(A.mpptShare)} (P-02, proposed).`,
         ],
       },
       {
@@ -460,7 +459,7 @@ export const SECTIONS: Section[] = [
   {
     id: 'revenue-share',
     n: 9,
-    title: 'Proposed 40% government / 60% MPPT revenue-sharing model',
+    title: 'Proposed 40% government / 60% Transit revenue-sharing model',
     kicker: 'A proposed commercial term — not agreed or signed',
     blocks: [
       { t: 'diagram', kind: 'split', caption: 'From advertiser payment to the two shares (illustration on ₹100 of gross collections)' },
@@ -468,7 +467,7 @@ export const SECTIONS: Section[] = [
         t: 'list',
         items: [
           'The corporation may receive up to 40% of eligible net distributable commercial revenue.',
-          'MPPT receives the proposed 60% share, from which it pays all its own platform, cloud, support, sales and marketing costs.',
+          'Transit receives the proposed 60% share, from which it pays all its own platform, cloud, support, sales and marketing costs.',
           'The platform is proposed to be provided without a conventional upfront software licence fee, subject to final scope and agreement.',
           'Final commercial terms will be negotiated with each corporation.',
         ],
@@ -479,7 +478,7 @@ export const SECTIONS: Section[] = [
         head: ['Party', 'Amount'],
         rows: [
           ['Government / transport corporation (up to 40%)', '₹40'],
-          ['MPPT (60%)', '₹60'],
+          ['Transit (60%)', '₹60'],
         ],
       },
       {
@@ -489,17 +488,17 @@ export const SECTIONS: Section[] = [
         rows: [
           ['Advertiser pays (excl. GST)', '₹100.00', '₹100.00'],
           ['GST at 18% (pass-through to government)', '₹18.00 — not shared', '₹18.00 — not shared'],
-          [`Agency, ad-tech, refunds (${pct(DEDUCTION_RATE)})`, `₹${(100 * DEDUCTION_RATE).toFixed(2)} deducted first`, `₹${(100 * DEDUCTION_RATE).toFixed(2)} borne by MPPT`],
+          [`Agency, ad-tech, refunds (${pct(DEDUCTION_RATE)})`, `₹${(100 * DEDUCTION_RATE).toFixed(2)} deducted first`, `₹${(100 * DEDUCTION_RATE).toFixed(2)} borne by Transit`],
           ['Net distributable', `₹${(100 * (1 - DEDUCTION_RATE)).toFixed(2)}`, '—'],
           ['Corporation receives', `₹${split(100).gov.toFixed(2)}`, `₹${splitOnGross(100).gov.toFixed(2)}`],
-          ['MPPT keeps (before its own costs)', `₹${split(100).mppt.toFixed(2)}`, `₹${splitOnGross(100).mppt.toFixed(2)}`],
+          ['Transit keeps (before its own costs)', `₹${split(100).mppt.toFixed(2)}`, `₹${splitOnGross(100).mppt.toFixed(2)}`],
         ],
-        note: 'All figures in this report use Option A. Option B gives the corporation more and MPPT less; it is shown because the basis has not been agreed. Taxes on income (each party’s own income tax) are paid by each party separately.',
+        note: 'All figures in this report use Option A. Option B gives the corporation more and Transit less; it is shown because the basis has not been agreed. Taxes on income (each party’s own income tax) are paid by each party separately.',
       },
       {
         t: 'table',
         caption: 'Four-state year 3 shares by scenario (Option A)',
-        head: ['Scenario', 'Gross', 'Net distributable', 'Government (40%)', 'MPPT (60%)', 'Government under Option B'],
+        head: ['Scenario', 'Gross', 'Net distributable', 'Government (40%)', 'Transit (60%)', 'Government under Option B'],
         rows: SCENARIOS.map((s) => {
           const c = y3(s)
           return [SCENARIO_LABEL[s], cr(c.gross), cr(c.net), cr(c.gov), cr(c.mpptRevenue), cr(splitOnGross(c.gross).gov)]
@@ -522,12 +521,12 @@ export const SECTIONS: Section[] = [
     blocks: [
       {
         t: 'p',
-        text: 'Institutions already sit between the student and the corporation: they certify enrolment for concession passes. MPPT gives them a portal to do this online, in bulk, with a record of every verification. The corporation keeps full control of eligibility rules and fares.',
+        text: 'Institutions already sit between the student and the corporation: they certify enrolment for concession passes. Transit gives them a portal to do this online, in bulk, with a record of every verification. The corporation keeps full control of eligibility rules and fares.',
       },
       {
         t: 'table',
         caption: 'How the partnership works',
-        head: ['Step', 'Institution', 'Corporation', 'MPPT'],
+        head: ['Step', 'Institution', 'Corporation', 'Transit'],
         rows: [
           ['1. Onboarding', 'Signs a data-sharing agreement; names an administrator', 'Approves the institution', 'Creates the institution account'],
           ['2. Applications', 'Uploads the student list or approves online applications', 'Sets the pass rules and fares', 'Validates documents and duplicates'],
@@ -540,7 +539,7 @@ export const SECTIONS: Section[] = [
       {
         t: 'list',
         items: [
-          'Existing practice: Tamil Nadu already issues school bus passes digitally through the EMIS portal — 60.08 lakh passes in 2025-26 (TN-13). MPPT should integrate with such systems, not replace them.',
+          'Existing practice: Tamil Nadu already issues school bus passes digitally through the EMIS portal — 60.08 lakh passes in 2025-26 (TN-13). Transit should integrate with such systems, not replace them.',
           'Andhra Pradesh gives free route passes to all students under 12 and to girl students up to Class X (AP-57); other students pay concession tariffs such as ₹120–270 a month for city route passes (AP-53).',
           'Telangana’s student general monthly pass is reported at ₹600 (TG-36).',
         ],
@@ -563,7 +562,7 @@ export const SECTIONS: Section[] = [
           ['At boarding', 'Conductor or staff scans the QR', 'Student taps the card on a reader'],
           ['Verification', 'System checks eligibility, validity and route; works offline with a signed QR and syncs later', 'Reader checks the card’s entitlement; syncs with the back office'],
           ['Hardware on the bus', 'A QR-capable ticket machine or phone app for conductors', 'An NFC reader on the ticket machine or a validator at the door'],
-          ['Software', 'MPPT pass service, QR signing keys, conductor scan app or ETM firmware update', 'Card management system, key management, reader integration'],
+          ['Software', 'Transit pass service, QR signing keys, conductor scan app or ETM firmware update', 'Card management system, key management, reader integration'],
           ['Integrations', 'Corporation pass system; institution portal', 'Same, plus card issuer / bank (for NCMC) and reader vendor'],
           ['Card cost', 'Low (print or phone)', 'Higher (chip card); a candidate for CSR funding'],
           ['Speed and accessibility', 'Needs a readable code; fine for most students', 'Fastest; works for students without phones'],
@@ -632,7 +631,7 @@ export const SECTIONS: Section[] = [
       {
         t: 'table',
         caption: 'Option A versus Option B',
-        head: ['Factor', 'Option A: integrate with the existing corporation app', 'Option B: build a new dedicated MPPT app'],
+        head: ['Factor', 'Option A: integrate with the existing corporation app', 'Option B: build a new dedicated Transit app'],
         rows: [
           ['User base', 'Existing users from day one', 'Starts at zero; must be built'],
           ['Reuse', 'Reuses ticketing, pass and payment systems', 'Connects to the same systems through APIs'],
@@ -643,7 +642,7 @@ export const SECTIONS: Section[] = [
           ['Duplication', 'None', 'Risk of two official apps'],
           ['Custom experience', 'Limited by the existing app', 'Full control (student card, insights, ad formats)'],
           ['Onboarding and marketing', 'Low', 'High (A-18 budgets ₹0.5 crore per state per year)'],
-          ['Infrastructure and maintenance', 'Shared with the app vendor', 'MPPT maintains it'],
+          ['Infrastructure and maintenance', 'Shared with the app vendor', 'Transit maintains it'],
           ['Technical dependencies', 'Vendor contracts; release cycles', 'Corporation API availability'],
         ],
       },
@@ -651,7 +650,7 @@ export const SECTIONS: Section[] = [
         t: 'callout',
         tone: 'ok',
         title: 'Recommendation',
-        text: 'Use a hybrid: integrate MPPT’s ad, pass and student-card modules into an existing corporation app where its owner agrees and its APIs allow (likely in Tamil Nadu, given Chennai One and AFCS); offer the MPPT app where no suitable app exists or the existing app cannot host the modules. Decide per corporation after the Phase 1 technical assessment — we have not yet reviewed any corporation app’s code or APIs.',
+        text: 'Use a hybrid: integrate Transit’s ad, pass and student-card modules into an existing corporation app where its owner agrees and its APIs allow (likely in Tamil Nadu, given Chennai One and AFCS); offer the Transit app where no suitable app exists or the existing app cannot host the modules. Decide per corporation after the Phase 1 technical assessment — we have not yet reviewed any corporation app’s code or APIs.',
       },
     ],
   },
@@ -784,7 +783,7 @@ export const SECTIONS: Section[] = [
       {
         t: 'table',
         caption: 'Improvements, KPIs and baselines',
-        head: ['Area', 'Current process', 'MPPT-enabled process', 'Expected improvement', 'KPI', 'Baseline needed'],
+        head: ['Area', 'Current process', 'Transit-enabled process', 'Expected improvement', 'KPI', 'Baseline needed'],
         rows: [
           ['Pass processing', 'Paper forms at pass counters (AP: 135 centres, AP-58)', 'Online application, institution verification', 'Fewer counter visits', 'Share of passes issued online; minutes per pass', 'Monthly passes issued by channel'],
           ['Paperwork', 'Photocopies and registers', 'Digital records', 'Less storage and handling', 'Documents per pass', 'Current document checklist'],
@@ -808,6 +807,12 @@ export const SECTIONS: Section[] = [
     kicker: 'Convenience first',
     blocks: [
       {
+        t: 'callout',
+        tone: 'info',
+        title: 'A hassle-free journey',
+        text: 'The process is designed to be simple and contact-free for the passenger: sign up with a mobile number, plan the trip, buy a ticket or pass and pay by UPI or card, then board by showing a QR code or tapping a card. No queue, no change to count, no paper to hand over, wherever the corporation’s machines and payment partners support it. Cash and counter sales remain available for passengers who prefer them.',
+      },
+      {
         t: 'table',
         caption: 'Benefits',
         head: ['Benefit', 'How'],
@@ -826,7 +831,7 @@ export const SECTIONS: Section[] = [
       },
       {
         t: 'p',
-        text: 'Less physical contact: digital tickets and QR or tap checks mean less handling of cash, paper tickets and documents between passengers and staff — useful during outbreaks such as COVID-19 or Nipah. Better information and demand data can help corporations plan extra trips at crowded times. MPPT does not guarantee physical distancing and does not eliminate overcrowding; capacity remains a fleet and scheduling decision.',
+        text: 'Less physical contact: digital tickets and QR or tap checks mean less handling of cash, paper tickets and documents between passengers and staff — useful during outbreaks such as COVID-19 or Nipah. Better information and demand data can help corporations plan extra trips at crowded times. Transit does not guarantee physical distancing and does not eliminate overcrowding; capacity remains a fleet and scheduling decision.',
       },
     ],
   },
@@ -873,9 +878,9 @@ export const SECTIONS: Section[] = [
       {
         t: 'table',
         caption: 'City projections (gross in ₹ crore a year; shares at base case)',
-        head: ['State', 'City', 'Population (Census 2011)', 'Ridership used', 'Addressable inventory (year 3)', 'Gross: cons. / base / opt.', 'Govt share (base)', 'MPPT share (base)', 'Evidence'],
+        head: ['State', 'City', 'Population (Census 2011)', 'Ridership used', 'Addressable inventory (year 3)', 'Gross: cons. / base / opt.', 'Govt share (base)', 'Transit share (base)', 'Evidence'],
         rows: cityRows(),
-        note: 'Formula: ridership × 30% (A-01, year 3) × yield (A-02) × 365. Net = gross × 80%; government 40% and MPPT 60% of net. Coimbatore and Madurai figures cover the whole corporation region, not the city alone. City figures are part of their state totals and must not be added to them.',
+        note: 'Formula: ridership × 30% (A-01, year 3) × yield (A-02) × 365. Net = gross × 80%; government 40% and Transit 60% of net. Coimbatore and Madurai figures cover the whole corporation region, not the city alone. City figures are part of their state totals and must not be added to them.',
       },
       {
         t: 'table',
@@ -921,7 +926,7 @@ export const SECTIONS: Section[] = [
       {
         t: 'table',
         caption: 'Consolidated four-state opportunity',
-        head: ['Year', 'Scenario', 'Gross collections', 'GST collected (pass-through)', 'Net distributable', 'Government (40%)', 'MPPT (60%)'],
+        head: ['Year', 'Scenario', 'Gross collections', 'GST collected (pass-through)', 'Net distributable', 'Government (40%)', 'Transit (60%)'],
         rows: [1, 2, 3].flatMap((y) =>
           SCENARIOS.map((s) => {
             const c = consolidated(y, s)
@@ -940,19 +945,19 @@ export const SECTIONS: Section[] = [
       {
         t: 'callout',
         tone: 'warn',
-        title: 'Can the year-3 revenue be earned in year 1?',
-        text: `Not as a commitment. The planning-case year-3 gross is ${cr(yearThreeInYearOne().target)} (30% of ${TOTAL_JOURNEYS_LAKH.toFixed(2)} lakh daily journeys digital, at ₹${A.yieldPerJourney.base.toFixed(2)} each). Earning it in year 1 would need about ${yearThreeInYearOne().digitalNeededLakh.toFixed(0)} lakh digital journeys a day from day one in all four states. An accelerated target (adoption ramping to ${pct(ACCEL.adoption[0])} within ${ACCEL.rampMonths} months of go-live) reaches ${cr(yearThreeInYearOne().accelY1)} in year 1, ${pct(yearThreeInYearOne().shareOfTarget, 0)} of the target. The full amount would also need ₹${yearThreeInYearOne().yieldNeeded.toFixed(2)} per digital journey instead of ₹${A.yieldPerJourney.base.toFixed(2)}, which no evidence supports yet. Pilots must run first, so calendar-year revenue will be lower. This is an ambitious target, not guaranteed revenue.`,
+        title: 'Year-1 target: the year-3 revenue level',
+        text: `As requested, the revenue-scale target for year 1 is ${cr(yearThreeInYearOne().target)}, the planning-case year-3 gross (30% of ${TOTAL_JOURNEYS_LAKH.toFixed(2)} lakh daily journeys digital, at ₹${A.yieldPerJourney.base.toFixed(2)} each). It is an ambitious target, not guaranteed revenue. It needs about ${yearThreeInYearOne().digitalNeededLakh.toFixed(0)} lakh digital journeys a day from the first day in all four states, with no ramp-up period, and a yield that is still unproven. The planning case, which ramps adoption 10% / 20% / 30%, is the prudent view and gives ${cr(consolidated(1, 'base').gross)} in year 1. Pilots must run first, so calendar-year revenue will be lower.`,
       },
       {
         t: 'table',
-        caption: 'Revised trajectory: planning case versus accelerated target (base yield, gross collections excl. GST)',
-        head: ['Year', 'Planning case: adoption', 'Planning case: gross', 'Accelerated: adoption', 'Accelerated: gross', 'Accelerated: government (40% of net)', 'Accelerated: MPPT (60% of net)'],
+        caption: 'Revised trajectory: planning case versus year-1 target (base yield, gross collections excl. GST)',
+        head: ['Year', 'Planning case: adoption', 'Planning case: gross', 'Year-1 target: adoption', 'Year-1 target: gross', 'Year-1 target: government (40% of net)', 'Year-1 target: Transit (60% of net)'],
         rows: [1, 2, 3].map((y) => {
           const a = accelConsolidated(y, 'base')
           return [`Year ${y}`, pct(A.adoption[y - 1]), cr(consolidated(y, 'base').gross), pct(accelDigitalTotal(y) / TOTAL_JOURNEYS_LAKH, 1), cr(a.gross), cr(a.gov), cr(a.mpptRevenue)]
         }),
         numeric: [1, 2, 3, 4, 5, 6],
-        note: 'Same basis as the planning case: year 1 is the first 12 months after statewide go-live. Accelerated adoption ramps linearly to its cap within six months, then holds; year 3 assumes 40%. Yield, deductions, shares and costs are unchanged. Workbook sheet: Accelerated Rollout.',
+        note: 'Same basis as the planning case: year 1 is the first 12 months after statewide go-live. The year-1 target holds 30% adoption from go-live, then 35% and 40%. Yield, deductions, shares and costs are unchanged. Workbook sheet: Accelerated Rollout',
       },
       {
         t: 'p',
@@ -963,12 +968,12 @@ export const SECTIONS: Section[] = [
   {
     id: 'profitability',
     n: 22,
-    title: 'MPPT profitability and operating expenses',
+    title: 'Transit profitability and operating expenses',
     kicker: 'Revenue is not profit',
     blocks: [
       {
         t: 'table',
-        caption: 'MPPT operating expense assumptions',
+        caption: 'Transit operating expense assumptions',
         head: ['Cost', 'Assumption', 'Basis'],
         rows: [
           ['Engineering (core platform, shared)', cr(A.coreEngineeringCr), 'A-14'],
@@ -986,8 +991,8 @@ export const SECTIONS: Section[] = [
       },
       {
         t: 'table',
-        caption: 'Consolidated MPPT P&L (four states)',
-        head: ['Year', 'Scenario', 'MPPT revenue (60%)', 'Operating expenses', 'Operating profit / loss', 'Tax', 'Profit after tax'],
+        caption: 'Consolidated Transit P&L (four states)',
+        head: ['Year', 'Scenario', 'Transit revenue (60%)', 'Operating expenses', 'Operating profit / loss', 'Tax', 'Profit after tax'],
         rows: [1, 2, 3].flatMap((y) =>
           SCENARIOS.map((s) => {
             const c = consolidated(y, s)
@@ -1000,14 +1005,14 @@ export const SECTIONS: Section[] = [
       {
         t: 'table',
         caption: 'State-level P&L, year 3, base case',
-        head: ['State', 'Gross', 'Net', 'Government', 'MPPT revenue', 'MPPT opex', 'MPPT operating profit'],
+        head: ['State', 'Gross', 'Net', 'Government', 'Transit revenue', 'Transit opex', 'Transit operating profit'],
         rows: statePnlRows(3, 'base'),
         numeric: [1, 2, 3, 4, 5, 6],
       },
       {
         t: 'table',
         caption: 'State-level P&L, year 1, conservative case',
-        head: ['State', 'Gross', 'Net', 'Government', 'MPPT revenue', 'MPPT opex', 'MPPT operating profit'],
+        head: ['State', 'Gross', 'Net', 'Government', 'Transit revenue', 'Transit opex', 'Transit operating profit'],
         rows: statePnlRows(1, 'conservative'),
         numeric: [1, 2, 3, 4, 5, 6],
       },
@@ -1025,11 +1030,11 @@ export const SECTIONS: Section[] = [
       },
       {
         t: 'table',
-        caption: 'Sensitivity: consolidated year-3 MPPT operating profit (₹ crore) by adoption and yield',
+        caption: 'Sensitivity: consolidated year-3 Transit operating profit (₹ crore) by adoption and yield',
         head: ['Adoption \\ Yield', ...SENS_YIELD.map((y) => `₹${y.toFixed(2)}`)],
         rows: sensitivity().map((r, i) => [pct(SENS_ADOPTION[i]), ...r.map((v) => inr(v))]),
         numeric: [1, 2, 3, 4],
-        note: 'Negative values are losses. At ₹0.10 per journey MPPT loses money at every adoption level.',
+        note: 'Negative values are losses. At ₹0.10 per journey Transit loses money at every adoption level.',
       },
       {
         t: 'details',
@@ -1065,12 +1070,12 @@ export const SECTIONS: Section[] = [
       {
         t: 'table',
         caption: 'What is configured per corporation',
-        head: ['Dimension', 'How MPPT handles it'],
+        head: ['Dimension', 'How Transit handles it'],
         rows: [
           ['State-specific configuration', 'Each corporation is a separate tenant with its own data, branding and settings'],
           ['Corporation policies', 'Concession rules (Stree Shakti, Mahalakshmi, Shakti, Tamil Nadu free travel) as configurable rule sets'],
           ['Languages', 'Telugu, Kannada, Tamil, Hindi, English'],
-          ['Fare structures', 'Read from the corporation’s system; MPPT never computes fares independently'],
+          ['Fare structures', 'Read from the corporation’s system; Transit never computes fares independently'],
           ['Student pass policies', 'Free, concession and paid pass types per corporation'],
           ['Existing app integration', 'SDK or API modules for corporation apps (Section 12)'],
           ['Dashboards', 'Per depot, region, corporation and state'],
@@ -1118,13 +1123,13 @@ export const SECTIONS: Section[] = [
         t: 'callout',
         tone: 'warn',
         title: 'Eligibility is not automatic',
-        text: 'MPPT is a commercial company. Advertising, platform licences and anything earning MPPT revenue cannot be CSR. A CSR-funded component must be implemented by an eligible implementing agency (for example a registered trust, society or Section 8 company, as the CSR Rules require) or by the donor company itself, under a project design agreed with the donor and the corporation. The 2021 amendments to the CSR Rules (agency registration, impact assessment, unspent amounts) were not verified from the primary text for this report. Legal counsel must confirm eligibility before any approach to a donor.',
+        text: 'Transit is a commercial company. Advertising, platform licences and anything earning Transit revenue cannot be CSR. A CSR-funded component must be implemented by an eligible implementing agency (for example a registered trust, society or Section 8 company, as the CSR Rules require) or by the donor company itself, under a project design agreed with the donor and the corporation. The 2021 amendments to the CSR Rules (agency registration, impact assessment, unspent amounts) were not verified from the primary text for this report. Legal counsel must confirm eligibility before any approach to a donor.',
       },
       {
         t: 'list',
         items: [
           'Why companies may support it: visible public-good outcomes in education and women’s mobility, measurable reporting, and alignment with state priorities.',
-          'Pilot funding: CSR could fund the student-card component of the Visakhapatnam and Hyderabad pilots; MPPT funds the platform (A-21).',
+          'Pilot funding: CSR could fund the student-card component of the Visakhapatnam and Hyderabad pilots; Transit funds the platform (A-21).',
           'Transparency: a separate project account, quarterly outcome reports, independent verification of card distribution, and public reporting to the corporation.',
         ],
       },
@@ -1153,7 +1158,7 @@ export const SECTIONS: Section[] = [
         caption: 'Proposed pilot KPIs (targets are proposed assumptions, to be agreed with APSRTC)',
         head: ['KPI', 'Measure', 'Proposed target'],
         rows: [
-          ['Passenger adoption', 'Share of pilot-route journeys with an MPPT digital ticket or pass', '≥ 10% by the end of the launch period'],
+          ['Passenger adoption', 'Share of pilot-route journeys with an Transit digital ticket or pass', '≥ 10% by the end of the launch period'],
           ['Student cards', 'Cards issued and used at least weekly', 'To be set with partner institutions'],
           ['Advertising yield', 'Ad revenue per digital journey (A-02 test)', 'Measure; ≥ ₹0.25 supports the conservative case'],
           ['Reliability', 'App and API availability', '≥ 99.5%'],
@@ -1191,7 +1196,7 @@ export const SECTIONS: Section[] = [
         caption: 'Proposed pilot KPIs (targets are proposed assumptions, to be agreed with TGSRTC)',
         head: ['KPI', 'Measure', 'Proposed target'],
         rows: [
-          ['Passenger adoption', 'Share of pilot-corridor journeys with an MPPT digital ticket or pass screen', '≥ 10% by the end of the launch period'],
+          ['Passenger adoption', 'Share of pilot-corridor journeys with an Transit digital ticket or pass screen', '≥ 10% by the end of the launch period'],
           ['Pass renewals online', 'Share of pilot-depot pass renewals done digitally', 'Measure against baseline'],
           ['Advertising yield', 'Ad revenue per digital journey', 'Measure; ≥ ₹0.25 supports the conservative case'],
           ['Reliability', 'App and API availability', '≥ 99.5%'],
@@ -1265,13 +1270,13 @@ export const SECTIONS: Section[] = [
       {
         t: 'list',
         items: [
-          'MPPT is a digital passenger and commercial revenue-enablement platform for state transport corporations.',
+          'Transit is a digital passenger and commercial revenue-enablement platform for state transport corporations.',
           'It can improve passenger convenience through digital tickets, passes and student travel cards.',
           `It can create additional advertising and commercial revenue: ${cr(y3('conservative').gross)} to ${cr(y3('optimistic').gross)} gross a year across four states in year 3 (projection).`,
           'It can simplify student pass management with institutions.',
           'It can provide management dashboards and better reporting.',
           `The proposed government share is up to 40% of eligible net distributable commercial revenue — ${cr(y3('conservative').gov)} to ${cr(y3('optimistic').gov)} a year across four states in year 3 (projection).`,
-          'MPPT’s proposed share is 60%, from which MPPT bears all platform costs; no upfront licence fee is proposed.',
+          'Transit’s proposed share is 60%, from which Transit bears all platform costs; no upfront licence fee is proposed.',
           'We will integrate with existing applications or build a new one, depending on each corporation’s technical requirements.',
           'CSR funding may support eligible public-impact components such as student travel cards, subject to legal confirmation.',
           'We request pilot opportunities in Visakhapatnam and Hyderabad.',

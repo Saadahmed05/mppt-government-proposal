@@ -1,5 +1,5 @@
 /**
- * Evidence register for the MPPT government transport business report.
+ * Evidence register for the Transit government transport business report.
  * Single source for every statistic shown in the web report, the PDF, the
  * Markdown report and the Excel workbook. Do not type numbers anywhere else.
  */
@@ -161,8 +161,8 @@ export const EVIDENCE: Evidence[] = [
   { id: 'TAX-02', claim: 'Corporate income tax for a domestic company opting for s.115BAA: 22% + 10% surcharge + 4% cess', state: 'India', corporation: '—', value: '25.168', unit: '%', period: 'Current', source: 'Income-tax Act s.115BAA (rate as commonly applied); primary text not opened', url: 'https://incometaxindia.gov.in/', location: 's.115BAA', type: 'Assumption', status: 'Assumption', limitations: 'Confirm with a tax adviser.' },
 
   // ── Product status (inspection of our own repositories and deployments) ──
-  { id: 'PRD-01', claim: 'The Andhra Pradesh deployment is a 15-slide web presentation (React, Vite, static hosting). It has no passenger login, backend, database or API.', state: 'AP', corporation: 'MPPT', value: 'Presentation only', unit: 'status', period: 'Inspected 15 Dec 2026', source: 'Repository Saadahmed05/transit-andhra-pradesh and https://transit-andhra-pradesh.vercel.app', url: 'https://transit-andhra-pradesh.vercel.app/', location: 'src/, vercel.json', type: off, status: 'Verified', limitations: 'Passenger screens in the deck are design mock-ups.' },
-  { id: 'PRD-02', claim: 'The Telangana deployment is a 12-slide web presentation of the same kind; no passenger application is deployed.', state: 'TG', corporation: 'MPPT', value: 'Presentation only', unit: 'status', period: 'Inspected 15 Dec 2026', source: 'Repository syedmukheeth/mppt and https://mppt-six.vercel.app', url: 'https://mppt-six.vercel.app/', location: 'src/', type: off, status: 'Verified', limitations: '' },
+  { id: 'PRD-01', claim: 'The Andhra Pradesh deployment is a 15-slide web presentation (React, Vite, static hosting). It has no passenger login, backend, database or API.', state: 'AP', corporation: 'Transit', value: 'Presentation only', unit: 'status', period: 'Inspected 15 Dec 2026', source: 'Repository Saadahmed05/transit-andhra-pradesh and https://transit-andhra-pradesh.vercel.app', url: 'https://transit-andhra-pradesh.vercel.app/', location: 'src/, vercel.json', type: off, status: 'Verified', limitations: 'Passenger screens in the deck are design mock-ups.' },
+  { id: 'PRD-02', claim: 'The Telangana deployment is a 12-slide web presentation of the same kind; no passenger application is deployed.', state: 'TG', corporation: 'Transit', value: 'Presentation only', unit: 'status', period: 'Inspected 15 Dec 2026', source: 'Repository syedmukheeth/mppt and https://mppt-six.vercel.app', url: 'https://mppt-six.vercel.app/', location: 'src/', type: off, status: 'Verified', limitations: '' },
 ]
 
 export const evidenceById = Object.fromEntries(EVIDENCE.map((e) => [e.id, e])) as Record<string, Evidence>

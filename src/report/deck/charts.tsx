@@ -76,7 +76,7 @@ export function DonutChart({ parts, w }: { parts: { name: string; value: number;
   return (
     <div className="donut" style={{ width: w, height: w }}>
     <div className="chart" data-chart={JSON.stringify(spec)} style={{ width: w, height: w }}>
-      <svg viewBox={`0 0 ${w} ${w}`} width={w} height={w} role="img" aria-label="Proposed revenue share of net revenue: up to 40% corporation, 60% MPPT">
+      <svg viewBox={`0 0 ${w} ${w}`} width={w} height={w} role="img" aria-label="Proposed revenue share of net revenue: up to 40% corporation, 60% Transit">
         {parts.map((p) => {
           const a0 = (acc / total) * 2 * Math.PI - Math.PI / 2
           acc += p.value

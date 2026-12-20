@@ -202,9 +202,9 @@ Generated from `src/report/evidence.ts` and `src/report/model.ts` — the same d
 
 | TAX-02 | Corporate income tax for a domestic company opting for s.115BAA: 22% + 10% surcharge + 4% cess | India | — | 25.168 | % | Current | Income-tax Act s.115BAA (rate as commonly applied); primary text not opened | https://incometaxindia.gov.in/ | s.115BAA | Assumption | Assumption | Confirm with a tax adviser. |
 
-| PRD-01 | The Andhra Pradesh deployment is a 15-slide web presentation (React, Vite, static hosting). It has no passenger login, backend, database or API. | AP | MPPT | Presentation only | status | Inspected 15 Dec 2026 | Repository Saadahmed05/transit-andhra-pradesh and https://transit-andhra-pradesh.vercel.app | https://transit-andhra-pradesh.vercel.app/ | src/, vercel.json | Official and verified | Verified | Passenger screens in the deck are design mock-ups. |
+| PRD-01 | The Andhra Pradesh deployment is a 15-slide web presentation (React, Vite, static hosting). It has no passenger login, backend, database or API. | AP | Transit | Presentation only | status | Inspected 15 Dec 2026 | Repository Saadahmed05/transit-andhra-pradesh and https://transit-andhra-pradesh.vercel.app | https://transit-andhra-pradesh.vercel.app/ | src/, vercel.json | Official and verified | Verified | Passenger screens in the deck are design mock-ups. |
 
-| PRD-02 | The Telangana deployment is a 12-slide web presentation of the same kind; no passenger application is deployed. | TG | MPPT | Presentation only | status | Inspected 15 Dec 2026 | Repository syedmukheeth/mppt and https://mppt-six.vercel.app | https://mppt-six.vercel.app/ | src/ | Official and verified | Verified | — |
+| PRD-02 | The Telangana deployment is a 12-slide web presentation of the same kind; no passenger application is deployed. | TG | Transit | Presentation only | status | Inspected 15 Dec 2026 | Repository syedmukheeth/mppt and https://mppt-six.vercel.app | https://mppt-six.vercel.app/ | src/ | Official and verified | Verified | — |
 
 ## 2. Assumptions and proposed commercial terms
 
@@ -212,7 +212,7 @@ Generated from `src/report/evidence.ts` and `src/report/model.ts` — the same d
 
 | --- | --- | --- | --- | --- | --- |
 
-| A-01 | Digital adoption: share of daily journeys made with an MPPT digital ticket, pass or ticket screen (years 1, 2, 3 after statewide go-live) | [0.1,0.2,0.3] | share | No corporation app-usage data covers this. Year 3 = 30%, the target used in the AP and TG decks. Tamil Nadu already reports 10–31% digital transactions (TN-16). | Assumption |
+| A-01 | Digital adoption: share of daily journeys made with an Transit digital ticket, pass or ticket screen (years 1, 2, 3 after statewide go-live) | [0.1,0.2,0.3] | share | No corporation app-usage data covers this. Year 3 = 30%, the target used in the AP and TG decks. Tamil Nadu already reports 10–31% digital transactions (TN-16). | Assumption |
 
 | A-02 | Advertising revenue per digital journey (yield) | {conservative:0.25,base:0.5,optimistic:1} | ₹ per digital journey | The 25 paise / 50 paise / ₹1 tiers used in the AP and TG decks. Equivalent to ₹100 / ₹200 / ₹400 per 1,000 ad slots at 2.5 slots per journey (compare AP-74: ₹120–180 general mobile display, ₹200–400 premium). To be measured in the pilots. | Assumption |
 
@@ -230,7 +230,7 @@ Generated from `src/report/evidence.ts` and `src/report/model.ts` — the same d
 
 | P-01 | Government / corporation share of net distributable commercial revenue | 0.4 | share (up to) | Proposed commercial term; not agreed or signed. | Proposed commercial term |
 
-| P-02 | MPPT share of net distributable commercial revenue | 0.6 | share | Proposed commercial term; not agreed or signed. | Proposed commercial term |
+| P-02 | Transit share of net distributable commercial revenue | 0.6 | share | Proposed commercial term; not agreed or signed. | Proposed commercial term |
 
 | A-09 | Journeys per rider per day | 2 | journeys | Outbound and return (TG model A-03). | Assumption |
 
@@ -254,9 +254,9 @@ Generated from `src/report/evidence.ts` and `src/report/model.ts` — the same d
 
 | A-19 | Per-state advertiser sales team | 0.3 | ₹ crore per state per year | Local and national brand sales. | Assumption |
 
-| A-20 | Corporate income tax on MPPT profit | 0.25168 | rate | TAX-02 (s.115BAA). Applied only to positive profit. | Assumption |
+| A-20 | Corporate income tax on Transit profit | 0.25168 | rate | TAX-02 (s.115BAA). Applied only to positive profit. | Assumption |
 
-| A-21 | One-time platform build and two pilots (year 0) | 2.5 | ₹ crore | Platform ₹1.5 crore + ₹0.5 crore per pilot. Funded by MPPT, partners or eligible CSR; not charged to the corporation. | Assumption |
+| A-21 | One-time platform build and two pilots (year 0) | 2.5 | ₹ crore | Platform ₹1.5 crore + ₹0.5 crore per pilot. Funded by Transit, partners or eligible CSR; not charged to the corporation. | Assumption |
 
 | A-22 | Incremental new paid student passes | 0 | passes per month | No verified baseline. Existing free and concession passes are not new revenue. Set to 0 until the corporation shares pass data. | Assumption |
 

@@ -1,24 +1,24 @@
-# MPPT Government Transport Business & Technology Proposal
+# Transit Government Transport Business & Technology Proposal
 
 _Digital passenger services and commercial revenue for state transport corporations in Andhra Pradesh, Telangana, Karnataka and Tamil Nadu_
 
-**Version 1.0 · 15 December 2026** · Prepared by MPPT for the founder, APSRTC, TGSRTC, other state transport corporations, government departments, educational institutions and prospective CSR partners
+**Version 1.0 · 15 December 2026** · Prepared by Transit for the founder, APSRTC, TGSRTC, other state transport corporations, government departments, educational institutions and prospective CSR partners
 
 > **Status.** Proposal for discussion. As communicated to us, the APSRTC IT team has approved the project to move to the next stage. No pilot, commercial term or partnership described here has been approved, signed or launched.
 
-> **Supporting document.** This is the detailed research report behind the 6-slide proposal (web: https://transit-andhra-pradesh.vercel.app/government-proposal · PDF: https://transit-andhra-pradesh.vercel.app/downloads/MPPT-Government-Transport-Business-Proposal.pdf). Both use the same model (src/report/model.ts) and evidence register (src/report/evidence.ts).
+> **Supporting document.** This is the detailed research report behind the 6-slide proposal (web: https://transit-andhra-pradesh.vercel.app/government-proposal · PDF: https://transit-andhra-pradesh.vercel.app/downloads/Transit-Government-Transport-Business-Proposal.pdf). Both use the same model (src/report/model.ts) and evidence register (src/report/evidence.ts).
 
 ## Contents
 
 1. [Executive overview](#1-executive-overview)
 2. [Who we are](#2-who-we-are)
 3. [Target audience and stakeholders](#3-target-audience-and-stakeholders)
-4. [How the MPPT system works](#4-how-the-mppt-system-works)
+4. [How the Transit system works](#4-how-the-transit-system-works)
 5. [Passenger application explanation](#5-passenger-application-explanation)
 6. [Actual application screenshots](#6-actual-application-screenshots)
 7. [Dashboard explanations](#7-dashboard-explanations)
 8. [Advertising revenue model](#8-advertising-revenue-model)
-9. [Proposed 40% government / 60% MPPT revenue-sharing model](#9-proposed-40-government--60-mppt-revenue-sharing-model)
+9. [Proposed 40% government / 60% Transit revenue-sharing model](#9-proposed-40-government--60-transit-revenue-sharing-model)
 10. [Educational institution partnerships](#10-educational-institution-partnerships)
 11. [Student travel cards — QR and NFC / tap-and-pay](#11-student-travel-cards--qr-and-nfc--tap-and-pay)
 12. [Existing application integration versus building a new application](#12-existing-application-integration-versus-building-a-new-application)
@@ -31,7 +31,7 @@ _Digital passenger services and commercial revenue for state transport corporati
 19. [Crowd management](#19-crowd-management)
 20. [City-wise advertising revenue projections](#20-city-wise-advertising-revenue-projections)
 21. [Overall four-state revenue projections](#21-overall-four-state-revenue-projections)
-22. [MPPT profitability and operating expenses](#22-mppt-profitability-and-operating-expenses)
+22. [Transit profitability and operating expenses](#22-transit-profitability-and-operating-expenses)
 23. [Scalability](#23-scalability)
 24. [CSR funding opportunities](#24-csr-funding-opportunities)
 25. [Visakhapatnam pilot proposal (APSRTC)](#25-visakhapatnam-pilot-proposal-apsrtc)
@@ -45,31 +45,31 @@ _Digital passenger services and commercial revenue for state transport corporati
 
 _The proposal in one page_
 
-MPPT is a digital passenger-service and commercial-revenue platform for state transport corporations. It gives passengers digital tickets, passes and student travel cards, gives corporations dashboards built on their own transaction data, and sells advertising on the ticket and pass screens that passengers already open on every journey. The corporation receives a proposed share of up to 40% of the net distributable advertising revenue, and the platform is proposed to be provided without a conventional upfront software licence fee, subject to final scope and agreement.
+Transit is a digital passenger-service and commercial-revenue platform for state transport corporations. It gives passengers digital tickets, passes and student travel cards, gives corporations dashboards built on their own transaction data, and sells advertising on the ticket and pass screens that passengers already open on every journey. The corporation receives a proposed share of up to 40% of the net distributable advertising revenue, and the platform is proposed to be provided without a conventional upfront software licence fee, subject to final scope and agreement.
 
 - **442.17 lakh** — Passenger journeys a day across the four states’ corporations (AP-09, TG-03, KA-01, TN-03) _(Official / reported)_
 - **₹121.04 Cr – ₹484.18 Cr** — Gross advertising collections a year, all four states, year 3 (excl. GST) _(Projection)_
 - **₹38.73 Cr – ₹154.94 Cr** — Proposed corporation share (40% of net), year 3, four states _(Projection)_
-- **₹64.62 Cr** — MPPT operating profit, base case, year 3, four states _(Projection)_
+- **₹64.62 Cr** — Transit operating profit, base case, year 3, four states _(Projection)_
 
 - Status: as communicated to us, the APSRTC IT team has approved the project to move to the next stage. Nothing else is approved.
-- Today MPPT exists as two web presentations (Andhra Pradesh and Telangana). The passenger application, dashboards and integrations described in this report are proposed and will be built and configured for the pilots (Section 4).
+- Today Transit exists as two web presentations (Andhra Pradesh and Telangana). The passenger application, dashboards and integrations described in this report are proposed and will be built and configured for the pilots (Section 4).
 - We request two proposed pilots: Visakhapatnam with APSRTC and Hyderabad with TGSRTC (Sections 25–27).
 - Revenue modelled: advertising only. Student passes and other passes add ₹0 until the corporations share baseline data, because existing free and concession passes are not new revenue.
-- Break-even: at the year-3 adoption assumption, MPPT covers its four-state operating costs at about ₹0.22 of advertising per digital journey, below the 25-paise conservative case. In year 1 it needs ₹0.32, so the conservative case makes a loss in year 1 (Section 22).
+- Break-even: at the year-3 adoption assumption, Transit covers its four-state operating costs at about ₹0.22 of advertising per digital journey, below the 25-paise conservative case. In year 1 it needs ₹0.32, so the conservative case makes a loss in year 1 (Section 22).
 - Every figure is labelled as official, reported, estimate, assumption or proposed commercial term. Projections are not guaranteed earnings.
 
-> **How to read the numbers.** Gross collections are what advertisers pay, before GST. Net distributable revenue is gross minus agency commission, ad-technology costs and refunds. The 40% / 60% split is applied to net distributable revenue. Revenue is not profit: MPPT’s profit is its 60% share minus its own operating costs and tax.
+> **How to read the numbers.** Gross collections are what advertisers pay, before GST. Net distributable revenue is gross minus agency commission, ad-technology costs and refunds. The 40% / 60% split is applied to net distributable revenue. Revenue is not profit: Transit’s profit is its 60% share minus its own operating costs and tax.
 
 ## 2. Who we are
 
-_MPPT in four lines_
+_Transit in four lines_
 
-MPPT is a digital technology and revenue-enablement platform for public bus transport. We help passengers buy and show tickets and passes on their phones or a smart card instead of queues and paper; we help corporations see verified journey, pass and revenue data in one place; and we turn the screens passengers already use into advertising inventory that earns new, non-fare revenue shared with the corporation. One core platform is configured per corporation — its fares, pass rules, language and existing systems — so it can scale from one city to four states without forcing every corporation onto the same software.
+Transit is a digital technology and revenue-enablement platform for public bus transport. We help passengers buy and show tickets and passes on their phones or a smart card instead of queues and paper; we help corporations see verified journey, pass and revenue data in one place; and we turn the screens passengers already use into advertising inventory that earns new, non-fare revenue shared with the corporation. One core platform is configured per corporation — its fares, pass rules, language and existing systems — so it can scale from one city to four states without forcing every corporation onto the same software.
 
-**What MPPT is and is not**
+**What Transit is and is not**
 
-| MPPT is | MPPT is not |
+| Transit is | Transit is not |
 | --- | --- |
 | A passenger-facing digital layer (app, web, smart card) and a corporation dashboard layer | A replacement for the corporation’s ticket machines, depots, fares or fleet operations |
 | A commercial partner that sells and manages advertising and shares the revenue | A buyer of buses, a fare-setter or an operator of services |
@@ -77,7 +77,7 @@ MPPT is a digital technology and revenue-enablement platform for public bus tran
 | At proposal stage: presentations exist; the platform will be configured for pilots | A product already in live use with passengers (Evidence PRD-01, PRD-02) |
 
 
-The state presentations use the working product name “Transit”. This report uses MPPT, the platform and company name.
+The state presentations use the working product name “Transit”. This report uses Transit, the platform and company name.
 
 ## 3. Target audience and stakeholders
 
@@ -85,7 +85,7 @@ _Who benefits and how_
 
 **Passengers**
 
-| Group | What MPPT offers | Benefit |
+| Group | What Transit offers | Benefit |
 | --- | --- | --- |
 | Daily commuters and office employees | Digital tickets and passes, trip history, service alerts | Less time at counters; one place for tickets and passes |
 | College students | Online concession-pass application and renewal, institution verification | No repeat visits to pass counters |
@@ -128,13 +128,13 @@ _Who benefits and how_
 | CSR organisations and corporate partners | Funding for eligible public-impact components such as student travel cards (Section 24) |
 
 
-## 4. How the MPPT system works
+## 4. How the Transit system works
 
 _From the passenger to the dashboard_
 
-**Diagram — System workflow: Passenger → MPPT application → backend and APIs → corporation systems → dashboards → operational insights and commercial revenue**
+**Diagram — System workflow: Passenger → Transit application → backend and APIs → corporation systems → dashboards → operational insights and commercial revenue**
 
-`Passenger → MPPT application → Backend & APIs → Corporation systems → Dashboards → Insights & revenue`
+`Passenger → Transit application → Backend & APIs → Corporation systems → Dashboards → Insights & revenue`
 
 **Role of each component, and whether it exists today**
 
@@ -142,7 +142,7 @@ _From the passenger to the dashboard_
 | --- | --- | --- |
 | Passenger application (Android, iOS, web) | Registration, onboarding, route information, tickets, passes, student card, notifications, ad display | Proposed — designs shown in the AP deck; not yet built |
 | Student travel card (QR or NFC) | Identifies the student and the pass at boarding | Proposed |
-| MPPT backend and APIs | Accounts, pass records, ticket records, ad serving, consent records, audit logs | Proposed |
+| Transit backend and APIs | Accounts, pass records, ticket records, ad serving, consent records, audit logs | Proposed |
 | Integration adapters | Connect to the corporation’s ticketing, pass, reservation and payment systems | Proposed — depends on each corporation’s APIs |
 | Corporation systems | Ticket Issuing Machines / ETMs, pass systems, OPRS, payment gateways, GPS where available | Existing, owned by the corporation (AP-59, AP-60, TN-16, TN-17, KA-14) |
 | Dashboards | Corporation, government, depot, advertising and institution views | Proposed (Section 7) |
@@ -153,7 +153,7 @@ _From the passenger to the dashboard_
 1. Registration: the passenger signs up with a mobile number (one-time SMS OTP) and consents to data use under the Digital Personal Data Protection Act, 2023.
 2. Onboarding: language choice, home stop, optional concession category with proof uploaded for verification by the corporation or institution.
 3. Route and service discovery: from the corporation’s published timetables and, where GPS feeds exist, live positions.
-4. Ticketing and passes: tickets and passes are issued by, or reconciled with, the corporation’s system; MPPT never sets fares.
+4. Ticketing and passes: tickets and passes are issued by, or reconciled with, the corporation’s system; Transit never sets fares.
 5. QR-based verification: the conductor’s machine or a validator scans the ticket or pass QR, where the hardware supports it.
 6. Contactless payment: UPI or card through the corporation’s payment gateway; NFC cards where readers exist.
 7. Student travel cards: issued through the institution, verified by the corporation (Section 11).
@@ -230,7 +230,7 @@ _All five dashboards are proposed; none is live today_
 | 1. Transport corporation | MD, IT, finance, commercial | Passenger activity, digital transactions, pass usage, revenue performance, advertising revenue, adoption, regional performance, trends | Where to push digital adoption; which regions lag; monthly settlement | Daily batch; near real time only after live ticket APIs are connected |
 | 2. Government | Transport department, finance department | State overview, corporation comparison, adoption, revenue contribution, commercial performance, regional KPIs | Scheme monitoring; budgeting; policy decisions | Monthly |
 | 3. Depot / regional | Depot and regional managers | Depot-level ticket and pass trends, route data where available, busiest stops, peak-hour indicators, ad opportunities | Extra trips at peak; staff at busy stops | Daily batch |
-| 4. Advertising | MPPT ad operations; corporation commercial team (read-only) | Advertisers, campaigns, impressions, clicks and engagement, revenue, government share, MPPT share | Campaign approvals; content policy; settlement checks | Daily |
+| 4. Advertising | Transit ad operations; corporation commercial team (read-only) | Advertisers, campaigns, impressions, clicks and engagement, revenue, government share, Transit share | Campaign approvals; content policy; settlement checks | Daily |
 | 5. Educational institution | Principals, administrators | Student registrations, pass applications, active passes, expiry and renewals, verification status | Which students need renewal; verification backlog | Daily |
 
 
@@ -287,20 +287,20 @@ _Fill rate and CPM are illustrations of the yield, not separate inputs. The pilo
 4. Deductions = gross × 20% (agency commission 15% + ad technology 3% + refunds and make-goods 2%; A-05 to A-07).
 5. Net distributable revenue = gross − deductions.
 6. Government / corporation share = net × 40% (P-01, proposed, “up to”).
-7. MPPT share = net × 60% (P-02, proposed).
+7. Transit share = net × 60% (P-02, proposed).
 
 > **No double counting.** Impressions are counted once per digital journey. Sponsored offers, festival campaigns and local promotions are sold from the same slots, so they are part of the yield, not added on top. City figures (Section 20) are subsets of state figures and are never added to them.
 
-## 9. Proposed 40% government / 60% MPPT revenue-sharing model
+## 9. Proposed 40% government / 60% Transit revenue-sharing model
 
 _A proposed commercial term — not agreed or signed_
 
 **Diagram — From advertiser payment to the two shares (illustration on ₹100 of gross collections)**
 
-`₹100 gross (+ ₹18 GST pass-through) → ₹20 deductions → ₹80 net → ₹32 government (40%) + ₹48 MPPT (60%)`
+`₹100 gross (+ ₹18 GST pass-through) → ₹20 deductions → ₹80 net → ₹32 government (40%) + ₹48 Transit (60%)`
 
 - The corporation may receive up to 40% of eligible net distributable commercial revenue.
-- MPPT receives the proposed 60% share, from which it pays all its own platform, cloud, support, sales and marketing costs.
+- Transit receives the proposed 60% share, from which it pays all its own platform, cloud, support, sales and marketing costs.
 - The platform is proposed to be provided without a conventional upfront software licence fee, subject to final scope and agreement.
 - Final commercial terms will be negotiated with each corporation.
 
@@ -309,7 +309,7 @@ _A proposed commercial term — not agreed or signed_
 | Party | Amount |
 | --- | --- |
 | Government / transport corporation (up to 40%) | ₹40 |
-| MPPT (60%) | ₹60 |
+| Transit (60%) | ₹60 |
 
 
 **Gross versus net basis — the same ₹100 of gross advertising collections**
@@ -318,16 +318,16 @@ _A proposed commercial term — not agreed or signed_
 | --- | --- | --- |
 | Advertiser pays (excl. GST) | ₹100.00 | ₹100.00 |
 | GST at 18% (pass-through to government) | ₹18.00 — not shared | ₹18.00 — not shared |
-| Agency, ad-tech, refunds (20%) | ₹20.00 deducted first | ₹20.00 borne by MPPT |
+| Agency, ad-tech, refunds (20%) | ₹20.00 deducted first | ₹20.00 borne by Transit |
 | Net distributable | ₹80.00 | — |
 | Corporation receives | ₹32.00 | ₹40.00 |
-| MPPT keeps (before its own costs) | ₹48.00 | ₹40.00 |
+| Transit keeps (before its own costs) | ₹48.00 | ₹40.00 |
 
-_All figures in this report use Option A. Option B gives the corporation more and MPPT less; it is shown because the basis has not been agreed. Taxes on income (each party’s own income tax) are paid by each party separately._
+_All figures in this report use Option A. Option B gives the corporation more and Transit less; it is shown because the basis has not been agreed. Taxes on income (each party’s own income tax) are paid by each party separately._
 
 **Four-state year 3 shares by scenario (Option A)**
 
-| Scenario | Gross | Net distributable | Government (40%) | MPPT (60%) | Government under Option B |
+| Scenario | Gross | Net distributable | Government (40%) | Transit (60%) | Government under Option B |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Conservative | ₹121.04 Cr | ₹96.84 Cr | ₹38.73 Cr | ₹58.10 Cr | ₹48.42 Cr |
 | Base | ₹242.09 Cr | ₹193.67 Cr | ₹77.47 Cr | ₹116.20 Cr | ₹96.84 Cr |
@@ -340,11 +340,11 @@ _All figures in this report use Option A. Option B gives the corporation more an
 
 _Simplifying student mobility with schools and colleges_
 
-Institutions already sit between the student and the corporation: they certify enrolment for concession passes. MPPT gives them a portal to do this online, in bulk, with a record of every verification. The corporation keeps full control of eligibility rules and fares.
+Institutions already sit between the student and the corporation: they certify enrolment for concession passes. Transit gives them a portal to do this online, in bulk, with a record of every verification. The corporation keeps full control of eligibility rules and fares.
 
 **How the partnership works**
 
-| Step | Institution | Corporation | MPPT |
+| Step | Institution | Corporation | Transit |
 | --- | --- | --- | --- |
 | 1. Onboarding | Signs a data-sharing agreement; names an administrator | Approves the institution | Creates the institution account |
 | 2. Applications | Uploads the student list or approves online applications | Sets the pass rules and fares | Validates documents and duplicates |
@@ -354,7 +354,7 @@ Institutions already sit between the student and the corporation: they certify e
 | 6. Reporting | Sees its students’ pass status | Sees institution-wise reports | Produces the reports |
 
 
-- Existing practice: Tamil Nadu already issues school bus passes digitally through the EMIS portal — 60.08 lakh passes in 2025-26 (TN-13). MPPT should integrate with such systems, not replace them.
+- Existing practice: Tamil Nadu already issues school bus passes digitally through the EMIS portal — 60.08 lakh passes in 2025-26 (TN-13). Transit should integrate with such systems, not replace them.
 - Andhra Pradesh gives free route passes to all students under 12 and to girl students up to Class X (AP-57); other students pay concession tariffs such as ₹120–270 a month for city route passes (AP-53).
 - Telangana’s student general monthly pass is reported at ₹600 (TG-36).
 
@@ -374,7 +374,7 @@ _A dedicated card for students up to Class 12, subject to government and corpora
 | At boarding | Conductor or staff scans the QR | Student taps the card on a reader |
 | Verification | System checks eligibility, validity and route; works offline with a signed QR and syncs later | Reader checks the card’s entitlement; syncs with the back office |
 | Hardware on the bus | A QR-capable ticket machine or phone app for conductors | An NFC reader on the ticket machine or a validator at the door |
-| Software | MPPT pass service, QR signing keys, conductor scan app or ETM firmware update | Card management system, key management, reader integration |
+| Software | Transit pass service, QR signing keys, conductor scan app or ETM firmware update | Card management system, key management, reader integration |
 | Integrations | Corporation pass system; institution portal | Same, plus card issuer / bank (for NCMC) and reader vendor |
 | Card cost | Low (print or phone) | Higher (chip card); a candidate for CSR funding |
 | Speed and accessibility | Needs a readable code; fine for most students | Fastest; works for students without phones |
@@ -432,7 +432,7 @@ _Recommendation: hybrid, decided per corporation after a technical assessment_
 
 **Option A versus Option B**
 
-| Factor | Option A: integrate with the existing corporation app | Option B: build a new dedicated MPPT app |
+| Factor | Option A: integrate with the existing corporation app | Option B: build a new dedicated Transit app |
 | --- | --- | --- |
 | User base | Existing users from day one | Starts at zero; must be built |
 | Reuse | Reuses ticketing, pass and payment systems | Connects to the same systems through APIs |
@@ -443,11 +443,11 @@ _Recommendation: hybrid, decided per corporation after a technical assessment_
 | Duplication | None | Risk of two official apps |
 | Custom experience | Limited by the existing app | Full control (student card, insights, ad formats) |
 | Onboarding and marketing | Low | High (A-18 budgets ₹0.5 crore per state per year) |
-| Infrastructure and maintenance | Shared with the app vendor | MPPT maintains it |
+| Infrastructure and maintenance | Shared with the app vendor | Transit maintains it |
 | Technical dependencies | Vendor contracts; release cycles | Corporation API availability |
 
 
-> **Recommendation.** Use a hybrid: integrate MPPT’s ad, pass and student-card modules into an existing corporation app where its owner agrees and its APIs allow (likely in Tamil Nadu, given Chennai One and AFCS); offer the MPPT app where no suitable app exists or the existing app cannot host the modules. Decide per corporation after the Phase 1 technical assessment — we have not yet reviewed any corporation app’s code or APIs.
+> **Recommendation.** Use a hybrid: integrate Transit’s ad, pass and student-card modules into an existing corporation app where its owner agrees and its APIs allow (likely in Tamil Nadu, given Chennai One and AFCS); offer the Transit app where no suitable app exists or the existing app cannot host the modules. Decide per corporation after the Phase 1 technical assessment — we have not yet reviewed any corporation app’s code or APIs.
 
 ## 13. Andhra Pradesh transport statistics
 
@@ -577,7 +577,7 @@ _Measurable efficiency, not promised savings_
 
 **Improvements, KPIs and baselines**
 
-| Area | Current process | MPPT-enabled process | Expected improvement | KPI | Baseline needed |
+| Area | Current process | Transit-enabled process | Expected improvement | KPI | Baseline needed |
 | --- | --- | --- | --- | --- | --- |
 | Pass processing | Paper forms at pass counters (AP: 135 centres, AP-58) | Online application, institution verification | Fewer counter visits | Share of passes issued online; minutes per pass | Monthly passes issued by channel |
 | Paperwork | Photocopies and registers | Digital records | Less storage and handling | Documents per pass | Current document checklist |
@@ -596,6 +596,8 @@ _Measurable efficiency, not promised savings_
 
 _Convenience first_
 
+> **A hassle-free journey.** The process is designed to be simple and contact-free for the passenger: sign up with a mobile number, plan the trip, buy a ticket or pass and pay by UPI or card, then board by showing a QR code or tapping a card. No queue, no change to count, no paper to hand over, wherever the corporation’s machines and payment partners support it. Cash and counter sales remain available for passengers who prefer them.
+
 **Benefits**
 
 | Benefit | How |
@@ -612,7 +614,7 @@ _Convenience first_
 | Better information access | In Telugu, Kannada, Tamil, Hindi and English |
 
 
-Less physical contact: digital tickets and QR or tap checks mean less handling of cash, paper tickets and documents between passengers and staff — useful during outbreaks such as COVID-19 or Nipah. Better information and demand data can help corporations plan extra trips at crowded times. MPPT does not guarantee physical distancing and does not eliminate overcrowding; capacity remains a fleet and scheduling decision.
+Less physical contact: digital tickets and QR or tap checks mean less handling of cash, paper tickets and documents between passengers and staff — useful during outbreaks such as COVID-19 or Nipah. Better information and demand data can help corporations plan extra trips at crowded times. Transit does not guarantee physical distancing and does not eliminate overcrowding; capacity remains a fleet and scheduling decision.
 
 ## 19. Crowd management
 
@@ -646,7 +648,7 @@ Only cities with a published ridership figure get a projection. For the others w
 
 **City projections (gross in ₹ crore a year; shares at base case)**
 
-| State | City | Population (Census 2011) | Ridership used | Addressable inventory (year 3) | Gross: cons. / base / opt. | Govt share (base) | MPPT share (base) | Evidence |
+| State | City | Population (Census 2011) | Ridership used | Addressable inventory (year 3) | Gross: cons. / base / opt. | Govt share (base) | Transit share (base) | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Andhra Pradesh | Visakhapatnam | 17.28 lakh (City, 2011) | 4.50 lakh/day — District, 720 buses (reported Dec 2026) | 1.35 lakh digital journeys/day; 3.37 lakh ad slots/day | 1.23 / 2.46 / 4.93 | ₹0.79 Cr | ₹1.18 Cr | AP-67, AP-75 |
 | Andhra Pradesh | Vijayawada | 14.77 lakh (Aggl, 2011) | Not publicly verified | — | — | — | — | AP-76 |
@@ -663,7 +665,7 @@ Only cities with a published ridership figure get a projection. For the others w
 | Tamil Nadu | Coimbatore (TNSTC Coimbatore region) | 21.37 lakh (Aggl, 2011) | 29.21 lakh/day — Corporation-wide, several districts; 1 Apr–31 Jul 2026 (122 days) | 8.76 lakh digital journeys/day; 21.91 lakh ad slots/day | 8.00 / 15.99 / 31.98 | ₹5.12 Cr | ₹7.68 Cr | TN-09, TN-21 |
 | Tamil Nadu | Madurai (TNSTC Madurai region) | 14.66 lakh (Aggl, 2011) | 28.26 lakh/day — Corporation-wide, several districts; 1 Apr–31 Jul 2026 (122 days) | 8.48 lakh digital journeys/day; 21.20 lakh ad slots/day | 7.74 / 15.47 / 30.95 | ₹4.95 Cr | ₹7.43 Cr | TN-10, TN-22 |
 
-_Formula: ridership × 30% (A-01, year 3) × yield (A-02) × 365. Net = gross × 80%; government 40% and MPPT 60% of net. Coimbatore and Madurai figures cover the whole corporation region, not the city alone. City figures are part of their state totals and must not be added to them._
+_Formula: ridership × 30% (A-01, year 3) × yield (A-02) × 365. Net = gross × 80%; government 40% and Transit 60% of net. Coimbatore and Madurai figures cover the whole corporation region, not the city alone. City figures are part of their state totals and must not be added to them._
 
 **Advertiser categories and inventory notes**
 
@@ -707,7 +709,7 @@ _Years 1–3 after statewide go-live, all revenue streams_
 
 **Andhra Pradesh: advertising revenue (Stream 1) by year and scenario**
 
-| Year | Scenario | Digital journeys/day (lakh) | Gross collections (excl. GST) | Deductions (20%) | Net distributable | Government (40%) | MPPT (60%) |
+| Year | Scenario | Digital journeys/day (lakh) | Gross collections (excl. GST) | Deductions (20%) | Net distributable | Government (40%) | Transit (60%) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Year 1 | Conservative | 4.47 | ₹4.08 Cr | ₹0.82 Cr | ₹3.26 Cr | ₹1.30 Cr | ₹1.96 Cr |
 | Year 1 | Base | 4.47 | ₹8.15 Cr | ₹1.63 Cr | ₹6.52 Cr | ₹2.61 Cr | ₹3.91 Cr |
@@ -723,7 +725,7 @@ _Formula: 44.66 lakh journeys/day (AP-09) × adoption (A-01) × yield (A-02) × 
 
 **Telangana: advertising revenue (Stream 1) by year and scenario**
 
-| Year | Scenario | Digital journeys/day (lakh) | Gross collections (excl. GST) | Deductions (20%) | Net distributable | Government (40%) | MPPT (60%) |
+| Year | Scenario | Digital journeys/day (lakh) | Gross collections (excl. GST) | Deductions (20%) | Net distributable | Government (40%) | Transit (60%) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Year 1 | Conservative | 6.11 | ₹5.58 Cr | ₹1.12 Cr | ₹4.46 Cr | ₹1.79 Cr | ₹2.68 Cr |
 | Year 1 | Base | 6.11 | ₹11.16 Cr | ₹2.23 Cr | ₹8.93 Cr | ₹3.57 Cr | ₹5.36 Cr |
@@ -739,7 +741,7 @@ _Formula: 61.14 lakh journeys/day (TG-03) × adoption (A-01) × yield (A-02) × 
 
 **Karnataka: advertising revenue (Stream 1) by year and scenario**
 
-| Year | Scenario | Digital journeys/day (lakh) | Gross collections (excl. GST) | Deductions (20%) | Net distributable | Government (40%) | MPPT (60%) |
+| Year | Scenario | Digital journeys/day (lakh) | Gross collections (excl. GST) | Deductions (20%) | Net distributable | Government (40%) | Transit (60%) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Year 1 | Conservative | 12.48 | ₹11.39 Cr | ₹2.28 Cr | ₹9.11 Cr | ₹3.64 Cr | ₹5.47 Cr |
 | Year 1 | Base | 12.48 | ₹22.77 Cr | ₹4.55 Cr | ₹18.22 Cr | ₹7.29 Cr | ₹10.93 Cr |
@@ -755,7 +757,7 @@ _Formula: 124.79 lakh journeys/day (KA-01) × adoption (A-01) × yield (A-02) ×
 
 **Tamil Nadu: advertising revenue (Stream 1) by year and scenario**
 
-| Year | Scenario | Digital journeys/day (lakh) | Gross collections (excl. GST) | Deductions (20%) | Net distributable | Government (40%) | MPPT (60%) |
+| Year | Scenario | Digital journeys/day (lakh) | Gross collections (excl. GST) | Deductions (20%) | Net distributable | Government (40%) | Transit (60%) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Year 1 | Conservative | 21.16 | ₹19.31 Cr | ₹3.86 Cr | ₹15.45 Cr | ₹6.18 Cr | ₹9.27 Cr |
 | Year 1 | Base | 21.16 | ₹38.61 Cr | ₹7.72 Cr | ₹30.89 Cr | ₹12.36 Cr | ₹18.53 Cr |
@@ -771,7 +773,7 @@ _Formula: 211.58 lakh journeys/day (TN-03) × adoption (A-01) × yield (A-02) ×
 
 **Consolidated four-state opportunity**
 
-| Year | Scenario | Gross collections | GST collected (pass-through) | Net distributable | Government (40%) | MPPT (60%) |
+| Year | Scenario | Gross collections | GST collected (pass-through) | Net distributable | Government (40%) | Transit (60%) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | Year 1 | Conservative | ₹40.35 Cr | ₹7.26 Cr | ₹32.28 Cr | ₹12.91 Cr | ₹19.37 Cr |
 | Year 1 | Base | ₹80.70 Cr | ₹14.53 Cr | ₹64.56 Cr | ₹25.82 Cr | ₹38.73 Cr |
@@ -793,25 +795,25 @@ _Formula: 211.58 lakh journeys/day (TN-03) × adoption (A-01) × yield (A-02) ×
 | Karnataka | ₹34.16 Cr | ₹68.32 Cr | ₹136.65 Cr |
 | Tamil Nadu | ₹57.92 Cr | ₹115.84 Cr | ₹231.68 Cr |
 
-> **Can the year-3 revenue be earned in year 1?.** Not as a commitment. The planning-case year-3 gross is ₹242.09 Cr (30% of 442.17 lakh daily journeys digital, at ₹0.50 each). Earning it in year 1 would need about 133 lakh digital journeys a day from day one in all four states. An accelerated target (adoption ramping to 30% within 6 months of go-live) reaches ₹191.65 Cr in year 1, 79% of the target. The full amount would also need ₹0.63 per digital journey instead of ₹0.50, which no evidence supports yet. Pilots must run first, so calendar-year revenue will be lower. This is an ambitious target, not guaranteed revenue.
+> **Year-1 target: the year-3 revenue level.** As requested, the revenue-scale target for year 1 is ₹242.09 Cr, the planning-case year-3 gross (30% of 442.17 lakh daily journeys digital, at ₹0.50 each). It is an ambitious target, not guaranteed revenue. It needs about 133 lakh digital journeys a day from the first day in all four states, with no ramp-up period, and a yield that is still unproven. The planning case, which ramps adoption 10% / 20% / 30%, is the prudent view and gives ₹80.70 Cr in year 1. Pilots must run first, so calendar-year revenue will be lower.
 
-**Revised trajectory: planning case versus accelerated target (base yield, gross collections excl. GST)**
+**Revised trajectory: planning case versus year-1 target (base yield, gross collections excl. GST)**
 
-| Year | Planning case: adoption | Planning case: gross | Accelerated: adoption | Accelerated: gross | Accelerated: government (40% of net) | Accelerated: MPPT (60% of net) |
+| Year | Planning case: adoption | Planning case: gross | Year-1 target: adoption | Year-1 target: gross | Year-1 target: government (40% of net) | Year-1 target: Transit (60% of net) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Year 1 | 10% | ₹80.70 Cr | 23.7% | ₹191.65 Cr | ₹61.33 Cr | ₹91.99 Cr |
-| Year 2 | 20% | ₹161.39 Cr | 30.0% | ₹242.09 Cr | ₹77.47 Cr | ₹116.20 Cr |
+| Year 1 | 10% | ₹80.70 Cr | 30.0% | ₹242.09 Cr | ₹77.47 Cr | ₹116.20 Cr |
+| Year 2 | 20% | ₹161.39 Cr | 35.0% | ₹282.44 Cr | ₹90.38 Cr | ₹135.57 Cr |
 | Year 3 | 30% | ₹242.09 Cr | 40.0% | ₹322.78 Cr | ₹103.29 Cr | ₹154.94 Cr |
 
-_Same basis as the planning case: year 1 is the first 12 months after statewide go-live. Accelerated adoption ramps linearly to its cap within six months, then holds; year 3 assumes 40%. Yield, deductions, shares and costs are unchanged. Workbook sheet: Accelerated Rollout._
+_Same basis as the planning case: year 1 is the first 12 months after statewide go-live. The year-1 target holds 30% adoption from go-live, then 35% and 40%. Yield, deductions, shares and costs are unchanged. Workbook sheet: Accelerated Rollout_
 
 Check against the AP deck: Andhra Pradesh year 3 gross is ₹12.23 Cr / ₹24.45 Cr / ₹48.90 Cr, the same figures as the AP presentation (slide 6).
 
-## 22. MPPT profitability and operating expenses
+## 22. Transit profitability and operating expenses
 
 _Revenue is not profit_
 
-**MPPT operating expense assumptions**
+**Transit operating expense assumptions**
 
 | Cost | Assumption | Basis |
 | --- | --- | --- |
@@ -828,9 +830,9 @@ _Revenue is not profit_
 | One-time platform build and two pilots | ₹2.50 Cr | A-21 (year 0) |
 
 
-**Consolidated MPPT P&L (four states)**
+**Consolidated Transit P&L (four states)**
 
-| Year | Scenario | MPPT revenue (60%) | Operating expenses | Operating profit / loss | Tax | Profit after tax |
+| Year | Scenario | Transit revenue (60%) | Operating expenses | Operating profit / loss | Tax | Profit after tax |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | Year 1 | Conservative | ₹19.37 Cr | ₹24.33 Cr | −₹4.96 Cr | ₹0.05 Cr | −₹5.01 Cr |
 | Year 1 | Base | ₹38.73 Cr | ₹24.73 Cr | ₹14.01 Cr | ₹3.59 Cr | ₹10.41 Cr |
@@ -846,7 +848,7 @@ _Tax is computed state by state on positive profit only; a loss in one state is 
 
 **State-level P&L, year 3, base case**
 
-| State | Gross | Net | Government | MPPT revenue | MPPT opex | MPPT operating profit |
+| State | Gross | Net | Government | Transit revenue | Transit opex | Transit operating profit |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Andhra Pradesh | ₹24.45 Cr | ₹19.56 Cr | ₹7.82 Cr | ₹11.74 Cr | ₹6.89 Cr | ₹4.84 Cr |
 | Telangana | ₹33.47 Cr | ₹26.78 Cr | ₹10.71 Cr | ₹16.07 Cr | ₹8.40 Cr | ₹7.67 Cr |
@@ -856,7 +858,7 @@ _Tax is computed state by state on positive profit only; a loss in one state is 
 
 **State-level P&L, year 1, conservative case**
 
-| State | Gross | Net | Government | MPPT revenue | MPPT opex | MPPT operating profit |
+| State | Gross | Net | Government | Transit revenue | Transit opex | Transit operating profit |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Andhra Pradesh | ₹4.08 Cr | ₹3.26 Cr | ₹1.30 Cr | ₹1.96 Cr | ₹4.14 Cr | −₹2.18 Cr |
 | Telangana | ₹5.58 Cr | ₹4.46 Cr | ₹1.79 Cr | ₹2.68 Cr | ₹4.63 Cr | −₹1.95 Cr |
@@ -877,7 +879,7 @@ _Tax is computed state by state on positive profit only; a loss in one state is 
 
 _The conservative case does not recover the upfront investment within three years; the base case does so in year 1._
 
-**Sensitivity: consolidated year-3 MPPT operating profit (₹ crore) by adoption and yield**
+**Sensitivity: consolidated year-3 Transit operating profit (₹ crore) by adoption and yield**
 
 | Adoption \ Yield | ₹0.10 | ₹0.25 | ₹0.50 | ₹1.00 |
 | --- | ---: | ---: | ---: | ---: |
@@ -886,7 +888,7 @@ _The conservative case does not recover the upfront investment within three year
 | 30% | -26.41 | 7.73 | 64.62 | 178.40 |
 | 40% | -31.45 | 14.07 | 89.92 | 241.63 |
 
-_Negative values are losses. At ₹0.10 per journey MPPT loses money at every adoption level._
+_Negative values are losses. At ₹0.10 per journey Transit loses money at every adoption level._
 
 **Operating expense breakdown, Andhra Pradesh, year 3, base case**
 
@@ -907,16 +909,16 @@ _One platform, many corporations_
 
 **Diagram — Scalability architecture: one shared core with per-corporation configuration and integration adapters**
 
-`Corporation tenants (APSRTC · TGSRTC · Karnataka corporations · Tamil Nadu STUs) → integration adapters → shared MPPT core → security & compliance`
+`Corporation tenants (APSRTC · TGSRTC · Karnataka corporations · Tamil Nadu STUs) → integration adapters → shared Transit core → security & compliance`
 
 **What is configured per corporation**
 
-| Dimension | How MPPT handles it |
+| Dimension | How Transit handles it |
 | --- | --- |
 | State-specific configuration | Each corporation is a separate tenant with its own data, branding and settings |
 | Corporation policies | Concession rules (Stree Shakti, Mahalakshmi, Shakti, Tamil Nadu free travel) as configurable rule sets |
 | Languages | Telugu, Kannada, Tamil, Hindi, English |
-| Fare structures | Read from the corporation’s system; MPPT never computes fares independently |
+| Fare structures | Read from the corporation’s system; Transit never computes fares independently |
 | Student pass policies | Free, concession and paid pass types per corporation |
 | Existing app integration | SDK or API modules for corporation apps (Section 12) |
 | Dashboards | Per depot, region, corporation and state |
@@ -949,10 +951,10 @@ _An opportunity, not guaranteed funding_
 | Electric or low-emission transport data tools | Environmental sustainability | Trips shifted to public transport (survey) |
 
 
-> **Eligibility is not automatic.** MPPT is a commercial company. Advertising, platform licences and anything earning MPPT revenue cannot be CSR. A CSR-funded component must be implemented by an eligible implementing agency (for example a registered trust, society or Section 8 company, as the CSR Rules require) or by the donor company itself, under a project design agreed with the donor and the corporation. The 2021 amendments to the CSR Rules (agency registration, impact assessment, unspent amounts) were not verified from the primary text for this report. Legal counsel must confirm eligibility before any approach to a donor.
+> **Eligibility is not automatic.** Transit is a commercial company. Advertising, platform licences and anything earning Transit revenue cannot be CSR. A CSR-funded component must be implemented by an eligible implementing agency (for example a registered trust, society or Section 8 company, as the CSR Rules require) or by the donor company itself, under a project design agreed with the donor and the corporation. The 2021 amendments to the CSR Rules (agency registration, impact assessment, unspent amounts) were not verified from the primary text for this report. Legal counsel must confirm eligibility before any approach to a donor.
 
 - Why companies may support it: visible public-good outcomes in education and women’s mobility, measurable reporting, and alignment with state priorities.
-- Pilot funding: CSR could fund the student-card component of the Visakhapatnam and Hyderabad pilots; MPPT funds the platform (A-21).
+- Pilot funding: CSR could fund the student-card component of the Visakhapatnam and Hyderabad pilots; Transit funds the platform (A-21).
 - Transparency: a separate project account, quarterly outcome reports, independent verification of card distribution, and public reporting to the corporation.
 
 ## 25. Visakhapatnam pilot proposal (APSRTC)
@@ -971,7 +973,7 @@ _Proposed pilot — not approved or operational_
 
 | KPI | Measure | Proposed target |
 | --- | --- | --- |
-| Passenger adoption | Share of pilot-route journeys with an MPPT digital ticket or pass | ≥ 10% by the end of the launch period |
+| Passenger adoption | Share of pilot-route journeys with an Transit digital ticket or pass | ≥ 10% by the end of the launch period |
 | Student cards | Cards issued and used at least weekly | To be set with partner institutions |
 | Advertising yield | Ad revenue per digital journey (A-02 test) | Measure; ≥ ₹0.25 supports the conservative case |
 | Reliability | App and API availability | ≥ 99.5% |
@@ -998,7 +1000,7 @@ _Proposed pilot — not approved or operational_
 
 | KPI | Measure | Proposed target |
 | --- | --- | --- |
-| Passenger adoption | Share of pilot-corridor journeys with an MPPT digital ticket or pass screen | ≥ 10% by the end of the launch period |
+| Passenger adoption | Share of pilot-corridor journeys with an Transit digital ticket or pass screen | ≥ 10% by the end of the launch period |
 | Pass renewals online | Share of pilot-depot pass renewals done digitally | Measure against baseline |
 | Advertising yield | Ad revenue per digital journey | Measure; ≥ ₹0.25 supports the conservative case |
 | Reliability | App and API availability | ≥ 99.5% |
@@ -1048,13 +1050,13 @@ _What we ask for — none of it is granted yet_
 
 _Our request_
 
-- MPPT is a digital passenger and commercial revenue-enablement platform for state transport corporations.
+- Transit is a digital passenger and commercial revenue-enablement platform for state transport corporations.
 - It can improve passenger convenience through digital tickets, passes and student travel cards.
 - It can create additional advertising and commercial revenue: ₹121.04 Cr to ₹484.18 Cr gross a year across four states in year 3 (projection).
 - It can simplify student pass management with institutions.
 - It can provide management dashboards and better reporting.
 - The proposed government share is up to 40% of eligible net distributable commercial revenue — ₹38.73 Cr to ₹154.94 Cr a year across four states in year 3 (projection).
-- MPPT’s proposed share is 60%, from which MPPT bears all platform costs; no upfront licence fee is proposed.
+- Transit’s proposed share is 60%, from which Transit bears all platform costs; no upfront licence fee is proposed.
 - We will integrate with existing applications or build a new one, depending on each corporation’s technical requirements.
 - CSR funding may support eligible public-impact components such as student travel cards, subject to legal confirmation.
 - We request pilot opportunities in Visakhapatnam and Hyderabad.
@@ -1077,7 +1079,7 @@ _Everything a reviewer needs to check the numbers_
 
 | ID | Assumption | Value | Unit | Basis |
 | --- | --- | --- | --- | --- |
-| A-01 | Digital adoption: share of daily journeys made with an MPPT digital ticket, pass or ticket screen (years 1, 2, 3 after statewide go-live) | 10% / 20% / 30% | share | No corporation app-usage data covers this. Year 3 = 30%, the target used in the AP and TG decks. Tamil Nadu already reports 10–31% digital transactions (TN-16). |
+| A-01 | Digital adoption: share of daily journeys made with an Transit digital ticket, pass or ticket screen (years 1, 2, 3 after statewide go-live) | 10% / 20% / 30% | share | No corporation app-usage data covers this. Year 3 = 30%, the target used in the AP and TG decks. Tamil Nadu already reports 10–31% digital transactions (TN-16). |
 | A-02 | Advertising revenue per digital journey (yield) | ₹0.25 / ₹0.50 / ₹1.00 | ₹ per digital journey | The 25 paise / 50 paise / ₹1 tiers used in the AP and TG decks. Equivalent to ₹100 / ₹200 / ₹400 per 1,000 ad slots at 2.5 slots per journey (compare AP-74: ₹120–180 general mobile display, ₹200–400 premium). To be measured in the pilots. |
 | A-03 | Ad slots shown per digital journey | 2.5 | slots | Booking, ride and inspection screens (AP deck). |
 | A-04 | Days per year | 365 | days | Daily averages held for a full year. |
@@ -1086,7 +1088,7 @@ _Everything a reviewer needs to check the numbers_
 | A-07 | Refunds, make-goods and bad debt | 0.02 | share of gross | Allowance for under-delivered campaigns. |
 | A-08 | GST on advertising (charged on top; pass-through) | 0.18 | rate | TAX-01. Collected from advertisers and paid to government; never counted as revenue. |
 | P-01 | Government / corporation share of net distributable commercial revenue | 0.4 | share (up to) | Proposed commercial term; not agreed or signed. |
-| P-02 | MPPT share of net distributable commercial revenue | 0.6 | share | Proposed commercial term; not agreed or signed. |
+| P-02 | Transit share of net distributable commercial revenue | 0.6 | share | Proposed commercial term; not agreed or signed. |
 | A-09 | Journeys per rider per day | 2 | journeys | Outbound and return (TG model A-03). |
 | A-10 | Daily ÷ monthly active users | 0.45 | ratio | Commuter apps are used on most working days (TG model A-13). |
 | A-11 | Cloud, maps and OTP cost per monthly active user | 1.9 | ₹ per MAU per month | Cloud ₹1.50 + maps ₹0.30 + SMS OTP ₹0.10 (TG model A-28 to A-30). |
@@ -1098,8 +1100,8 @@ _Everything a reviewer needs to check the numbers_
 | A-17 | Per-state passenger customer support | 0.3 | ₹ crore per state per year | Helpdesk in the state language. |
 | A-18 | Per-state marketing and passenger onboarding | 0.5 | ₹ crore per state per year | Digital, campus and depot activation (TG model A-53 to A-57). |
 | A-19 | Per-state advertiser sales team | 0.3 | ₹ crore per state per year | Local and national brand sales. |
-| A-20 | Corporate income tax on MPPT profit | 0.25168 | rate | TAX-02 (s.115BAA). Applied only to positive profit. |
-| A-21 | One-time platform build and two pilots (year 0) | 2.5 | ₹ crore | Platform ₹1.5 crore + ₹0.5 crore per pilot. Funded by MPPT, partners or eligible CSR; not charged to the corporation. |
+| A-20 | Corporate income tax on Transit profit | 0.25168 | rate | TAX-02 (s.115BAA). Applied only to positive profit. |
+| A-21 | One-time platform build and two pilots (year 0) | 2.5 | ₹ crore | Platform ₹1.5 crore + ₹0.5 crore per pilot. Funded by Transit, partners or eligible CSR; not charged to the corporation. |
 | A-22 | Incremental new paid student passes | 0 | passes per month | No verified baseline. Existing free and concession passes are not new revenue. Set to 0 until the corporation shares pass data. |
 | A-23 | Other eligible pass transactions (incremental) | 0 | ₹ crore per year | Moving existing pass sales online changes the channel, not the revenue. |
 | A-24 | Commercial partnerships outside advertising | 0 | ₹ crore per year | None secured. Sponsored campaigns and offers are inside the A-02 yield, so they are not added again. |

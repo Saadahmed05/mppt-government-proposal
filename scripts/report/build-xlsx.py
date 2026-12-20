@@ -59,7 +59,7 @@ def inp(cell, value):
 # ── 1. Assumptions ──
 ws = wb.active
 ws.title = 'Assumptions'
-ws['A1'] = 'MPPT four-state financial model — assumptions and proposed commercial terms'
+ws['A1'] = 'Transit four-state financial model — assumptions and proposed commercial terms'
 ws['A1'].font = TITLE
 ws['A2'] = 'Blue cells on a cream background are inputs and can be edited. Every other number in this workbook is a formula. Projections are illustrative, not actual revenue.'
 ws['A2'].font = NOTE
@@ -73,7 +73,7 @@ scalar = [
     ('A-07', 'Refunds, make-goods and bad debt', 'refundsMakeGoods', 'share of gross'),
     ('A-08', 'GST on advertising (charged on top; pass-through)', 'gstRate', 'rate'),
     ('P-01', 'Government / corporation share of net distributable revenue (proposed, up to)', 'govShare', 'share'),
-    ('P-02', 'MPPT share of net distributable revenue (proposed)', 'mpptShare', 'share'),
+    ('P-02', 'Transit share of net distributable revenue (proposed)', 'mpptShare', 'share'),
     ('A-09', 'Journeys per rider per day', 'tripsPerRider', 'journeys'),
     ('A-10', 'Daily ÷ monthly active users', 'dauToMau', 'ratio'),
     ('A-11', 'Cloud, maps and OTP cost per monthly active user', 'cloudPerMauMonth', '₹ per MAU per month'),
@@ -85,7 +85,7 @@ scalar = [
     ('A-17', 'Per-state customer support', 'stateSupportCr', '₹ crore per state per year'),
     ('A-18', 'Per-state marketing', 'stateMarketingCr', '₹ crore per state per year'),
     ('A-19', 'Per-state advertiser sales team', 'stateSalesCr', '₹ crore per state per year'),
-    ('A-20', 'Corporate income tax on positive MPPT profit', 'taxRate', 'rate'),
+    ('A-20', 'Corporate income tax on positive Transit profit', 'taxRate', 'rate'),
     ('A-21', 'One-time platform build and two pilots (year 0)', 'upfrontCr', '₹ crore'),
     ('A-22', 'Incremental new paid student passes per state per month', 'incrementalPaidPasses', 'passes per month'),
     ('A-23', 'Other eligible pass transactions (incremental)', 'otherPassRevenueCr', '₹ crore per year'),
@@ -122,7 +122,7 @@ for aid, label, key, unit in scalar:
 ws.cell(row=r + 1, column=2, value='Total deduction rate (A-05 + A-06 + A-07)')
 ws.cell(row=r + 1, column=4, value='=agencyCommission+adTechCost+refundsMakeGoods')
 define('dedRate', f"Assumptions!$D${r + 1}")
-ws.cell(row=r + 2, column=2, value='Per-state fixed MPPT cost (A-16 to A-19)')
+ws.cell(row=r + 2, column=2, value='Per-state fixed Transit cost (A-16 to A-19)')
 ws.cell(row=r + 2, column=4, value='=stateIntegrationCr+stateSupportCr+stateMarketingCr+stateSalesCr')
 define('stateFixed', f"Assumptions!$D${r + 2}")
 ws.cell(row=r + 3, column=2, value='Number of states sharing the core')
@@ -136,13 +136,13 @@ ws.freeze_panes = 'A5'
 
 # ── 2–5. State sheets ──
 STATE_ROW0 = 8  # first data row
-cols = ['Year', 'Scenario', 'Adoption', 'Yield ₹/journey', 'Digital journeys/day (lakh)', 'Gross collections excl. GST (₹ Cr)', 'GST pass-through (₹ Cr)', 'Deductions (₹ Cr)', 'Net distributable (₹ Cr)', 'Government 40% (₹ Cr)', 'MPPT 60% (₹ Cr)', 'MAU (lakh)', 'Cloud, maps, OTP (₹ Cr)', 'Email (₹ Cr)', 'Gateway (₹ Cr)', 'State team (₹ Cr)', 'Shared costs allocated (₹ Cr)', 'MPPT opex (₹ Cr)', 'MPPT operating profit (₹ Cr)', 'Tax (₹ Cr)', 'MPPT profit after tax (₹ Cr)']
+cols = ['Year', 'Scenario', 'Adoption', 'Yield ₹/journey', 'Digital journeys/day (lakh)', 'Gross collections excl. GST (₹ Cr)', 'GST pass-through (₹ Cr)', 'Deductions (₹ Cr)', 'Net distributable (₹ Cr)', 'Government 40% (₹ Cr)', 'Transit 60% (₹ Cr)', 'MAU (lakh)', 'Cloud, maps, OTP (₹ Cr)', 'Email (₹ Cr)', 'Gateway (₹ Cr)', 'State team (₹ Cr)', 'Shared costs allocated (₹ Cr)', 'Transit opex (₹ Cr)', 'Transit operating profit (₹ Cr)', 'Tax (₹ Cr)', 'Transit profit after tax (₹ Cr)']
 ev_by = {e['id']: e for e in data['EVIDENCE']}
 for k in KEYS:
     s = wb.create_sheet(SHEET[k])
     st = STATES[k]
     e = ev_by[st['evidence']]
-    s['A1'] = f"{st['name']} — {st['corp']}: advertising revenue, shares and MPPT P&L"
+    s['A1'] = f"{st['name']} — {st['corp']}: advertising revenue, shares and Transit P&L"
     s['A1'].font = TITLE
     s['A3'] = 'Daily passenger journeys (lakh)'
     inp(s['C3'], st['journeysLakh'])
@@ -204,7 +204,7 @@ for k in KEYS:
 r += 1
 s.cell(row=r, column=1, value='City projections, year 3 (subsets of state totals — never add to them)').font = Font(bold=True, color=NAVY)
 r += 1
-header(s, r, ['State', 'City', 'Daily journeys (lakh)', 'Ridership basis', 'Gross: conservative', 'Gross: base', 'Gross: optimistic', 'Government 40% (base)', 'MPPT 60% (base)', 'Evidence'])
+header(s, r, ['State', 'City', 'Daily journeys (lakh)', 'Ridership basis', 'Gross: conservative', 'Gross: base', 'Gross: optimistic', 'Government 40% (base)', 'Transit 60% (base)', 'Evidence'])
 city_rows = {}
 for i, cty in enumerate(data['CITIES']):
     r += 1
@@ -260,13 +260,13 @@ s.cell(row=9, column=1, value='Total')
 s.cell(row=9, column=2, value='=SUM(B4:B7)').number_format = CR
 widths(s, [36, 26, 80])
 
-# ── 9. Government and MPPT Revenue Split ──
-s = wb.create_sheet('Govt and MPPT Revenue Split')
-s['A1'] = 'Government and MPPT revenue split — year 3 (proposed terms, not agreed)'
+# ── 9. Government and Transit Revenue Split ──
+s = wb.create_sheet('Govt and Transit Revenue Split')
+s['A1'] = 'Government and Transit revenue split — year 3 (proposed terms, not agreed)'
 s['A1'].font = TITLE
-s['A2'] = 'Option A (used throughout): 40% / 60% of net distributable revenue. Option B (alternative): 40% of gross to the corporation; MPPT bears all deductions.'
+s['A2'] = 'Option A (used throughout): 40% / 60% of net distributable revenue. Option B (alternative): 40% of gross to the corporation; Transit bears all deductions.'
 s['A2'].font = NOTE
-header(s, 4, ['State', 'Scenario', 'Gross', 'Deductions', 'Net distributable', 'Govt (A)', 'MPPT (A)', 'Govt (B: % of gross)', 'MPPT (B)'])
+header(s, 4, ['State', 'Scenario', 'Gross', 'Deductions', 'Net distributable', 'Govt (A)', 'Transit (A)', 'Govt (B: % of gross)', 'Transit (B)'])
 r = 5
 for k in KEYS:
     for key, label, _ in SCEN:
@@ -280,9 +280,9 @@ for k in KEYS:
         r += 1
 widths(s, [18, 14] + [16] * 7)
 
-# ── 10. MPPT Operating Expenses ──
-s = wb.create_sheet('MPPT Operating Expenses')
-s['A1'] = 'MPPT operating expenses by state and year (base scenario; gateway charges vary by scenario)'
+# ── 10. Transit Operating Expenses ──
+s = wb.create_sheet('Transit Operating Expenses')
+s['A1'] = 'Transit operating expenses by state and year (base scenario; gateway charges vary by scenario)'
 s['A1'].font = TITLE
 header(s, 3, ['State', 'Year', 'Cloud, maps, OTP', 'Email', 'Gateway', 'State team', 'Shared allocated', 'Total opex'])
 r = 4
@@ -299,9 +299,9 @@ widths(s, [18, 8] + [18] * 6)
 
 # ── 11. Profitability ──
 s = wb.create_sheet('Profitability')
-s['A1'] = 'MPPT profitability — four states consolidated (tax computed state by state)'
+s['A1'] = 'Transit profitability — four states consolidated (tax computed state by state)'
 s['A1'].font = TITLE
-header(s, 3, ['Year', 'Scenario', 'MPPT revenue (60%)', 'Opex', 'Operating profit', 'Tax', 'Profit after tax'])
+header(s, 3, ['Year', 'Scenario', 'Transit revenue (60%)', 'Opex', 'Operating profit', 'Tax', 'Profit after tax'])
 r = 4
 pat_rows = {}
 for y in (1, 2, 3):
@@ -336,7 +336,7 @@ widths(s, [16, 14, 20, 16, 18, 14, 18])
 
 # ── 12. Scenario Analysis ──
 s = wb.create_sheet('Scenario Analysis')
-s['A1'] = 'Sensitivity: consolidated year-3 MPPT operating profit (₹ Cr) by adoption (rows) and yield (columns)'
+s['A1'] = 'Sensitivity: consolidated year-3 Transit operating profit (₹ Cr) by adoption (rows) and yield (columns)'
 s['A1'].font = TITLE
 s['A2'] = '=CONCATENATE("Total daily journeys, four states (lakh): ",TEXT(' + '+'.join(f'journeys_{k}' for k in KEYS) + ',"0.00"))'
 s['A2'].font = NOTE
@@ -361,7 +361,7 @@ widths(s, [22, 14, 14, 14, 14])
 s = wb.create_sheet('Consolidated Summary')
 s['A1'] = 'Consolidated four-state opportunity (illustrative projections, not actual revenue)'
 s['A1'].font = TITLE
-header(s, 3, ['Year', 'Scenario', 'Gross collections', 'GST pass-through', 'Net distributable', 'Government 40%', 'MPPT 60%', 'MPPT operating profit', 'MPPT profit after tax', 'Student passes', 'Other streams'])
+header(s, 3, ['Year', 'Scenario', 'Gross collections', 'GST pass-through', 'Net distributable', 'Government 40%', 'Transit 60%', 'Transit operating profit', 'Transit profit after tax', 'Student passes', 'Other streams'])
 r = 4
 sum_rows = {}
 for y in (1, 2, 3):
@@ -393,7 +393,7 @@ s['A8'].font = Font(bold=True, color=NAVY)
 header(s, 9, ['Month'] + [f'M{m}' for m in range(1, 13)] + ['Year 1 average', 'Year 2', 'Year 3'])
 s['A10'] = 'Adoption'
 for m in range(1, 13):
-    c = s.cell(row=10, column=1 + m, value=f'=MIN(acc_cap,acc_cap*{m}/acc_ramp)')
+    c = s.cell(row=10, column=1 + m, value=f'=IF(acc_ramp=0,acc_cap,MIN(acc_cap,acc_cap*{m}/acc_ramp))')
     c.number_format = '0.0%'
 s['N10'] = '=AVERAGE(B10:M10)'
 s['O10'] = '=acc_ad2'
@@ -410,7 +410,7 @@ s['O12'] = '=N11*O10'
 s['P12'] = '=N11*P10'
 for c in ('N12', 'O12', 'P12'):
     s[c].number_format = CR
-header(s, 16, ['Year', 'Scenario', 'Digital journeys/day (lakh)', 'Gross collections excl. GST (₹ Cr)', 'Net distributable (₹ Cr)', 'Government 40% (₹ Cr)', 'MPPT 60% (₹ Cr)', 'MPPT opex (₹ Cr)', 'MPPT operating profit (₹ Cr)'])
+header(s, 16, ['Year', 'Scenario', 'Digital journeys/day (lakh)', 'Gross collections excl. GST (₹ Cr)', 'Net distributable (₹ Cr)', 'Government 40% (₹ Cr)', 'Transit 60% (₹ Cr)', 'Transit opex (₹ Cr)', 'Transit operating profit (₹ Cr)'])
 acc_rows = {}
 r = 17
 for y, ycol in ((1, 'N'), (2, 'O'), (3, 'P')):

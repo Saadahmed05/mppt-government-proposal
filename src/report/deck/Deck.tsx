@@ -1,5 +1,5 @@
 /**
- * MPPT government proposal — 6 presentation slides (16:9, 1280 × 720 design canvas).
+ * Transit government proposal — 6 presentation slides (16:9, 1280 × 720 design canvas).
  *
  * One source for three outputs:
  *  - the web presentation at /government-proposal (this component);
@@ -19,10 +19,10 @@ import { BarChart, DonutChart, LineChart, COL } from './charts'
 
 const MODE = typeof window === 'undefined' ? '' : new URLSearchParams(window.location.search).has('pptx') ? 'pptx' : ''
 export const META = {
-  title: 'MPPT — Mobility, Payments & Public Transport',
+  title: 'Transit — Digital Public Transport Proposal',
   date: 'December 2026',
-  pdf: '/downloads/MPPT-Government-Proposal.pdf',
-  pptx: '/downloads/MPPT-Government-Proposal.pptx',
+  pdf: '/downloads/Transit-Government-Proposal.pdf',
+  pptx: '/downloads/Transit-Government-Proposal.pptx',
 }
 
 const n = (v: number, d = 0) => v.toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d })
@@ -42,7 +42,7 @@ const FACTS: Record<StateKey, { corp: string; pax: string; paxNote: string; flee
 }
 
 export const SLIDES = [
-  { id: 'introducing', title: 'Introducing MPPT' },
+  { id: 'introducing', title: 'Introducing Transit' },
   { id: 'passenger-experience', title: 'Passenger experience' },
   { id: 'benefits', title: 'Benefits to the corporation' },
   { id: 'revenue', title: 'Revenue model' },
@@ -58,8 +58,8 @@ function Slide({ i, children, foot, cls }: { i: number; children: ReactNode; foo
     <section className={`slide${cls ? ` ${cls}` : ''}`} id={SLIDES[i].id} data-slide={i + 1}>
       <div className="s-top">
         <span className="s-brand">
-          <span className="s-mark">M</span>
-          <span>MPPT</span>
+          <span className="s-mark">T</span>
+          <span>Transit</span>
         </span>
         <span className="s-kick">{SLIDES[i].title}</span>
       </div>
@@ -111,7 +111,7 @@ export function Deck() {
     <div className="deck">
       <header className="bar no-pptx">
         <a href="#introducing" className="bar-brand" onClick={(e) => (e.preventDefault(), go(SLIDES[0].id))}>
-          <span className="s-mark">M</span> MPPT <span className="bar-sub">Government proposal</span>
+          <span className="s-mark">T</span> Transit <span className="bar-sub">Government proposal</span>
         </a>
         <nav className="dots" aria-label="Slides">
           {SLIDES.map((s, k) => (
@@ -131,14 +131,14 @@ export function Deck() {
       </header>
 
       <main className="slides" style={{ zoom: MODE === 'pptx' ? 1 : zoom }}>
-        {/* 1 ─ INTRODUCING MPPT */}
+        {/* 1 ─ INTRODUCING Transit */}
         <Slide i={0} cls="s1" foot="Journeys a day: APSRTC (Apr–Sep 2026), TGSRTC (Apr–Oct 2026), Karnataka four corporations (Nov 2026, reported), Tamil Nadu STUs (Apr–Jul 2026, unaudited)">
           <div className="s1-grid">
             <div className="s1-left">
-              <div className="eyebrow">MPPT · Mobility, Payments &amp; Public Transport · {META.date}</div>
+              <div className="eyebrow">Transit · Proposal for state transport corporations · {META.date}</div>
               <h1>Digital bus travel for passengers. New income for corporations.</h1>
               <p className="lead">
-                MPPT is a digital platform for state bus corporations. Passengers buy tickets and passes and pay on their phone. Corporations gain better visibility and
+                Transit is a digital platform for state bus corporations. Passengers buy tickets and passes and pay on their phone. Corporations gain better visibility and
                 new commercial income, without raising fares.
               </p>
               <div className="po">
@@ -229,19 +229,23 @@ export function Deck() {
                 ).map(([k, c]) => (
                   <figure key={k} className="ph-shot">
                     <div className="ph-frame">
-                      <img src={`/report/screens/demo-app-${k}.png`} alt={`MPPT app design: ${c} (demo data)`} width={780} height={1560} />
+                      <img src={`/report/screens/demo-app-${k}.png`} alt={`Transit app design: ${c} (demo data)`} width={780} height={1560} />
                     </div>
                     <figcaption>{c}</figcaption>
                   </figure>
                 ))}
               </div>
+              <figure className="adv">
+                <img src="/report/screens/advert-sample.png" alt="Sample sponsored advert shown below the QR ticket" width={732} height={180} />
+                <figcaption>Sample advert below the ticket, never over the QR</figcaption>
+              </figure>
             </div>
             <div className="s2-feat">
               {(
                 [
-                  [Nfc, 'Contactless payments', 'Tap a card or phone where machines support it'],
+                  [Nfc, 'Contactless, no physical contact', 'Tap a card or phone. Nothing handed over, where machines support it'],
                   [QrCode, 'QR digital tickets', 'One code, scanned in a second'],
-                  [Wallet, 'Less cash and paper', 'No change or paper ticket where digital payment works'],
+                  [Wallet, 'Less cash and paper', 'No cash, change or paper ticket where digital payment works'],
                   [Smile, 'A hassle-free journey', 'Plan, pay and board from one app'],
                 ] as [LucideIcon, string, string][]
               ).map(([I, t, d]) => (
@@ -293,7 +297,7 @@ export function Deck() {
                 <b>Corporation dashboard</b>
                 <Tag k="prop">Proposed concept · demo data</Tag>
               </div>
-              <img src="/report/screens/demo-dashboard.png" alt="MPPT corporation dashboard concept with demo data" width={1920} height={1080} />
+              <img src="/report/screens/demo-dashboard.png" alt="Transit corporation dashboard concept with demo data" width={1920} height={1080} />
               <figcaption>Concept only: tickets, passes, student cards and advertising income by depot and route. All figures are sample data.</figcaption>
             </figure>
           </div>
@@ -302,9 +306,9 @@ export function Deck() {
         {/* 4 ─ REVENUE */}
         <Slide
           i={3}
-          foot={`Projections from MPPT’s financial model, not actual revenue and not guaranteed. Gross = advertisers’ payments excluding GST; net = gross less 20% (agency, ad technology, refunds). Years count from statewide go-live. Planning case: 10%, 20%, 30% of journeys digital at ₹${n(A.yieldPerJourney.base, 2)} each. Accelerated: ${Math.round(ACCEL.adoption[0] * 100)}% by month ${ACCEL.rampMonths}, ${Math.round(ACCEL.adoption[2] * 100)}% in year 3. Free and concession passes are never counted.`}
+          foot={`Projections from Transit’s financial model, not actual revenue and not guaranteed. Gross = advertisers’ payments excluding GST; net = gross less 20% (agency, ad technology, refunds). Years count from statewide go-live. Year-1 target: ${Math.round(ACCEL.adoption[0] * 100)}% of journeys digital from go-live, ${Math.round(ACCEL.adoption[1] * 100)}% in year 2, ${Math.round(ACCEL.adoption[2] * 100)}% in year 3, at ₹${n(A.yieldPerJourney.base, 2)} each. Planning case: 10%, 20%, 30%. Free and concession passes are never counted.`}
         >
-          <h2>How MPPT generates revenue</h2>
+          <h2>How Transit generates revenue</h2>
           <div className="streams">
             {(
               [
@@ -332,7 +336,7 @@ export function Deck() {
               </div>
               <div className="panel-sub">Of net revenue · subject to agreement</div>
               <div className="split">
-                <DonutChart w={132} parts={[{ name: 'Corporation', value: A.govShare * 100, color: COL.navy }, { name: 'MPPT', value: A.mpptShare * 100, color: COL.sky }]} />
+                <DonutChart w={132} parts={[{ name: 'Corporation', value: A.govShare * 100, color: COL.navy }, { name: 'Transit', value: A.mpptShare * 100, color: COL.sky }]} />
                 <div className="split-k">
                   <div className="split-row">
                     <span className="sw sw-navy" />
@@ -345,7 +349,7 @@ export function Deck() {
                     <span className="sw sw-sky" />
                     <div className="split-t">
                       <b>60%</b>
-                      <span>MPPT</span>
+                      <span>Transit</span>
                     </div>
                   </div>
                 </div>
@@ -369,7 +373,7 @@ export function Deck() {
                 xs={['Year 1', 'Year 2', 'Year 3']}
                 series={[
                   { name: 'Planning case', values: TREND, color: COL.sky },
-                  { name: 'Accelerated target (ambitious)', values: TREND_ACC, color: COL.navy },
+                  { name: 'Year-1 target (ambitious)', values: TREND_ACC, color: COL.navy },
                 ]}
               />
               <div className="tr">
@@ -386,7 +390,7 @@ export function Deck() {
                   <b key={k}>₹{v} Cr</b>
                 ))}
                 <span className="tr-n">
-                  <span className="sw sw-navy" /> Accelerated
+                  <span className="sw sw-navy" /> Year-1 target
                 </span>
                 {TREND_ACC.map((v, k) => (
                   <b key={k}>₹{v} Cr</b>
@@ -396,26 +400,26 @@ export function Deck() {
           </div>
           <div className="flowline">
             <div className="fl-row">
-              <span className="fl-k">Year 3 · planning case</span>
+              <span className="fl-k">Year-1 target</span>
               <span className="fl-v">
-                <b>{cr(Y3.gross)}</b> gross
+                <b>{cr(ACC1.gross)}</b> gross
               </span>
               <span className="fl-a">→</span>
               <span className="fl-v">
-                <b>{cr(Y3.net)}</b> net
+                <b>{cr(ACC1.net)}</b> net
               </span>
               <span className="fl-a">→</span>
               <span className="fl-v">
-                <b>{cr(Y3.gov)}</b> to corporations
+                <b>{cr(ACC1.gov)}</b> to corporations
               </span>
               <span className="fl-v fl-m">
-                <b>{cr(Y3.mpptRevenue)}</b> to MPPT, before its costs
+                <b>{cr(ACC1.mpptRevenue)}</b> to Transit, before its costs
               </span>
             </div>
             <div className="fl-row">
-              <span className="fl-k">Year-3 revenue in year 1?</span>
+              <span className="fl-k">Ambitious, not guaranteed</span>
               <span className="fl-v fl-w">
-                Not as a commitment. Accelerated target: <b>{cr(ACC1.gross)}</b> in year 1 ({Math.round(Y31.shareOfTarget * 100)}% of {cr(Y31.target)}), reaching {cr(Y3.gross)} in year 2. The full {cr(Y31.target)} in year 1 would also need ₹{n(Y31.yieldNeeded, 2)} per digital journey, not ₹{n(A.yieldPerJourney.base, 2)}: unproven.
+                The year-3 planning level, earned in year 1. It needs {Math.round(ACCEL.adoption[0] * 100)}% of journeys digital from go-live ({n(Y31.digitalNeededLakh)} lakh a day). The planning case reaches <b>{cr(TREND[0])}</b> in year 1 and {cr(Y3.gross)} in year 3.
               </span>
             </div>
           </div>
@@ -561,14 +565,14 @@ export function Deck() {
               <p className="ask-p">A discussion with APSRTC and TGSRTC to evaluate a pilot in Visakhapatnam and Hyderabad.</p>
               <div className="ask-s">
                 <Ic i={IndianRupee} size={16} />
-                <span>Proposed: build funded by MPPT, partners or eligible CSR</span>
+                <span>Proposed: build funded by Transit, partners or eligible CSR</span>
               </div>
             </div>
           </div>
         </Slide>
       </main>
       <footer className="deck-foot no-pptx">
-        <Building2 size={16} aria-hidden="true" /> MPPT · Proposal for discussion · {META.date}. Figures are projections from MPPT’s financial model unless marked official or reported.
+        <Building2 size={16} aria-hidden="true" /> Transit · Proposal for discussion · {META.date}. Figures are projections from Transit’s financial model unless marked official or reported.
       </footer>
     </div>
   )

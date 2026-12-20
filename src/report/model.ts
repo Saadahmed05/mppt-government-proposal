@@ -1,5 +1,5 @@
 /**
- * MPPT four-state financial model. Single source of every projected number in
+ * Transit four-state financial model. Single source of every projected number in
  * the web report, PDF, Markdown report and Excel workbook (the workbook
  * rebuilds these formulas and scripts/report/verify-xlsx.py checks they match).
  *
@@ -34,7 +34,7 @@ export const STATE_KEYS: StateKey[] = ['AP', 'TG', 'KA', 'TN']
 
 // ── Assumptions (editable in the workbook's Assumptions sheet) ──
 export const A = {
-  adoption: [0.1, 0.2, 0.3], // A-01 share of daily journeys made with an MPPT digital ticket or pass screen, years 1–3
+  adoption: [0.1, 0.2, 0.3], // A-01 share of daily journeys made with an Transit digital ticket or pass screen, years 1–3
   yieldPerJourney: { conservative: 0.25, base: 0.5, optimistic: 1.0 } as Record<ScenarioKey, number>, // A-02 ₹ ad revenue per digital journey
   adSlotsPerJourney: 2.5, // A-03 ad slots shown per digital journey (booking, ride, inspection)
   daysPerYear: 365, // A-04
@@ -65,7 +65,7 @@ export const A = {
 export const DEDUCTION_RATE = A.agencyCommission + A.adTechCost + A.refundsMakeGoods
 
 export const ASSUMPTIONS: Assumption[] = [
-  { id: 'A-01', name: 'Digital adoption: share of daily journeys made with an MPPT digital ticket, pass or ticket screen (years 1, 2, 3 after statewide go-live)', value: A.adoption, unit: 'share', basis: 'No corporation app-usage data covers this. Year 3 = 30%, the target used in the AP and TG decks. Tamil Nadu already reports 10–31% digital transactions (TN-16).', kind: 'Assumption' },
+  { id: 'A-01', name: 'Digital adoption: share of daily journeys made with an Transit digital ticket, pass or ticket screen (years 1, 2, 3 after statewide go-live)', value: A.adoption, unit: 'share', basis: 'No corporation app-usage data covers this. Year 3 = 30%, the target used in the AP and TG decks. Tamil Nadu already reports 10–31% digital transactions (TN-16).', kind: 'Assumption' },
   { id: 'A-02', name: 'Advertising revenue per digital journey (yield)', value: A.yieldPerJourney, unit: '₹ per digital journey', basis: 'The 25 paise / 50 paise / ₹1 tiers used in the AP and TG decks. Equivalent to ₹100 / ₹200 / ₹400 per 1,000 ad slots at 2.5 slots per journey (compare AP-74: ₹120–180 general mobile display, ₹200–400 premium). To be measured in the pilots.', kind: 'Assumption' },
   { id: 'A-03', name: 'Ad slots shown per digital journey', value: A.adSlotsPerJourney, unit: 'slots', basis: 'Booking, ride and inspection screens (AP deck).', kind: 'Assumption' },
   { id: 'A-04', name: 'Days per year', value: A.daysPerYear, unit: 'days', basis: 'Daily averages held for a full year.', kind: 'Assumption' },
@@ -74,7 +74,7 @@ export const ASSUMPTIONS: Assumption[] = [
   { id: 'A-07', name: 'Refunds, make-goods and bad debt', value: A.refundsMakeGoods, unit: 'share of gross', basis: 'Allowance for under-delivered campaigns.', kind: 'Assumption' },
   { id: 'A-08', name: 'GST on advertising (charged on top; pass-through)', value: A.gstRate, unit: 'rate', basis: 'TAX-01. Collected from advertisers and paid to government; never counted as revenue.', kind: 'Assumption' },
   { id: 'P-01', name: 'Government / corporation share of net distributable commercial revenue', value: A.govShare, unit: 'share (up to)', basis: 'Proposed commercial term; not agreed or signed.', kind: 'Proposed commercial term' },
-  { id: 'P-02', name: 'MPPT share of net distributable commercial revenue', value: A.mpptShare, unit: 'share', basis: 'Proposed commercial term; not agreed or signed.', kind: 'Proposed commercial term' },
+  { id: 'P-02', name: 'Transit share of net distributable commercial revenue', value: A.mpptShare, unit: 'share', basis: 'Proposed commercial term; not agreed or signed.', kind: 'Proposed commercial term' },
   { id: 'A-09', name: 'Journeys per rider per day', value: A.tripsPerRider, unit: 'journeys', basis: 'Outbound and return (TG model A-03).', kind: 'Assumption' },
   { id: 'A-10', name: 'Daily ÷ monthly active users', value: A.dauToMau, unit: 'ratio', basis: 'Commuter apps are used on most working days (TG model A-13).', kind: 'Assumption' },
   { id: 'A-11', name: 'Cloud, maps and OTP cost per monthly active user', value: A.cloudPerMauMonth, unit: '₹ per MAU per month', basis: 'Cloud ₹1.50 + maps ₹0.30 + SMS OTP ₹0.10 (TG model A-28 to A-30).', kind: 'Assumption' },
@@ -86,8 +86,8 @@ export const ASSUMPTIONS: Assumption[] = [
   { id: 'A-17', name: 'Per-state passenger customer support', value: A.stateSupportCr, unit: '₹ crore per state per year', basis: 'Helpdesk in the state language.', kind: 'Assumption' },
   { id: 'A-18', name: 'Per-state marketing and passenger onboarding', value: A.stateMarketingCr, unit: '₹ crore per state per year', basis: 'Digital, campus and depot activation (TG model A-53 to A-57).', kind: 'Assumption' },
   { id: 'A-19', name: 'Per-state advertiser sales team', value: A.stateSalesCr, unit: '₹ crore per state per year', basis: 'Local and national brand sales.', kind: 'Assumption' },
-  { id: 'A-20', name: 'Corporate income tax on MPPT profit', value: A.taxRate, unit: 'rate', basis: 'TAX-02 (s.115BAA). Applied only to positive profit.', kind: 'Assumption' },
-  { id: 'A-21', name: 'One-time platform build and two pilots (year 0)', value: A.upfrontCr, unit: '₹ crore', basis: 'Platform ₹1.5 crore + ₹0.5 crore per pilot. Funded by MPPT, partners or eligible CSR; not charged to the corporation.', kind: 'Assumption' },
+  { id: 'A-20', name: 'Corporate income tax on Transit profit', value: A.taxRate, unit: 'rate', basis: 'TAX-02 (s.115BAA). Applied only to positive profit.', kind: 'Assumption' },
+  { id: 'A-21', name: 'One-time platform build and two pilots (year 0)', value: A.upfrontCr, unit: '₹ crore', basis: 'Platform ₹1.5 crore + ₹0.5 crore per pilot. Funded by Transit, partners or eligible CSR; not charged to the corporation.', kind: 'Assumption' },
   { id: 'A-22', name: 'Incremental new paid student passes', value: A.incrementalPaidPasses, unit: 'passes per month', basis: 'No verified baseline. Existing free and concession passes are not new revenue. Set to 0 until the corporation shares pass data.', kind: 'Assumption' },
   { id: 'A-23', name: 'Other eligible pass transactions (incremental)', value: A.otherPassRevenueCr, unit: '₹ crore per year', basis: 'Moving existing pass sales online changes the channel, not the revenue.', kind: 'Assumption' },
   { id: 'A-24', name: 'Commercial partnerships outside advertising', value: A.partnershipsCr, unit: '₹ crore per year', basis: 'None secured. Sponsored campaigns and offers are inside the A-02 yield, so they are not added again.', kind: 'Assumption' },
@@ -112,7 +112,7 @@ export const split = (gross: number): Split => {
   const net = gross - deductions
   return { gross, gst: gross * A.gstRate, deductions, net, gov: net * A.govShare, mppt: net * A.mpptShare }
 }
-/** Alternative basis: the 40% is taken from gross, and MPPT bears all deductions. */
+/** Alternative basis: the 40% is taken from gross, and Transit bears all deductions. */
 export const splitOnGross = (gross: number) => {
   const gov = gross * A.govShare
   return { gov, mppt: gross - gov - gross * DEDUCTION_RATE }
@@ -126,7 +126,7 @@ export interface Opex {
   sharedAllocated: number
   total: number
 }
-/** MPPT operating expenses for one state, given its average digital journeys a day (lakh) and gross collections (₹ crore). */
+/** Transit operating expenses for one state, given its average digital journeys a day (lakh) and gross collections (₹ crore). */
 export const opexForDigital = (digitalLakh: number, gross: number): Opex => {
   const dj = digitalLakh * 1e5
   const mau = dj / A.tripsPerRider / A.dauToMau
@@ -137,7 +137,7 @@ export const opexForDigital = (digitalLakh: number, gross: number): Opex => {
   const sharedAllocated = (A.coreEngineeringCr + A.sharedOpsCr) / STATE_KEYS.length
   return { cloud, email, gateway, stateFixed, sharedAllocated, total: cloud + email + gateway + stateFixed + sharedAllocated }
 }
-/** MPPT operating expenses for one state in a year (shared costs split equally across the four states). */
+/** Transit operating expenses for one state in a year (shared costs split equally across the four states). */
 export const opexCr = (journeysLakh: number, year: number, s: ScenarioKey): Opex =>
   opexForDigital(digitalJourneysLakh(journeysLakh, year), grossCr(journeysLakh, year, s))
 
@@ -179,7 +179,7 @@ export const consolidated = (year: number, s: ScenarioKey) => sumPnl(STATE_KEYS.
 
 export const TOTAL_JOURNEYS_LAKH = STATE_KEYS.reduce((a, k) => a + STATES[k].journeysLakh, 0)
 
-/** Yield per digital journey at which the consolidated MPPT operating profit is zero in a given year. */
+/** Yield per digital journey at which the consolidated Transit operating profit is zero in a given year. */
 export const breakEvenYield = (year: number) => {
   const dj = TOTAL_JOURNEYS_LAKH * A.adoption[year - 1] * 1e5 * A.daysPerYear
   const fixedAndUsage = STATE_KEYS.reduce((acc, k) => {
@@ -190,14 +190,14 @@ export const breakEvenYield = (year: number) => {
   return (fixedAndUsage * 1e7) / (dj * perRupeeOfGross)
 }
 
-/** Cumulative MPPT cash after the one-time investment, years 0–3 (after tax). */
+/** Cumulative Transit cash after the one-time investment, years 0–3 (after tax). */
 export const cumulativeCash = (s: ScenarioKey) => {
   const out = [-A.upfrontCr]
   for (const y of YEARS) out.push(out[out.length - 1] + consolidated(y, s).profitAfterTax)
   return out
 }
 
-/** Sensitivity: consolidated year-3 MPPT operating profit for adoption × yield. */
+/** Sensitivity: consolidated year-3 Transit operating profit for adoption × yield. */
 export const SENS_ADOPTION = [0.1, 0.2, 0.3, 0.4]
 export const SENS_YIELD = [0.1, 0.25, 0.5, 1.0]
 export const sensitivity = () =>
@@ -255,13 +255,13 @@ export const perLakhGross = (s: ScenarioKey) => grossCr(1, 3, s)
 // happens if adoption ramps linearly to a cap within the first six months (heavy onboarding at depots,
 // campuses and ticket counters), then holds. Calendar-year revenue will be lower, because pilots come first.
 export const ACCEL = {
-  rampMonths: 6, // R-01 months from go-live to the adoption cap
-  adoption: [0.3, 0.3, 0.4], // R-02 adoption cap in year 1 (reached in month 6), year 2 and year 3
+  rampMonths: 0, // R-01 months from go-live to the adoption cap (0 = reached on day one: the year-3 planning level in year 1)
+  adoption: [0.3, 0.35, 0.4], // R-02 adoption in year 1 (the planning-case year-3 level), year 2 and year 3
 }
 /** Average adoption over year 1: linear ramp to the cap, then flat. */
 export const accelAdoptionY1 = () => {
   let sum = 0
-  for (let m = 1; m <= 12; m++) sum += Math.min(ACCEL.adoption[0], (ACCEL.adoption[0] * m) / ACCEL.rampMonths)
+  for (let m = 1; m <= 12; m++) sum += ACCEL.rampMonths > 0 ? Math.min(ACCEL.adoption[0], (ACCEL.adoption[0] * m) / ACCEL.rampMonths) : ACCEL.adoption[0]
   return sum / 12
 }
 export const accelAdoption = (year: number) => (year === 1 ? accelAdoptionY1() : ACCEL.adoption[year - 1])

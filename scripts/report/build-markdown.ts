@@ -10,12 +10,12 @@ import { ASSUMPTIONS } from '../../src/report/model'
 const BASE = process.env.REPORT_BASE ?? 'https://transit-andhra-pradesh.vercel.app'
 const esc = (s: string) => s.replace(/\|/g, '\\|').replace(/\n/g, ' ')
 const DIAGRAM_TEXT: Record<string, string> = {
-  flow: 'Passenger → MPPT application → Backend & APIs → Corporation systems → Dashboards → Insights & revenue',
-  architecture: 'Passenger → MPPT application → Backend & APIs → Corporation systems → Dashboards → Insights & revenue',
+  flow: 'Passenger → Transit application → Backend & APIs → Corporation systems → Dashboards → Insights & revenue',
+  architecture: 'Passenger → Transit application → Backend & APIs → Corporation systems → Dashboards → Insights & revenue',
   studentCard: 'Apply → Verify (institution) → Approve (corporation) → Issue (QR / NFC) → Board (scan or tap) → Record → Renew',
-  scale: 'Corporation tenants (APSRTC · TGSRTC · Karnataka corporations · Tamil Nadu STUs) → integration adapters → shared MPPT core → security & compliance',
+  scale: 'Corporation tenants (APSRTC · TGSRTC · Karnataka corporations · Tamil Nadu STUs) → integration adapters → shared Transit core → security & compliance',
   roadmap: '1 Discovery (4–6 weeks) → 2 Development & integration (8–10 weeks) → 3 Controlled launch (60–90 days) → 4 Evaluation (4 weeks) → 5 Expansion (from month 7–9) — all proposed',
-  split: '₹100 gross (+ ₹18 GST pass-through) → ₹20 deductions → ₹80 net → ₹32 government (40%) + ₹48 MPPT (60%)',
+  split: '₹100 gross (+ ₹18 GST pass-through) → ₹20 deductions → ₹80 net → ₹32 government (40%) + ₹48 Transit (60%)',
   crowd: 'Level 1 corporation data → Level 2 ticket integration → Level 3 GPS → Level 4 real-time feeds → Level 5 door counters (live occupancy)',
 }
 
