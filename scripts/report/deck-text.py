@@ -16,7 +16,8 @@ for s in Presentation(pptx).slides:
         if sh.has_chart and sh.chart.chart_type is not None and 'DOUGHNUT' not in str(sh.chart.chart_type):
             ch = sh.chart
             parts += [str(c) for c in ch.plots[0].categories]
-            parts += [f'{v:g}' for se in ch.series for v in se.values]
+            if 'LINE' not in str(ch.chart_type):  # line charts carry no data labels; their values are shown as text beside them
+                parts += [f'₹{v:g}' for se in ch.series for v in se.values]
     slides.append(norm(' '.join(parts)))
 pages = [norm(p.extract_text()) for p in PdfReader(pdf).pages]
 sys.stdout.reconfigure(encoding='utf-8')

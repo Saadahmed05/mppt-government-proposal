@@ -793,6 +793,18 @@ _Formula: 211.58 lakh journeys/day (TN-03) × adoption (A-01) × yield (A-02) ×
 | Karnataka | ₹34.16 Cr | ₹68.32 Cr | ₹136.65 Cr |
 | Tamil Nadu | ₹57.92 Cr | ₹115.84 Cr | ₹231.68 Cr |
 
+> **Can the year-3 revenue be earned in year 1?.** Not as a commitment. The planning-case year-3 gross is ₹242.09 Cr (30% of 442.17 lakh daily journeys digital, at ₹0.50 each). Earning it in year 1 would need about 133 lakh digital journeys a day from day one in all four states. An accelerated target (adoption ramping to 30% within 6 months of go-live) reaches ₹191.65 Cr in year 1, 79% of the target. The full amount would also need ₹0.63 per digital journey instead of ₹0.50, which no evidence supports yet. Pilots must run first, so calendar-year revenue will be lower. This is an ambitious target, not guaranteed revenue.
+
+**Revised trajectory: planning case versus accelerated target (base yield, gross collections excl. GST)**
+
+| Year | Planning case: adoption | Planning case: gross | Accelerated: adoption | Accelerated: gross | Accelerated: government (40% of net) | Accelerated: MPPT (60% of net) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Year 1 | 10% | ₹80.70 Cr | 23.7% | ₹191.65 Cr | ₹61.33 Cr | ₹91.99 Cr |
+| Year 2 | 20% | ₹161.39 Cr | 30.0% | ₹242.09 Cr | ₹77.47 Cr | ₹116.20 Cr |
+| Year 3 | 30% | ₹242.09 Cr | 40.0% | ₹322.78 Cr | ₹103.29 Cr | ₹154.94 Cr |
+
+_Same basis as the planning case: year 1 is the first 12 months after statewide go-live. Accelerated adoption ramps linearly to its cap within six months, then holds; year 3 assumes 40%. Yield, deductions, shares and costs are unchanged. Workbook sheet: Accelerated Rollout._
+
 Check against the AP deck: Andhra Pradesh year 3 gross is ₹12.23 Cr / ₹24.45 Cr / ₹48.90 Cr, the same figures as the AP presentation (slide 6).
 
 ## 22. MPPT profitability and operating expenses

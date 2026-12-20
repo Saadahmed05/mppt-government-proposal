@@ -1,5 +1,5 @@
 /**
- * Transit government proposal — 6 presentation slides (16:9, 1280 × 720 design canvas).
+ * MPPT government proposal — 6 presentation slides (16:9, 1280 × 720 design canvas).
  *
  * One source for three outputs:
  *  - the web presentation at /government-proposal (this component);
@@ -10,27 +10,28 @@
  */
 import { useEffect, useState, type ReactNode } from 'react'
 import {
-  Bell, Building2, ChartColumn, CircleCheck, Eye, FileX, FlaskConical, GraduationCap, Handshake, HeartHandshake, IndianRupee, LayoutDashboard,
-  Link2, MapPin, Megaphone, QrCode, Route, School, Search, Settings2, Smartphone, Smile, Sparkles, Store, Ticket, TrendingUp, Users, Workflow,
+  Building2, ChartColumn, CircleCheck, Eye, FileX, FlaskConical, GraduationCap, Handshake, HeartHandshake, IndianRupee,
+  Link2, MapPin, Megaphone, Nfc, QrCode, School, Search, Settings2, Smartphone, Smile, Sparkles, Store, TrendingUp, Users, Wallet, Workflow,
   type LucideIcon,
 } from 'lucide-react'
-import { A, STATES, STATE_KEYS, TOTAL_JOURNEYS_LAKH, consolidated, grossCr, type StateKey } from '../model'
+import { A, ACCEL, STATES, STATE_KEYS, TOTAL_JOURNEYS_LAKH, accelConsolidated, consolidated, grossCr, yearThreeInYearOne, type StateKey } from '../model'
 import { BarChart, DonutChart, LineChart, COL } from './charts'
 
 const MODE = typeof window === 'undefined' ? '' : new URLSearchParams(window.location.search).has('pptx') ? 'pptx' : ''
 export const META = {
-  title: 'Transit — Digital Public Transport Proposal',
+  title: 'MPPT — Mobility, Payments & Public Transport',
   date: 'December 2026',
-  pdf: '/downloads/Transit-Government-Proposal.pdf',
-  pptx: '/downloads/Transit-Government-Proposal.pptx',
+  pdf: '/downloads/MPPT-Government-Proposal.pdf',
+  pptx: '/downloads/MPPT-Government-Proposal.pptx',
 }
 
 const n = (v: number, d = 0) => v.toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d })
 const cr = (v: number) => `₹${n(v)} Cr`
 const Y3 = consolidated(3, 'base')
 const TREND = [1, 2, 3].map((y) => Math.round(consolidated(y, 'base').gross))
-const Y3_LOW = consolidated(3, 'conservative').gross
-const Y3_HIGH = consolidated(3, 'optimistic').gross
+const TREND_ACC = [1, 2, 3].map((y) => Math.round(accelConsolidated(y, 'base').gross))
+const ACC1 = accelConsolidated(1, 'base')
+const Y31 = yearThreeInYearOne()
 const BY_STATE = STATE_KEYS.map((k) => ({ label: STATES[k].name, value: Math.round(grossCr(STATES[k].journeysLakh, 3, 'base')) }))
 
 const FACTS: Record<StateKey, { corp: string; pax: string; paxNote: string; fleet: string; fleetNote: string; depots: string; depotsNote: string }> = {
@@ -41,10 +42,10 @@ const FACTS: Record<StateKey, { corp: string; pax: string; paxNote: string; flee
 }
 
 export const SLIDES = [
-  { id: 'introducing', title: 'Introducing Transit' },
-  { id: 'how-it-works', title: 'How Transit works' },
+  { id: 'introducing', title: 'Introducing MPPT' },
+  { id: 'passenger-experience', title: 'Passenger experience' },
   { id: 'benefits', title: 'Benefits to the corporation' },
-  { id: 'revenue', title: 'Commercial revenue model' },
+  { id: 'revenue', title: 'Revenue model' },
   { id: 'opportunity', title: 'Four-state opportunity' },
   { id: 'pilots', title: 'Proposed pilots and next steps' },
 ]
@@ -57,8 +58,8 @@ function Slide({ i, children, foot, cls }: { i: number; children: ReactNode; foo
     <section className={`slide${cls ? ` ${cls}` : ''}`} id={SLIDES[i].id} data-slide={i + 1}>
       <div className="s-top">
         <span className="s-brand">
-          <span className="s-mark">T</span>
-          <span>Transit</span>
+          <span className="s-mark">M</span>
+          <span>MPPT</span>
         </span>
         <span className="s-kick">{SLIDES[i].title}</span>
       </div>
@@ -110,7 +111,7 @@ export function Deck() {
     <div className="deck">
       <header className="bar no-pptx">
         <a href="#introducing" className="bar-brand" onClick={(e) => (e.preventDefault(), go(SLIDES[0].id))}>
-          <span className="s-mark">T</span> Transit <span className="bar-sub">Government proposal</span>
+          <span className="s-mark">M</span> MPPT <span className="bar-sub">Government proposal</span>
         </a>
         <nav className="dots" aria-label="Slides">
           {SLIDES.map((s, k) => (
@@ -130,15 +131,15 @@ export function Deck() {
       </header>
 
       <main className="slides" style={{ zoom: MODE === 'pptx' ? 1 : zoom }}>
-        {/* 1 ─ INTRODUCING Transit */}
+        {/* 1 ─ INTRODUCING MPPT */}
         <Slide i={0} cls="s1" foot="Journeys a day: APSRTC (Apr–Sep 2026), TGSRTC (Apr–Oct 2026), Karnataka four corporations (Nov 2026, reported), Tamil Nadu STUs (Apr–Jul 2026, unaudited)">
           <div className="s1-grid">
             <div className="s1-left">
-              <div className="eyebrow">Proposal for state transport corporations · {META.date}</div>
+              <div className="eyebrow">MPPT · Mobility, Payments &amp; Public Transport · {META.date}</div>
               <h1>Digital bus travel for passengers. New income for corporations.</h1>
               <p className="lead">
-                Transit is a passenger app and data platform for state bus corporations. Passengers get tickets, passes and student cards on their phone. Corporations gain better
-                visibility and advertising income — without raising fares.
+                MPPT is a digital platform for state bus corporations. Passengers buy tickets and passes and pay on their phone. Corporations gain better visibility and
+                new commercial income, without raising fares.
               </p>
               <div className="po">
                 <div className="po-card">
@@ -164,7 +165,7 @@ export function Deck() {
             <div className="s1-right">
               <figure className="shot">
                 <img className="wide" src="/report/screens/ap-01-cover-top.jpg" alt="Our Andhra Pradesh proposal website" width={1600} height={700} />
-                <figcaption>Live today: our Andhra Pradesh proposal website. The passenger app is proposed.</figcaption>
+                <figcaption>Live today: our Andhra Pradesh proposal website. The passenger app and payments are proposed, not yet built.</figcaption>
               </figure>
               <div className="lbl">Target states</div>
               <div className="chips">
@@ -195,58 +196,53 @@ export function Deck() {
           </div>
         </Slide>
 
-        {/* 2 ─ HOW Transit WORKS */}
-        <Slide i={1} foot="App screens are a design preview with demo data (sample routes D-xx, sample fares and adverts). The app will be built for the pilots and connected to the corporation’s ticketing.">
-          <h2>How Transit works</h2>
-          <div className="journey">
-            {(
-              [
-                [Smartphone, 'Sign up', 'Mobile number and OTP'],
-                [Route, 'Plan the trip', 'Routes and timings'],
-                [Ticket, 'Ticket or pass', 'Via the corporation’s system'],
-                [QrCode, 'Board', 'QR or card tap, where supported'],
-                [Bell, 'Stay informed', 'Alerts and renewals'],
-              ] as [LucideIcon, string, string][]
-            ).map(([I, t, d], k) => (
-              <div key={t} className="j-step">
-                <span className="j-dot">
-                  <Ic i={I} size={24} />
-                </span>
-                {k < 4 && <span className="j-line" />}
-                <b className="j-t">
-                  {k + 1}. {t}
-                </b>
-                <span className="j-d">{d}</span>
+        {/* 2 ─ PASSENGER EXPERIENCE */}
+        <Slide
+          i={1}
+          foot="Illustration for explanation. App screens are a design preview with demo data (sample routes, fares and adverts): no passenger app is live yet. Contactless and QR payments work only where the corporation’s machines and payment partners support them."
+        >
+          <h2>Easy, contactless travel for every passenger</h2>
+          <div className="s2x">
+            <div className="s2-left">
+              <figure className="photo">
+                <img src="/images/commuters-boarding.jpg" alt="Women, students and a senior citizen boarding a city bus" width={1200} height={896} />
+              </figure>
+              <figure className="people">
+                <img src="/report/passengers.png" alt="Illustration: a child, a student, a woman and a senior citizen with phones" width={880} height={340} />
+              </figure>
+              <div className="who">
+                {['Children', 'Students', 'Women', 'Seniors'].map((t) => (
+                  <span key={t}>{t}</span>
+                ))}
               </div>
-            ))}
-          </div>
-          <div className="s2-grid">
-            <div className="phones">
-              {(
-                [
-                  ['home', 'Home and trip search'],
-                  ['ticket', 'QR ticket, advert below'],
-                  ['student', 'Student travel card'],
-                ] as [string, string][]
-              ).map(([k, c]) => (
-                <figure key={k} className="ph-shot">
-                  <div className="ph-frame">
-                    <img src={`/report/screens/demo-app-${k}.png`} alt={`Transit app design: ${c} (demo data)`} width={780} height={1560} />
-                  </div>
-                  <figcaption>{c}</figcaption>
-                </figure>
-              ))}
             </div>
-            <div className="pillars">
+            <div className="s2-phones">
               <div className="pv">
                 <Tag k="prop">Design preview · demo data</Tag>
               </div>
+              <div className="phones2">
+                {(
+                  [
+                    ['ticket', 'QR ticket with a sponsored advert'],
+                    ['home', 'Plan, buy and pay'],
+                  ] as [string, string][]
+                ).map(([k, c]) => (
+                  <figure key={k} className="ph-shot">
+                    <div className="ph-frame">
+                      <img src={`/report/screens/demo-app-${k}.png`} alt={`MPPT app design: ${c} (demo data)`} width={780} height={1560} />
+                    </div>
+                    <figcaption>{c}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+            <div className="s2-feat">
               {(
                 [
-                  [Smartphone, 'Passenger app', 'Android, iPhone, web · local languages'],
-                  [QrCode, 'Digital tickets and QR', 'Contactless where machines support it'],
-                  [GraduationCap, 'Students and institutions', 'Student cards via schools and colleges'],
-                  [LayoutDashboard, 'Corporation dashboard', 'Usage, passes and ad income'],
+                  [Nfc, 'Contactless payments', 'Tap a card or phone where machines support it'],
+                  [QrCode, 'QR digital tickets', 'One code, scanned in a second'],
+                  [Wallet, 'Less cash and paper', 'No change or paper ticket where digital payment works'],
+                  [Smile, 'A hassle-free journey', 'Plan, pay and board from one app'],
                 ] as [LucideIcon, string, string][]
               ).map(([I, t, d]) => (
                 <div key={t} className="pillar">
@@ -259,12 +255,15 @@ export function Deck() {
                   </div>
                 </div>
               ))}
+              <figure className="scan">
+                <img src="/images/conductor-qr-scan.jpg" alt="A passenger shows a QR ticket on a phone to a conductor’s scanner" width={1200} height={896} />
+              </figure>
             </div>
           </div>
         </Slide>
 
         {/* 3 ─ BENEFITS */}
-        <Slide i={2} foot="Benefits are expected outcomes to be measured in the pilot. The dashboard is a design preview with demo data: nothing shown is live data.">
+        <Slide i={2} foot="Benefits are expected outcomes to be measured in the pilot, not results. The dashboard is a proposed concept with demo data: it is not built yet and nothing shown is live data.">
           <h2>What the transport corporation gains</h2>
           <div className="s3-grid">
             <div className="benefits">
@@ -292,10 +291,10 @@ export function Deck() {
             <figure className="dash-shot">
               <div className="dash-cap">
                 <b>Corporation dashboard</b>
-                <Tag k="prop">Design preview · demo data</Tag>
+                <Tag k="prop">Proposed concept · demo data</Tag>
               </div>
-              <img src="/report/screens/demo-dashboard.png" alt="Transit corporation dashboard design with demo data" width={1920} height={1080} />
-              <figcaption>Tickets, passes, student cards and advertising income by depot and route — figures are sample data.</figcaption>
+              <img src="/report/screens/demo-dashboard.png" alt="MPPT corporation dashboard concept with demo data" width={1920} height={1080} />
+              <figcaption>Concept only: tickets, passes, student cards and advertising income by depot and route. All figures are sample data.</figcaption>
             </figure>
           </div>
         </Slide>
@@ -303,22 +302,24 @@ export function Deck() {
         {/* 4 ─ REVENUE */}
         <Slide
           i={3}
-          foot={`Projections from Transit's financial model, not actual revenue. Base case in year 3: ${Math.round(A.adoption[2] * 100)}% of journeys digital and ₹${n(A.yieldPerJourney.base, 2)} of advertising per digital journey. Existing free and concession passes are never counted.`}
+          foot={`Projections from MPPT’s financial model, not actual revenue and not guaranteed. Gross = advertisers’ payments excluding GST; net = gross less 20% (agency, ad technology, refunds). Years count from statewide go-live. Planning case: 10%, 20%, 30% of journeys digital at ₹${n(A.yieldPerJourney.base, 2)} each. Accelerated: ${Math.round(ACCEL.adoption[0] * 100)}% by month ${ACCEL.rampMonths}, ${Math.round(ACCEL.adoption[2] * 100)}% in year 3. Free and concession passes are never counted.`}
         >
-          <h2>How Transit generates revenue</h2>
+          <h2>How MPPT generates revenue</h2>
           <div className="streams">
             {(
               [
                 [Megaphone, 'In-app advertising'],
-                [Sparkles, 'Sponsored placements and brand campaigns'],
+                [Sparkles, 'Sponsored placements'],
+                [Sparkles, 'Brand campaigns'],
                 [Store, 'Local business promotions'],
                 [School, 'Educational institution partnerships'],
-                [GraduationCap, 'New student passes and paid services*'],
+                [GraduationCap, 'Student passes and other new paid services*'],
+                [Handshake, 'Additional commercial partnerships'],
               ] as [LucideIcon, string][]
-            ).map(([I, t]) => (
-              <div key={t} className="stream">
+            ).map(([I, t], k) => (
+              <div key={k} className="stream">
                 <span className="ic-tile">
-                  <Ic i={I} />
+                  <Ic i={I} size={20} />
                 </span>
                 <span className="stream-t">{t}</span>
               </div>
@@ -329,8 +330,9 @@ export function Deck() {
               <div className="panel-h">
                 Proposed revenue share <Tag k="prop">Proposed</Tag>
               </div>
+              <div className="panel-sub">Of net revenue · subject to agreement</div>
               <div className="split">
-                <DonutChart w={160} parts={[{ name: 'Corporation', value: A.govShare * 100, color: COL.navy }, { name: 'Transit', value: A.mpptShare * 100, color: COL.sky }]} />
+                <DonutChart w={132} parts={[{ name: 'Corporation', value: A.govShare * 100, color: COL.navy }, { name: 'MPPT', value: A.mpptShare * 100, color: COL.sky }]} />
                 <div className="split-k">
                   <div className="split-row">
                     <span className="sw sw-navy" />
@@ -343,47 +345,79 @@ export function Deck() {
                     <span className="sw sw-sky" />
                     <div className="split-t">
                       <b>60%</b>
-                      <span>Transit</span>
+                      <span>MPPT</span>
                     </div>
                   </div>
                 </div>
               </div>
-              <p className="panel-note">Share of net advertising revenue (after GST, agency and ad-tech costs). Basis subject to contract.</p>
             </div>
             <div className="panel">
               <div className="panel-h">
-                Revenue potential by state <Tag k="proj">Projection</Tag>
+                Opportunity by state <Tag k="proj">Projection</Tag>
               </div>
-              <div className="panel-sub">Year 3, base case · ₹ crore a year</div>
-              <BarChart w={330} h={196} items={BY_STATE} />
+              <div className="panel-sub">Year 3, planning case · gross ₹ crore a year</div>
+              <BarChart w={330} h={172} items={BY_STATE} />
             </div>
             <div className="panel">
               <div className="panel-h">
-                Four-state trend <Tag k="proj">Projection</Tag>
+                Revenue trajectory <Tag k="proj">Projection</Tag>
               </div>
-              <div className="panel-sub">Base case, all four states · ₹ crore a year</div>
-              <LineChart w={330} h={196} xs={['Year 1', 'Year 2', 'Year 3']} values={TREND} />
-              <p className="panel-note">
-                Year-3 range: {cr(Y3_LOW)} (conservative) to {cr(Y3_HIGH)} (optimistic)
-              </p>
+              <div className="panel-sub">All four states · gross ₹ crore a year</div>
+              <LineChart
+                w={330}
+                h={112}
+                xs={['Year 1', 'Year 2', 'Year 3']}
+                series={[
+                  { name: 'Planning case', values: TREND, color: COL.sky },
+                  { name: 'Accelerated target (ambitious)', values: TREND_ACC, color: COL.navy },
+                ]}
+              />
+              <div className="tr">
+                <span className="tr-h" />
+                {['Year 1', 'Year 2', 'Year 3'].map((y) => (
+                  <span key={y} className="tr-h">
+                    {y}
+                  </span>
+                ))}
+                <span className="tr-n">
+                  <span className="sw sw-sky" /> Planning case
+                </span>
+                {TREND.map((v, k) => (
+                  <b key={k}>₹{v} Cr</b>
+                ))}
+                <span className="tr-n">
+                  <span className="sw sw-navy" /> Accelerated
+                </span>
+                {TREND_ACC.map((v, k) => (
+                  <b key={k}>₹{v} Cr</b>
+                ))}
+              </div>
             </div>
           </div>
           <div className="flowline">
-            <span className="fl-k">Year 3, base case</span>
-            <span className="fl-v">
-              <b>{cr(Y3.gross)}</b> advertising revenue
-            </span>
-            <span className="fl-a">→</span>
-            <span className="fl-v">
-              <b>{cr(Y3.net)}</b> net
-            </span>
-            <span className="fl-a">→</span>
-            <span className="fl-v">
-              <b>{cr(Y3.gov)}</b> to corporations
-            </span>
-            <span className="fl-v fl-m">
-              <b>{cr(Y3.mpptRevenue)}</b> to Transit, before its costs
-            </span>
+            <div className="fl-row">
+              <span className="fl-k">Year 3 · planning case</span>
+              <span className="fl-v">
+                <b>{cr(Y3.gross)}</b> gross
+              </span>
+              <span className="fl-a">→</span>
+              <span className="fl-v">
+                <b>{cr(Y3.net)}</b> net
+              </span>
+              <span className="fl-a">→</span>
+              <span className="fl-v">
+                <b>{cr(Y3.gov)}</b> to corporations
+              </span>
+              <span className="fl-v fl-m">
+                <b>{cr(Y3.mpptRevenue)}</b> to MPPT, before its costs
+              </span>
+            </div>
+            <div className="fl-row">
+              <span className="fl-k">Year-3 revenue in year 1?</span>
+              <span className="fl-v fl-w">
+                Not as a commitment. Accelerated target: <b>{cr(ACC1.gross)}</b> in year 1 ({Math.round(Y31.shareOfTarget * 100)}% of {cr(Y31.target)}), reaching {cr(Y3.gross)} in year 2. The full {cr(Y31.target)} in year 1 would also need ₹{n(Y31.yieldNeeded, 2)} per digital journey, not ₹{n(A.yieldPerJourney.base, 2)}: unproven.
+              </span>
+            </div>
           </div>
         </Slide>
 
@@ -420,9 +454,9 @@ export function Deck() {
                     </div>
                   </div>
                   <div className="st-rev">
-                    <span className="st-rev-k">Year-3 ad revenue potential</span>
+                    <span className="st-rev-k">Year-3 revenue opportunity</span>
                     <b>{cr(grossCr(STATES[k].journeysLakh, 3, 'base'))} a year</b>
-                    <span className="st-rev-n">base-case projection</span>
+                    <span className="st-rev-n">gross, planning-case projection</span>
                   </div>
                 </div>
               )
@@ -433,13 +467,13 @@ export function Deck() {
               <Ic i={Users} />
             </span>
             <span>
-              <b>{n(TOTAL_JOURNEYS_LAKH)} lakh bus journeys a day</b> across the four states. One shared platform, configured for each corporation’s fares, rules and languages.
+              <b>{n(TOTAL_JOURNEYS_LAKH)} lakh bus journeys a day</b> across the four states (reporting periods differ, so read as indicative). One shared platform, configured for each corporation.
             </span>
           </div>
         </Slide>
 
         {/* 6 ─ PILOTS */}
-        <Slide i={5} foot="Visakhapatnam: Deccan Chronicle, 5 Dec 2026 (district, 720 buses). Hyderabad: The Hans India, 2 Oct 2026. Pilot locations are proposed, for discussion with the corporations.">
+        <Slide i={5} foot="Visakhapatnam: Deccan Chronicle, 5 Dec 2026 (district, 720 buses). Hyderabad: The Hans India, 2 Oct 2026. Pilot locations and timeline are proposed, for discussion with the corporations.">
           <h2>Proposed pilots and next steps</h2>
           <div className="s6-top">
             <div className="pilot">
@@ -486,10 +520,10 @@ export function Deck() {
           <div className="road">
             {(
               [
-                [Search, 'Technical assessment', 'Systems, data, scope'],
-                [Settings2, 'Integration and setup', 'Ticketing, passes, payments'],
-                [FlaskConical, 'Controlled pilot', 'Selected routes and schools'],
-                [ChartColumn, 'Evaluate and expand', 'Measure results, then decide'],
+                [Search, 'Assess · 4–6 weeks', 'Systems, data, scope'],
+                [Settings2, 'Build · 8–10 weeks', 'Ticketing, passes, payments'],
+                [FlaskConical, 'Pilot · 60–90 days', 'Selected routes and schools'],
+                [ChartColumn, 'Evaluate · 4 weeks', 'Then expand from month 7–9'],
               ] as [LucideIcon, string, string][]
             ).map(([I, t, d], k) => (
               <div key={t} className="road-s">
@@ -508,7 +542,7 @@ export function Deck() {
             <div className="facts">
               <div className="fact">
                 <Ic i={CircleCheck} />
-                <span>APSRTC’s IT Team has approved the project to move to the next stage, as communicated to us. Neither pilot is approved yet.</span>
+                <span>APSRTC IT Team has communicated approval for the project to move to the next stage. This is not final government, vendor, contract or pilot approval.</span>
               </div>
               <div className="fact">
                 <Ic i={Link2} />
@@ -527,14 +561,14 @@ export function Deck() {
               <p className="ask-p">A discussion with APSRTC and TGSRTC to evaluate a pilot in Visakhapatnam and Hyderabad.</p>
               <div className="ask-s">
                 <Ic i={IndianRupee} size={16} />
-                <span>Transit funds the platform build</span>
+                <span>Proposed: build funded by MPPT, partners or eligible CSR</span>
               </div>
             </div>
           </div>
         </Slide>
       </main>
       <footer className="deck-foot no-pptx">
-        <Building2 size={16} aria-hidden="true" /> Transit · Proposal for discussion · {META.date}. Figures are projections from Transit’s financial model unless marked official or reported.
+        <Building2 size={16} aria-hidden="true" /> MPPT · Proposal for discussion · {META.date}. Figures are projections from MPPT’s financial model unless marked official or reported.
       </footer>
     </div>
   )

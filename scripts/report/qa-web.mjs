@@ -20,7 +20,7 @@ for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fals
       pdf: await dl('a[href$=".pdf"]'),
       pptx: await dl('a[href$=".pptx"]'),
       zoom: getComputedStyle(document.querySelector('.slides')).zoom,
-      mentionsMPPT: /mppt/i.test(document.body.innerText + document.title),
+      mentionsTransit: /\bTransit\b/.test(document.body.innerText + document.title),
       title: document.title,
     }
   })

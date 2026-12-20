@@ -334,3 +334,72 @@ h1 { font: 400 54px/1.04 var(--serif); color: var(--navy); letter-spacing: -.01e
 }
 @media (max-width: 480px) { .s-kick { display: none; } }
 @media (max-width: 360px) { .bar a, .bar button { white-space: nowrap; padding-left: 10px; padding-right: 10px; font-size: 13px; } }
+
+/* ── slide 2: passenger experience ── */
+.s2x { flex: 1; display: grid; grid-template-columns: 380px 1fr 300px; gap: 30px; align-items: start; min-height: 0; }
+.s2-left { display: flex; flex-direction: column; gap: 8px; }
+.photo img, .people img, .scan img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.photo img { aspect-ratio: 1200 / 896; }
+.people img { aspect-ratio: 880 / 340; }
+.scan img { aspect-ratio: 1200 / 896; border: 1px solid var(--line); }
+.who { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.who span { padding: 5px 0; border-radius: 999px; background: var(--ice); color: var(--navy); font: 700 14px/1.2 var(--sans); text-align: center; }
+.s2-phones { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.phones2 { display: flex; gap: 18px; justify-content: center; }
+.phones2 .ph-shot img { height: 372px; width: auto; aspect-ratio: 1 / 2; }
+.s2-feat { display: flex; flex-direction: column; gap: 12px; }
+.s2-feat .pillar .ic-tile { width: 42px; height: 42px; }
+.s2-feat .pillar-t b { font-size: 17px; }
+.s2-feat .pillar-t span { font-size: 14px; line-height: 1.3; }
+.s2-feat .scan { margin-top: 2px; }
+.s2-feat .scan img { aspect-ratio: 1200 / 700; object-fit: cover; }
+
+/* ── slide 4 revisions ── */
+.streams { grid-template-columns: repeat(7, 1fr); gap: 10px; }
+.stream { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; }
+.stream .ic-tile { width: 34px; height: 34px; }
+.stream-t { font-size: 14px; line-height: 1.25; }
+.s4-grid { flex: none; gap: 14px; }
+.panel { padding: 14px 16px; gap: 4px; }
+.panel-h { font-size: 16px; }
+.panel-sub { font-size: 13.5px; margin-bottom: 0; }
+.split { margin: 6px 0 0; gap: 16px; }
+.donut-c { top: 51px; font-size: 19px; }
+.split-row b { font-size: 24px; }
+.key { display: flex; gap: 16px; margin-top: 2px; font-size: 13.5px; color: var(--mute); }
+.key-i { display: flex; align-items: center; gap: 6px; }
+.flowline { flex-direction: column; align-items: stretch; gap: 8px; padding: 11px 18px; font-size: 15px; }
+.fl-row { display: flex; align-items: center; gap: 12px; }
+.fl-row .fl-k { min-width: 190px; }
+.fl-v b { font-size: 18px; }
+.fl-w { white-space: normal; line-height: 1.4; }
+@media (max-width: 760px) {
+  .s2x { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .s2x > * { min-width: 0; }
+  .phones2 { gap: 10px; }
+  .phones2 .ph-shot img { height: auto; width: 100%; }
+  .phones2 .ph-shot { min-width: 0; flex: 1; }
+  .streams { grid-template-columns: 1fr 1fr; }
+  .fl-row { flex-wrap: wrap; gap: 6px 12px; }
+  .fl-row .fl-k { min-width: 0; }
+  .fl-w { white-space: normal; }
+}
+.streams { gap: 8px; }
+.stream { padding: 9px 11px; gap: 6px; }
+.stream .ic-tile { width: 30px; height: 30px; }
+.stream-t { font-size: 13.5px; line-height: 1.22; }
+.pp-t { font-size: 21px; }
+.pp-t em { display: block; margin: 2px 0 0; }
+.s-body { gap: 16px; }
+.tr { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 3px 6px; align-items: center; margin-top: 4px; font-size: 13.5px; color: var(--ink2); }
+.tr-h { font-size: 12.5px; color: var(--mute); text-align: right; }
+.tr b { text-align: right; color: var(--navy); font-size: 14px; white-space: nowrap; }
+.tr-n { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+@media (max-width: 760px) { .tr { grid-template-columns: 1.6fr repeat(3, 1fr); font-size: 12.5px; } .tr b { font-size: 12.5px; } }
+@media (max-width: 760px) {
+  .tr { grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr)); gap: 3px 4px; }
+  .tr-n { white-space: normal; align-items: flex-start; }
+  .tr-n .sw { margin-top: 3px; }
+}
+@media (max-width: 360px) { .tr b { font-size: 11.5px; } .tr-h, .tr-n { font-size: 11.5px; } }
+@media (max-width: 760px) { .split-k { flex-wrap: wrap; gap: 10px 24px; } .split-row b { font-size: 22px; } }

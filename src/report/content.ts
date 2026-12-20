@@ -7,6 +7,7 @@
 import { EVIDENCE, evidenceById } from './evidence'
 import {
   A,
+  ACCEL,
   ASSUMPTIONS,
   CITIES,
   DEDUCTION_RATE,
@@ -17,6 +18,8 @@ import {
   STATES,
   STATE_KEYS,
   TOTAL_JOURNEYS_LAKH,
+  accelConsolidated,
+  accelDigitalTotal,
   breakEvenYield,
   consolidated,
   cumulativeCash,
@@ -26,6 +29,7 @@ import {
   pnl,
   sensitivity,
   split,
+  yearThreeInYearOne,
   splitOnGross,
   type ScenarioKey,
   type StateKey,
@@ -932,6 +936,23 @@ export const SECTIONS: Section[] = [
         unit: '₹ Cr',
         series: ['Conservative', 'Base', 'Optimistic'],
         items: STATE_KEYS.map((k) => ({ label: STATES[k].name, values: SCENARIOS.map((s) => grossCr(STATES[k].journeysLakh, 3, s)) })),
+      },
+      {
+        t: 'callout',
+        tone: 'warn',
+        title: 'Can the year-3 revenue be earned in year 1?',
+        text: `Not as a commitment. The planning-case year-3 gross is ${cr(yearThreeInYearOne().target)} (30% of ${TOTAL_JOURNEYS_LAKH.toFixed(2)} lakh daily journeys digital, at ₹${A.yieldPerJourney.base.toFixed(2)} each). Earning it in year 1 would need about ${yearThreeInYearOne().digitalNeededLakh.toFixed(0)} lakh digital journeys a day from day one in all four states. An accelerated target (adoption ramping to ${pct(ACCEL.adoption[0])} within ${ACCEL.rampMonths} months of go-live) reaches ${cr(yearThreeInYearOne().accelY1)} in year 1, ${pct(yearThreeInYearOne().shareOfTarget, 0)} of the target. The full amount would also need ₹${yearThreeInYearOne().yieldNeeded.toFixed(2)} per digital journey instead of ₹${A.yieldPerJourney.base.toFixed(2)}, which no evidence supports yet. Pilots must run first, so calendar-year revenue will be lower. This is an ambitious target, not guaranteed revenue.`,
+      },
+      {
+        t: 'table',
+        caption: 'Revised trajectory: planning case versus accelerated target (base yield, gross collections excl. GST)',
+        head: ['Year', 'Planning case: adoption', 'Planning case: gross', 'Accelerated: adoption', 'Accelerated: gross', 'Accelerated: government (40% of net)', 'Accelerated: MPPT (60% of net)'],
+        rows: [1, 2, 3].map((y) => {
+          const a = accelConsolidated(y, 'base')
+          return [`Year ${y}`, pct(A.adoption[y - 1]), cr(consolidated(y, 'base').gross), pct(accelDigitalTotal(y) / TOTAL_JOURNEYS_LAKH, 1), cr(a.gross), cr(a.gov), cr(a.mpptRevenue)]
+        }),
+        numeric: [1, 2, 3, 4, 5, 6],
+        note: 'Same basis as the planning case: year 1 is the first 12 months after statewide go-live. Accelerated adoption ramps linearly to its cap within six months, then holds; year 3 assumes 40%. Yield, deductions, shares and costs are unchanged. Workbook sheet: Accelerated Rollout.',
       },
       {
         t: 'p',

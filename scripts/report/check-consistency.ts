@@ -3,10 +3,10 @@
  * words, and every figure shown matches the financial model (src/report/model.ts).
  */
 import { execFileSync } from 'node:child_process'
-import { A, STATES, STATE_KEYS, TOTAL_JOURNEYS_LAKH, consolidated, grossCr } from '../../src/report/model'
+import { A, ACCEL, STATES, STATE_KEYS, TOTAL_JOURNEYS_LAKH, accelConsolidated, consolidated, grossCr, yearThreeInYearOne } from '../../src/report/model'
 
-const PPTX = 'exports/Transit-Government-Proposal.pptx'
-const PDF = 'exports/Transit-Government-Proposal.pdf'
+const PPTX = 'exports/MPPT-Government-Proposal.pptx'
+const PDF = 'exports/MPPT-Government-Proposal.pdf'
 const { pptx, pdf } = JSON.parse(
   execFileSync('python', ['scripts/report/deck-text.py', PPTX, PDF], { encoding: 'utf-8', env: { ...process.env, PYTHONIOENCODING: 'utf-8' } }),
 ) as { pptx: string[]; pdf: string[] }
@@ -33,34 +33,44 @@ const flat = (t: string) => t.toLowerCase().replace(/\s+/g, '')
 const n = (v: number, d = 0) => v.toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d })
 const cr = (v: number) => `₹${n(v)} Cr`
 const y3 = consolidated(3, 'base')
+const a1 = accelConsolidated(1, 'base')
+const f31 = yearThreeInYearOne()
 const want: Record<number, string[]> = {
   1: [`${n(TOTAL_JOURNEYS_LAKH)} lakh journeys a day`, 'Visakhapatnam', 'Hyderabad', 'Andhra Pradesh', 'Telangana', 'Karnataka', 'Tamil Nadu', 'Proposed'],
-  2: ['Design preview · demo data', 'demo data', 'will be built for the pilots'],
-  3: ['Design preview · demo data', 'nothing shown is live data', 'sample data'],
+  2: ['Design preview · demo data', 'no passenger app is live yet', 'Contactless payments', 'QR digital tickets', 'Less cash and paper', 'hassle-free journey', 'Children', 'Students', 'Women', 'Seniors', 'sponsored advert'],
+  3: ['Proposed concept · demo data', 'nothing shown is live data', 'sample data'],
   4: [
-    'Up to 40%', '60%', 'subject to contract', 'net advertising revenue',
+    'Up to 40%', '60%', 'subject to agreement', 'not guaranteed',
     cr(y3.gross), cr(y3.net), cr(y3.gov), cr(y3.mpptRevenue), 'before its costs',
-    ...STATE_KEYS.map((k) => String(Math.round(grossCr(STATES[k].journeysLakh, 3, 'base')))),
-    ...[1, 2, 3].map((y) => String(Math.round(consolidated(y, 'base').gross))),
-    cr(consolidated(3, 'conservative').gross), cr(consolidated(3, 'optimistic').gross),
-    `${Math.round(A.adoption[2] * 100)}% of journeys digital`, `₹${n(A.yieldPerJourney.base, 2)}`, 'not actual revenue', 'PROJECTION', 'PROPOSED',
+    ...STATE_KEYS.map((k) => `₹${Math.round(grossCr(STATES[k].journeysLakh, 3, 'base'))}`),
+    ...[1, 2, 3].map((y) => cr(Math.round(consolidated(y, 'base').gross))),
+    ...[1, 2, 3].map((y) => cr(Math.round(accelConsolidated(y, 'base').gross))),
+    cr(a1.gross), `${Math.round(f31.shareOfTarget * 100)}%`, `₹${n(f31.yieldNeeded, 2)} per digital journey`, 'Not as a commitment', 'of net revenue',
+    `${Math.round(ACCEL.adoption[0] * 100)}% by month ${ACCEL.rampMonths}`,
+    `${Math.round(A.adoption[2] * 100)}% of journeys digital`, `₹${n(A.yieldPerJourney.base, 2)}`, 'not actual revenue', 'PROJECTION', 'PROPOSED', 'Student passes', 'Additional commercial partnerships', 'Local business promotions', 'Brand campaigns', 'Sponsored placements', 'In-app advertising', 'Educational institution partnerships',
   ],
   5: [
     ...STATE_KEYS.map((k) => n(STATES[k].journeysLakh, 2)),
     '10,363', '10,221', '26,125', '21,198', '129', '98', '317', 'depots not verified', 'not directly comparable',
     ...STATE_KEYS.map((k) => `${cr(grossCr(STATES[k].journeysLakh, 3, 'base'))} a year`),
   ],
-  6: ['APSRTC’s IT Team has approved the project to move to the next stage, as communicated to us', 'Neither pilot is approved yet', '4.50 lakh', '25 lakh', 'subject to eligibility and approval', 'Pilot locations are proposed'],
+  6: ['APSRTC IT Team has communicated approval for the project to move to the next stage', 'not final government, vendor, contract or pilot approval', '4.50 lakh', '25 lakh', 'subject to eligibility and approval', 'Pilot locations and timeline are proposed', '4–6 weeks', '8–10 weeks', '60–90 days'],
 }
 for (const [i, list] of Object.entries(want)) {
   for (const w of list) {
     for (const [name, doc] of [['PPTX', pptx], ['PDF', pdf]] as const) if (!flat(doc[+i - 1] ?? '').includes(flat(w))) problems.push(`slide ${i} ${name}: missing "${w}"`)
   }
 }
-for (const [name, doc] of [['PPTX', pptx], ['PDF', pdf]] as const) if (doc.join(' ').match(/MPPT|Amaravati/i)) problems.push(`${name} mentions MPPT or Amaravati`)
+for (const [name, doc] of [['PPTX', pptx], ['PDF', pdf]] as const) {
+  const all = doc.join(' ')
+  if (/Amaravati/i.test(all)) problems.push(`${name} mentions Amaravati`)
+  if (/\bTransit\b/.test(all)) problems.push(`${name} still says "Transit"`)
+  // every revenue figure carries ₹: a number followed by Cr/crore must have ₹ in front
+  for (const m of all.matchAll(/(.)\s?(\d[\d,.]*)\s?(Cr\b|crore)/g)) if (m[1] !== '₹') problems.push(`${name}: revenue figure without ₹: "${m[0]}"`)
+}
 
 if (problems.length) {
   console.error(problems.join('\n'))
   process.exit(1)
 }
-console.log(`✓ PPTX and PDF: same 6 slides, same words; ${Object.values(want).flat().length} figures and statements match the model; no "MPPT" or "Amaravati"`)
+console.log(`✓ PPTX and PDF: same 6 slides, same words; ${Object.values(want).flat().length} figures and statements match the model; every Cr figure has ₹; no "Transit" or "Amaravati"`)

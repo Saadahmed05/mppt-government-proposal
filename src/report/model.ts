@@ -126,17 +126,20 @@ export interface Opex {
   sharedAllocated: number
   total: number
 }
-/** MPPT operating expenses for one state in a year (shared costs split equally across the four states). */
-export const opexCr = (journeysLakh: number, year: number, s: ScenarioKey): Opex => {
-  const dj = digitalJourneysLakh(journeysLakh, year) * 1e5
+/** MPPT operating expenses for one state, given its average digital journeys a day (lakh) and gross collections (₹ crore). */
+export const opexForDigital = (digitalLakh: number, gross: number): Opex => {
+  const dj = digitalLakh * 1e5
   const mau = dj / A.tripsPerRider / A.dauToMau
   const cloud = (mau * A.cloudPerMauMonth * 12) / 1e7
   const email = (dj * A.emailPerJourney * A.daysPerYear) / 1e7
-  const gateway = grossCr(journeysLakh, year, s) * A.gatewayOnBillings
+  const gateway = gross * A.gatewayOnBillings
   const stateFixed = A.stateIntegrationCr + A.stateSupportCr + A.stateMarketingCr + A.stateSalesCr
   const sharedAllocated = (A.coreEngineeringCr + A.sharedOpsCr) / STATE_KEYS.length
   return { cloud, email, gateway, stateFixed, sharedAllocated, total: cloud + email + gateway + stateFixed + sharedAllocated }
 }
+/** MPPT operating expenses for one state in a year (shared costs split equally across the four states). */
+export const opexCr = (journeysLakh: number, year: number, s: ScenarioKey): Opex =>
+  opexForDigital(digitalJourneysLakh(journeysLakh, year), grossCr(journeysLakh, year, s))
 
 export interface Pnl {
   gross: number
@@ -244,3 +247,49 @@ export const CITIES: City[] = [
 
 /** Ready reckoner: gross annual collections per 1 lakh daily journeys at year-3 adoption. */
 export const perLakhGross = (s: ScenarioKey) => grossCr(1, 3, s)
+
+
+// ── Accelerated adoption: an ambitious target, NOT the planning case ──
+// Same basis as the planning case: year 1 is the first 12 months after a state's statewide go-live.
+// The planning case assumes adoption of 10% / 20% / 30% in years 1 / 2 / 3. The accelerated case asks what
+// happens if adoption ramps linearly to a cap within the first six months (heavy onboarding at depots,
+// campuses and ticket counters), then holds. Calendar-year revenue will be lower, because pilots come first.
+export const ACCEL = {
+  rampMonths: 6, // R-01 months from go-live to the adoption cap
+  adoption: [0.3, 0.3, 0.4], // R-02 adoption cap in year 1 (reached in month 6), year 2 and year 3
+}
+/** Average adoption over year 1: linear ramp to the cap, then flat. */
+export const accelAdoptionY1 = () => {
+  let sum = 0
+  for (let m = 1; m <= 12; m++) sum += Math.min(ACCEL.adoption[0], (ACCEL.adoption[0] * m) / ACCEL.rampMonths)
+  return sum / 12
+}
+export const accelAdoption = (year: number) => (year === 1 ? accelAdoptionY1() : ACCEL.adoption[year - 1])
+/** Average digital journeys a day (lakh) in the accelerated case, for one state and year. */
+export const accelDigitalLakh = (k: StateKey, year: number) => STATES[k].journeysLakh * accelAdoption(year)
+export const accelGross = (k: StateKey, year: number, s: ScenarioKey) => (accelDigitalLakh(k, year) * 1e5 * A.yieldPerJourney[s] * A.daysPerYear) / 1e7
+export const accelPnl = (k: StateKey, year: number, s: ScenarioKey): Pnl => {
+  const sp = split(accelGross(k, year, s))
+  const opex = opexForDigital(accelDigitalLakh(k, year), sp.gross).total
+  const operatingProfit = sp.mppt - opex
+  const tax = Math.max(0, operatingProfit) * A.taxRate
+  return { gross: sp.gross, net: sp.net, gov: sp.gov, mpptRevenue: sp.mppt, opex, operatingProfit, tax, profitAfterTax: operatingProfit - tax }
+}
+export const accelConsolidated = (year: number, s: ScenarioKey) => sumPnl(STATE_KEYS.map((k) => accelPnl(k, year, s)))
+export const accelDigitalTotal = (year: number) => STATE_KEYS.reduce((a, k) => a + accelDigitalLakh(k, year), 0)
+
+/** Could the planning-case year-3 revenue be earned in year 1? */
+export const yearThreeInYearOne = () => {
+  const target = consolidated(3, 'base').gross
+  const digitalNeededLakh = TOTAL_JOURNEYS_LAKH * A.adoption[2] // adoption needed from day 1 in all four states
+  const accelY1 = accelConsolidated(1, 'base').gross
+  return {
+    target,
+    digitalNeededLakh,
+    accelAdoptionY1: accelAdoptionY1(),
+    accelY1,
+    accelDigitalLakh: accelDigitalTotal(1),
+    shareOfTarget: accelY1 / target,
+    yieldNeeded: (A.yieldPerJourney.base * target) / accelY1, // ₹ per digital journey needed at the accelerated year-1 volume
+  }
+}

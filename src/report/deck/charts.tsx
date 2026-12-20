@@ -6,15 +6,15 @@ export const COL = { navy: '#0B2E59', blue: '#2563A8', sky: '#8DB8E6', ink: '#0F
 const FONT = 'var(--sans)'
 
 export function BarChart({ items, w, h }: { items: { label: string; value: number }[]; w: number; h: number }) {
-  const top = 26, bottom = 46, pad = 10
+  const top = 24, bottom = 44, pad = 10
   const max = Math.max(...items.map((i) => i.value))
   const slot = (w - pad * 2) / items.length
   const bw = slot * 0.56
   const ph = h - top - bottom
-  const spec = { type: 'bar', categories: items.map((i) => i.label), series: [{ name: 'Year 3, base case', values: items.map((i) => i.value), color: COL.blue }] }
+  const spec = { type: 'bar', categories: items.map((i) => i.label), series: [{ name: 'Year 3, planning case (₹ crore)', values: items.map((i) => i.value), color: COL.blue }], fmt: '"₹"#,##0' }
   return (
     <div className="chart" data-chart={JSON.stringify(spec)} style={{ width: w, height: h }}>
-      <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} role="img" aria-label="Year-3 base-case advertising revenue by state">
+      <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} role="img" aria-label="Year-3 planning-case advertising revenue by state, in ₹ crore">
         {items.map((it, k) => {
           const bh = (it.value / max) * ph
           const x = pad + slot * k + (slot - bw) / 2
@@ -24,7 +24,7 @@ export function BarChart({ items, w, h }: { items: { label: string; value: numbe
             <g key={it.label}>
               <rect x={x} y={y} width={bw} height={bh} rx={4} fill={COL.blue} />
               <text x={x + bw / 2} y={y - 8} textAnchor="middle" fontSize={17} fontWeight={700} fill={COL.ink} fontFamily={FONT}>
-                {it.value}
+                ₹{it.value}
               </text>
               {words.map((wd, j) => (
                 <text key={j} x={x + bw / 2} y={top + ph + 19 + j * 17} textAnchor="middle" fontSize={14} fill={COL.mute} fontFamily={FONT}>
@@ -40,28 +40,27 @@ export function BarChart({ items, w, h }: { items: { label: string; value: numbe
   )
 }
 
-export function LineChart({ xs, values, w, h }: { xs: string[]; values: number[]; w: number; h: number }) {
-  const side = 34, top = 34, bottom = 34
-  const max = Math.max(...values) * 1.05
+export function LineChart({ xs, series, w, h }: { xs: string[]; series: { name: string; values: number[]; color: string }[]; w: number; h: number }) {
+  const side = 30, top = 12, bottom = 30
+  const max = Math.max(...series.flatMap((x) => x.values)) * 1.05
   const X = (i: number) => side + ((w - side * 2) * i) / (xs.length - 1)
   const Y = (v: number) => top + (h - top - bottom) * (1 - v / max)
-  const spec = { type: 'line', categories: xs, series: [{ name: 'Base case', values, color: COL.blue }] }
+  const spec = { type: 'line', categories: xs, series: series.map((x) => ({ name: x.name, values: x.values, color: x.color })), fmt: '"₹"#,##0', labels: false }
   return (
     <div className="chart" data-chart={JSON.stringify(spec)} style={{ width: w, height: h }}>
-      <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} role="img" aria-label="Projected four-state advertising revenue, base case, years 1 to 3">
+      <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} role="img" aria-label="Projected four-state advertising revenue in ₹ crore, years 1 to 3: planning case and accelerated target">
         <line x1={8} x2={w - 8} y1={Y(0)} y2={Y(0)} stroke={COL.line} />
         {xs.map((x, i) => (
-          <text key={x} x={X(i)} y={Y(0) + 21} textAnchor="middle" fontSize={14} fill={COL.mute} fontFamily={FONT}>
+          <text key={x} x={X(i)} y={Y(0) + 20} textAnchor="middle" fontSize={14} fill={COL.mute} fontFamily={FONT}>
             {x}
           </text>
         ))}
-        <polyline points={values.map((v, i) => `${X(i)},${Y(v)}`).join(' ')} fill="none" stroke={COL.blue} strokeWidth={3.5} />
-        {values.map((v, i) => (
-          <g key={i}>
-            <circle cx={X(i)} cy={Y(v)} r={5.5} fill={COL.blue} />
-            <text x={X(i)} y={Y(v) - 13} textAnchor="middle" fontSize={17} fontWeight={700} fill={COL.ink} fontFamily={FONT}>
-              {v}
-            </text>
+        {series.map((se) => (
+          <g key={se.name}>
+            <polyline points={se.values.map((v, i) => `${X(i)},${Y(v)}`).join(' ')} fill="none" stroke={se.color} strokeWidth={3.5} />
+            {se.values.map((v, i) => (
+              <circle key={i} cx={X(i)} cy={Y(v)} r={5} fill={se.color} />
+            ))}
           </g>
         ))}
       </svg>
@@ -77,7 +76,7 @@ export function DonutChart({ parts, w }: { parts: { name: string; value: number;
   return (
     <div className="donut" style={{ width: w, height: w }}>
     <div className="chart" data-chart={JSON.stringify(spec)} style={{ width: w, height: w }}>
-      <svg viewBox={`0 0 ${w} ${w}`} width={w} height={w} role="img" aria-label="Proposed revenue share: up to 40% corporation, 60% Transit">
+      <svg viewBox={`0 0 ${w} ${w}`} width={w} height={w} role="img" aria-label="Proposed revenue share of net revenue: up to 40% corporation, 60% MPPT">
         {parts.map((p) => {
           const a0 = (acc / total) * 2 * Math.PI - Math.PI / 2
           acc += p.value

@@ -376,6 +376,76 @@ for y in (1, 2, 3):
         r += 1
 widths(s, [8, 14] + [18] * 9)
 
+# ── 14. Accelerated Rollout (ambitious target, not the planning case) ──
+AC = data['ACCEL']
+s = wb.create_sheet('Accelerated Rollout')
+s['A1'] = 'Accelerated adoption: an ambitious target, not guaranteed revenue (₹ crore a year)'
+s['A1'].font = TITLE
+s['A2'] = 'Same basis as the planning case: year 1 = the first 12 months after statewide go-live. Adoption ramps linearly to the cap in the ramp period, then holds. Yield, deductions, shares and costs are unchanged.'
+s['A2'].font = NOTE
+s['A4'], s['A5'], s['A6'], s['A7'] = 'Ramp: months from go-live to adoption cap (R-01)', 'Adoption cap reached in year 1 (R-02)', 'Adoption, year 2 (R-02)', 'Adoption, year 3 (R-02)'
+for i, (nm, v) in enumerate((('acc_ramp', AC['rampMonths']), ('acc_cap', AC['adoption'][0]), ('acc_ad2', AC['adoption'][1]), ('acc_ad3', AC['adoption'][2]))):
+    inp(s.cell(row=4 + i, column=3), v)
+    define(nm, f"'Accelerated Rollout'!$C${4 + i}")
+s['C5'].number_format = s['C6'].number_format = s['C7'].number_format = '0%'
+s['A8'] = 'Adoption by month of year 1'
+s['A8'].font = Font(bold=True, color=NAVY)
+header(s, 9, ['Month'] + [f'M{m}' for m in range(1, 13)] + ['Year 1 average', 'Year 2', 'Year 3'])
+s['A10'] = 'Adoption'
+for m in range(1, 13):
+    c = s.cell(row=10, column=1 + m, value=f'=MIN(acc_cap,acc_cap*{m}/acc_ramp)')
+    c.number_format = '0.0%'
+s['N10'] = '=AVERAGE(B10:M10)'
+s['O10'] = '=acc_ad2'
+s['P10'] = '=acc_ad3'
+for c in ('N10', 'O10', 'P10'):
+    s[c].number_format = '0.0%'
+define('acc_ad1', "'Accelerated Rollout'!$N$10")
+s['A11'] = 'Total daily journeys, four states (lakh)'
+s['N11'] = '=' + '+'.join(f'journeys_{k}' for k in KEYS)
+s['N11'].number_format = CR
+s['A12'] = 'Digital journeys a day (lakh)'
+s['N12'] = '=N11*N10'
+s['O12'] = '=N11*O10'
+s['P12'] = '=N11*P10'
+for c in ('N12', 'O12', 'P12'):
+    s[c].number_format = CR
+header(s, 16, ['Year', 'Scenario', 'Digital journeys/day (lakh)', 'Gross collections excl. GST (₹ Cr)', 'Net distributable (₹ Cr)', 'Government 40% (₹ Cr)', 'MPPT 60% (₹ Cr)', 'MPPT opex (₹ Cr)', 'MPPT operating profit (₹ Cr)'])
+acc_rows = {}
+r = 17
+for y, ycol in ((1, 'N'), (2, 'O'), (3, 'P')):
+    for key, label, yname in SCEN:
+        s.cell(row=r, column=1, value=y)
+        s.cell(row=r, column=2, value=label)
+        s.cell(row=r, column=3, value=f'={ycol}12').number_format = CR
+        s.cell(row=r, column=4, value=f'=C{r}*100000*{yname}*daysPerYear/10000000').number_format = CR
+        s.cell(row=r, column=5, value=f'=D{r}*(1-dedRate)').number_format = CR
+        s.cell(row=r, column=6, value=f'=E{r}*govShare').number_format = CR
+        s.cell(row=r, column=7, value=f'=E{r}*mpptShare').number_format = CR
+        s.cell(row=r, column=8, value=(f'=C{r}*100000/tripsPerRider/dauToMau*cloudPerMauMonth*12/10000000+C{r}*100000*emailPerJourney*daysPerYear/10000000'
+                                       f'+D{r}*gatewayOnBillings+nStates*stateFixed+coreEngineeringCr+sharedOpsCr')).number_format = CR
+        s.cell(row=r, column=9, value=f'=G{r}-H{r}').number_format = CR
+        acc_rows[(y, key)] = r
+        r += 1
+r += 1
+s.cell(row=r, column=1, value='Could the year-3 revenue be earned in year 1?').font = Font(bold=True, color=NAVY)
+feas = {}
+rows_f = [
+    ('Planning-case year-3 gross, base (₹ Cr)', "=" + across('F', 3, 'base'), 'target'),
+    ('Digital journeys a day needed from day 1 in all four states (lakh)', '=(' + '+'.join(f'journeys_{k}' for k in KEYS) + ')*adopt_y3', 'digitalNeeded'),
+    ('Accelerated year-1 gross, base, as a share of that target', None, 'share'),
+    ('Yield per digital journey needed to reach the target at accelerated year-1 volume (₹)', None, 'yield'),
+]
+for label, f, nm in rows_f:
+    r += 1
+    s.cell(row=r, column=1, value=label)
+    feas[nm] = r
+    if f:
+        s.cell(row=r, column=7, value=f).number_format = CR
+s.cell(row=feas['share'], column=7, value=f"=D{acc_rows[(1, 'base')]}/G{feas['target']}").number_format = '0.0%'
+s.cell(row=feas['yield'], column=7, value=f"=yield_b*G{feas['target']}/D{acc_rows[(1, 'base')]}").number_format = '0.00'
+widths(s, [40, 14, 14, 14, 14, 14, 14, 14, 9, 9, 9, 9, 9, 14, 12, 12])
+
 wb.calculation.fullCalcOnLoad = True  # Excel recalculates every formula when the file opens
 wb.save(OUT)
 
@@ -408,5 +478,14 @@ for i in range(len(data['SENS_ADOPTION'])):
 for i, rr in city_rows.items():
     for j, (key, _, _) in enumerate(SCEN):
         cellmap[f'city.{i}.{key}'] = ('Advertising Revenue', f'{get_column_letter(5 + j)}{rr}')
+for (y, key), rr in acc_rows.items():
+    for nm, col in (('gross', 'D'), ('gov', 'F'), ('mppt', 'G'), ('opex', 'H'), ('op', 'I')):
+        cellmap[f'ACC.y{y}.{key}.{nm}'] = ('Accelerated Rollout', f'{col}{rr}')
+    if key == 'base':
+        cellmap[f'ACC.y{y}.digital'] = ('Accelerated Rollout', f'C{rr}')
+cellmap['feas.shareOfTarget'] = ('Accelerated Rollout', f"G{feas['share']}")
+cellmap['ACC.adoptionY1'] = ('Accelerated Rollout', 'N10')
+cellmap['feas.yieldNeeded'] = ('Accelerated Rollout', f"G{feas['yield']}")
+cellmap['feas.digitalNeeded'] = ('Accelerated Rollout', f"G{feas['digitalNeeded']}")
 json.dump(cellmap, open('exports/report-xlsx-cellmap.json', 'w'), indent=1)
 print(f'✓ {OUT}: {len(wb.sheetnames)} sheets: {", ".join(wb.sheetnames)}')
