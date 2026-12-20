@@ -199,7 +199,7 @@ export function Deck() {
         {/* 2 ─ PASSENGER EXPERIENCE */}
         <Slide
           i={1}
-          foot="Illustration for explanation. App screens are a design preview with demo data (sample routes, fares and adverts): no passenger app is live yet. Contactless and QR payments work only where the corporation’s machines and payment partners support them."
+          foot="Illustration for explanation. App screens are a design preview with demo data: no passenger app is live yet. The advert is a screenshot example from an existing ticket app; its advertiser has no agreement with Transit. Contactless and QR payments work only where the corporation’s machines and payment partners support them."
         >
           <h2>Easy, contactless travel for every passenger</h2>
           <div className="s2x">
@@ -256,8 +256,8 @@ export function Deck() {
                 </div>
               ))}
               <figure className="scan">
-                <img src="/report/screens/advert-sample.png" alt="Sample sponsored advert shown below the QR ticket" width={1464} height={714} />
-                <figcaption>Sponsored advert below the ticket (sample advertiser)</figcaption>
+                <img src="/report/screens/advert-example.png" alt="Example sponsored advert shown below a QR ticket in an existing app" width={426} height={217} />
+                <figcaption>Example advert from an existing ticket app. Not a Transit partner.</figcaption>
               </figure>
             </div>
           </div>
