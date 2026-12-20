@@ -235,10 +235,6 @@ export function Deck() {
                   </figure>
                 ))}
               </div>
-              <figure className="adv">
-                <img src="/report/screens/advert-sample.png" alt="Sample sponsored advert shown below the QR ticket" width={732} height={180} />
-                <figcaption>Sample advert below the ticket, never over the QR</figcaption>
-              </figure>
             </div>
             <div className="s2-feat">
               {(
@@ -260,7 +256,8 @@ export function Deck() {
                 </div>
               ))}
               <figure className="scan">
-                <img src="/images/conductor-qr-scan.jpg" alt="A passenger shows a QR ticket on a phone to a conductor’s scanner" width={1200} height={896} />
+                <img src="/report/screens/advert-sample.png" alt="Sample sponsored advert shown below the QR ticket" width={1464} height={714} />
+                <figcaption>Sponsored advert below the ticket (sample advertiser)</figcaption>
               </figure>
             </div>
           </div>
